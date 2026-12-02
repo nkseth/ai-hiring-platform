@@ -1,0 +1,565 @@
+{
+  "stageDetails": {
+    "title": "Detalles de Etapa",
+    "description": "Detalles de etapa para {{candidateName}}",
+    "loadingStageData": "Cargando datos de etapa...",
+    "stageStatus": "Estado de Etapa",
+    "startedDate": "Fecha de Inicio",
+    "completedDate": "Fecha de Finalización",
+    "stageScore": "Puntuación de Etapa"
+  },
+  "stageTypes": {
+    "SOURCING": "Etapa de Búsqueda",
+    "SCREENING": "Etapa de Preselección",
+    "ASSESSMENT": "Etapa de Evaluación",
+    "INTERVIEW": "Etapa de Entrevista",
+    "OFFER": "Etapa de Oferta",
+    "HIRING": "Etapa de Contratación"
+  },
+  "stageStatus": {
+    "PENDING": "Pendiente",
+    "IN_PROGRESS": "En Progreso",
+    "COMPLETED": "Completado",
+    "PROCESSING": "Procesando",
+    "FAILED": "Falló"
+  },
+  "processingStatus": {
+    "title": "Estado de Procesamiento en Tiempo Real",
+    "queueLabel": "Cola:",
+    "progress": "Progreso",
+    "queueId": "ID de Cola",
+    "status": "Estado",
+    "processingFile": "Archivo en Procesamiento"
+  },
+  "levelProgress": {
+    "title": "Progreso de Nivel",
+    "levelsCount": "{{count}} niveles",
+    "levelName": "Nivel {{number}}",
+    "description": "Descripción",
+    "levelScore": "Puntuación de Nivel",
+    "startedAt": "Iniciado",
+    "completedAt": "Completado",
+    "attempts": "Intentos",
+    "attemptNumber": "Intento {{number}}",
+    "attemptScore": "Puntuación: {{score}}",
+    "attemptDate": "Fecha: {{date}}",
+    "noAttempts": "Aún no hay intentos"
+  },
+  "stageDescription": {
+    "title": "Descripción de Etapa"
+  },
+  "riskAssessment": {
+    "title": "Evaluación de Riesgo",
+    "lowRisk": "Riesgo BAJO",
+    "mediumRisk": "Riesgo MEDIO",
+    "highRisk": "Riesgo ALTO"
+  },
+  "candidate": {
+    "unknownCandidate": "Candidato Desconocido",
+    "candidateInitials": "CD"
+  },
+  "dateFormats": {
+    "shortDate": "d MMM yyyy",
+    "dateTime": "d MMM yyyy 'a las' h:mm a"
+  },
+  "editCandidate": {
+    "title": "Editar Candidato",
+    "description": "Actualizar la información de contacto de {{candidateName}}.",
+    "emailLabel": "Correo *",
+    "phoneLabel": "Teléfono",
+    "emailPlaceholder": "candidato@ejemplo.com",
+    "phonePlaceholder": "+1 (555) 123-4567",
+    "cancelButton": "Cancelar",
+    "saveButton": "Guardar Cambios",
+    "savingButton": "Guardando...",
+    "emailRequired": "El correo es requerido",
+    "invalidEmail": "Por favor ingresa una dirección de correo válida",
+    "updateSuccess": "Información de contacto actualizada exitosamente",
+    "updateError": "Error al actualizar la información de contacto del candidato"
+  },
+  "stageDetailsDialog": {
+    "professionalAnalysisReport": "Reporte de Análisis Profesional para {{candidateName}}",
+    "tabs": {
+      "report": "Reporte de Análisis",
+      "stageDetails": "Detalles de Etapa",
+      "timeline": "Cronología",
+      "resume": "Currículum",
+      "transcript": "Transcripción",
+      "prescreening": "Preselección"
+    },
+    "transcriptNotAvailable": "Transcripción no disponible.",
+    "loading": {
+      "title": "Generando Reporte de Análisis",
+      "description": "Procesando los últimos datos para crear tu reporte de análisis completo..."
+    },
+    "noReport": {
+      "title": "No hay Reporte de Análisis Disponible",
+      "description": "El reporte de análisis se generará automáticamente una vez que la etapa esté completada con datos procesados. Revisa la pestaña de Cronología para el progreso actual."
+    },
+    "timeline": {
+      "overview": "{{stageName}} - Resumen de Cronología",
+      "completedLevels": "Niveles Completados",
+      "inProgress": "En Progreso",
+      "totalAttempts": "Total de Intentos",
+      "stageStatus": "Estado de Etapa",
+      "stageScore": "Puntuación de Etapa",
+      "levelProgressTitle": "Cronología de Progreso de Nivel",
+      "started": "Iniciado",
+      "completed": "Completado",
+      "score": "Puntuación",
+      "attempts": "Intentos",
+      "attemptNumber": "Intento #{{number}}",
+      "buttons": {
+        "attemptScreening": "Intentar Evaluación",
+        "startAssessment": "Iniciar Evaluación",
+        "scheduleInterview": "Programar Entrevista",
+        "sendOffer": "Enviar Oferta"
+      },
+      "status": {
+        "processing": "Procesando...",
+        "starting": "Iniciando...",
+        "sending": "Enviando...",
+        "assessmentStarted": "La evaluación ha comenzado. El estado se actualizará cuando termine la evaluación.",
+        "offerSent": "Oferta enviada exitosamente",
+        "cancelScheduledCall": "Cancelar Llamada Programada",
+        "cancelling": "Cancelando..."
+      },
+      "noData": {
+        "title": "No hay Datos de Cronología Disponibles",
+        "description": "La información de cronología aparecerá una vez que comience el procesamiento"
+      },
+      "activity": {
+        "title": "Actividad",
+        "level": "Nivel {{number}}",
+        "attempts": "{{count}} intento",
+        "attempts_plural": "{{count}} intentos",
+        "attemptTitle": "Intento #{{number}}",
+        "score": "Puntuación: {{score}}",
+        "feedback": "Comentarios",
+        "noFeedback": "No hay comentarios disponibles",
+        "scheduledFor": "Programado para {{date}}",
+        "completedOn": "Completado el {{date}}",
+        "startedOn": "Iniciado el {{date}}",
+        "duration": "Duración: {{duration}}",
+        "noActivityYet": "Aún no hay actividad"
+      },
+      "statusTypes": {
+        "COMPLETED": "Completado",
+        "IN_PROGRESS": "En Progreso",
+        "SCHEDULED": "Programado",
+        "FAILED": "Fallido",
+        "PENDING": "Pendiente"
+      },
+      "emptyState": {
+        "title": "Aún no hay actividad",
+        "description": "La actividad aparecerá aquí mientras el candidato progresa a través de las etapas"
+      }
+    },
+    "resume": {
+      "loading": "Cargando Currículum",
+      "loadingDescription": "Por favor espera mientras obtenemos el currículum...",
+      "error": "Error al Cargar el Currículum",
+      "noResume": "No hay Currículum Disponible",
+      "noResumeDescription": "Este candidato aún no tiene un currículum cargado."
+    },
+    "loadingMessage": "Cargando datos de etapa...",
+    "noStageData": "No hay datos de etapa disponibles"
+  },
+  "attemptDetails": {
+    "attemptNumber": "Intento #{{number}}",
+    "score": "Puntuación",
+    "feedback": "Comentarios",
+    "queueId": "ID de Cola: {{queueId}}",
+    "duration": "Duración",
+    "minutes": "{{minutes}} minutos",
+    "resumeAnalysisResults": "Resultados de Análisis de Currículum"
+  },
+  "sourcingAnalysis": {
+    "jobFitScore": "Puntuación de Aptitud para el Puesto",
+    "skillsMatch": "Coincidencia de Habilidades",
+    "educationMatch": "Coincidencia de Educación",
+    "experienceMatch": "Coincidencia de Experiencia",
+    "jobFitAnalysis": "Análisis de Aptitud para el Puesto:",
+    "skills": "Habilidades:",
+    "keyPoints": "Puntos Clave:",
+    "riskStatus": "Estado de Riesgo:",
+    "riskLevels": {
+      "LOW": "BAJO",
+      "MEDIUM": "MEDIO",
+      "HIGH": "ALTO"
+    }
+  },
+  "careerSummary": {
+    "title": "Resumen de Carrera",
+    "totalExperience": "Experiencia Total",
+    "years": "años",
+    "jobChanges": "Cambios de Trabajo (5 años)",
+    "employmentGaps": "Brechas de Empleo",
+    "months": "meses",
+    "unexplainedGaps": "Brechas inexplicadas",
+    "industriesWorkedIn": "Industrias en las que Trabajó ({{count}})",
+    "industryChanges": "{{count}} cambios de industria"
+  },
+  "projects": {
+    "title": "Proyectos ({{count}})",
+    "relevance": {
+      "High": "Alta Relevancia",
+      "Medium": "Relevancia Media",
+      "Low": "Baja Relevancia"
+    },
+    "personalProject": "Proyecto Personal",
+    "noProjects": "No hay proyectos disponibles"
+  },
+  "experience": {
+    "positionNotSpecified": "Puesto no especificado",
+    "present": "Presente",
+    "noExperienceAvailable": "No hay experiencia laboral disponible"
+  },
+  "personalityDisplay": {
+    "personalityTraits": "Rasgos de Personalidad:",
+    "jobCompatibility": "Compatibilidad con el Puesto:"
+  },
+  "jobFitScore": {
+    "title": "Puntuación de Aptitud para el Puesto",
+    "analysisSummary": "Resumen del Análisis",
+    "scores": {
+      "EXCELLENT": "EXCELENTE",
+      "GOOD": "BUENO",
+      "MAYBE": "TAL VEZ",
+      "FAIR": "REGULAR",
+      "POOR": "POBRE",
+      "NO": "NO"
+    }
+  },
+  "assessmentSummary": {
+    "title": "Resumen de Evaluación",
+    "candidate": "Candidato",
+    "overallScore": "Puntuación General",
+    "attempted": "Intentado",
+    "timeTaken": "Tiempo Empleado",
+    "warnings": "Advertencias",
+    "noWarnings": "Sin Advertencias",
+    "assessmentDetails": "Detalles de la Evaluación",
+    "startTime": "Hora de Inicio",
+    "endTime": "Hora de Finalización",
+    "totalQuestions": "Total de Preguntas",
+    "attemptedQuestions": "Intentadas",
+    "notAttemptedQuestions": "No Intentadas",
+    "warningCount": "Advertencias",
+    "isProctored": "Supervisado",
+    "yes": "Sí",
+    "no": "No",
+    "processedAt": "Procesado en",
+    "schemaVersion": "Versión del Esquema",
+    "areasForImprovement": "Áreas de Mejora",
+    "timeManagementTip": "Considera revisar estrategias de gestión del tiempo para futuras evaluaciones.",
+    "notAttemptedMessage": "{{count}} pregunta(s) no fueron intentadas de un total de {{total}} preguntas.",
+    "downloadReport": "Descargar Informe",
+    "downloading": "Descargando...",
+    "download": "Descargar",
+    "downloadSuccess": "Informe de evaluación descargado exitosamente",
+    "downloadError": "Error al descargar el informe de evaluación",
+    "noAssessmentData": "No hay datos de evaluación disponibles",
+    "seconds": "seg",
+    "minutes": "m",
+    "hours": "h",
+    "status": {
+      "PASSED": "Aprobado",
+      "FAILED": "Reprobado",
+      "IN_PROGRESS": "En Progreso",
+      "COMPLETED": "Completado",
+      "UNKNOWN": "Desconocido"
+    }
+  },
+  "interviewReport": {
+    "title": "Análisis de Entrevista con IA",
+    "candidate": "Candidato",
+    "position": "Puesto",
+    "interviewer": "Entrevistador",
+    "date": "Fecha",
+    "tabs": {
+      "overview": "Resumen",
+      "biases": "Sesgos",
+      "communication": "Comunicación",
+      "analysis": "Análisis",
+      "insights": "Perspectivas",
+      "actions": "Acciones"
+    },
+    "sections": {
+      "summary": "Resumen de la Entrevista",
+      "assessmentSummary": "Resumen de Evaluación de IA",
+      "sentimentAnalysis": "Análisis de Sentimientos",
+      "biasDetection": "Detección y Análisis de Sesgos",
+      "languageUse": "Uso del Lenguaje",
+      "conversationFlow": "Flujo de Conversación",
+      "keyPointsArguments": "Puntos Clave y Argumentos",
+      "questionAnswerDynamics": "Dinámicas de Pregunta-Respuesta",
+      "contextualUnderstanding": "Comprensión Contextual",
+      "factChecking": "Verificación de Hechos",
+      "actionItems": "Elementos de Acción y Decisiones"
+    },
+    "sentimentFields": {
+      "overallTone": "Tono General",
+      "emotionalStates": "Estados Emocionales",
+      "changesInSentiment": "Cambios en el Sentimiento",
+      "speakingPatterns": "Patrones de Habla",
+      "communicationStyle": "Estilo de Comunicación",
+      "confidenceLevel": "Nivel de Confianza",
+      "adaptability": "Adaptabilidad",
+      "softSkills": "Habilidades Blandas"
+    },
+    "languageFields": {
+      "vocabularyComplexity": "Complejidad del Vocabulario",
+      "grammarSyntax": "Patrones de Gramática y Sintaxis",
+      "idiomsJargon": "Modismos, Metáforas o Jerga Técnica"
+    },
+    "conversationFields": {
+      "turnTakingPatterns": "Patrones de Toma de Turnos",
+      "interruptionsOverlaps": "Interrupciones y Superposiciones",
+      "pausesHesitations": "Pausas y Vacilaciones"
+    },
+    "keyPointsFields": {
+      "frequencyOfWords": "Frecuencia de Palabras o Frases Específicas",
+      "argumentStructures": "Estructuras de Argumentos",
+      "persuasionTechniques": "Técnicas de Persuasión"
+    },
+    "questionAnswerFields": {
+      "typesOfQuestions": "Tipos de Preguntas",
+      "qualityOfAnswers": "Calidad de las Respuestas",
+      "followUpPatterns": "Patrones de Seguimiento"
+    },
+    "contextualFields": {
+      "sarcasmHumor": "Sarcasmo o Humor",
+      "impliedMeanings": "Significados Implícitos"
+    },
+    "factCheckingFields": {
+      "factualClaims": "Afirmaciones Fácticas"
+    },
+    "actionFields": {
+      "conclusions": "Conclusiones",
+      "nextSteps": "Próximos Pasos"
+    },
+    "biasMessages": {
+      "noBiasDetected": "No se detectaron sesgos potenciales en este análisis de entrevista.",
+      "goodPractice": "Esto sugiere que la entrevista se realizó siguiendo buenas prácticas de contratación.",
+      "biasesDetected": "Se detectaron los siguientes sesgos potenciales en la entrevista:",
+      "biasRecommendation": "Considera revisar estas áreas para asegurar una evaluación justa y objetiva del candidato."
+    },
+    "aiSummaryPoints": [
+      "Este análisis impulsado por IA proporciona perspectivas sobre patrones de comunicación, sesgos potenciales y dinámicas generales de la entrevista.",
+      "El análisis ayuda a identificar áreas de mejora en el proceso de entrevista y evaluación de candidatos.",
+      "Usa estas perspectivas para tomar decisiones de contratación más informadas y mejorar la consistencia de las entrevistas."
+    ]
+  },
+  "sourcingSummary": {
+    "title": "Informe de Análisis del Candidato",
+    "subtitle": "Análisis de currículum y evaluación de ajuste laboral impulsado por IA",
+    "badges": {
+      "aiAnalysis": "Análisis IA",
+      "fit": "Ajuste"
+    },
+    "tabs": {
+      "overview": "Resumen Ejecutivo",
+      "detailed": "Análisis Detallado",
+      "data": "Datos Técnicos"
+    },
+    "candidate": {
+      "professionalSummary": "Resumen Profesional"
+    },
+    "metrics": {
+      "jobMatchScore": "Puntuación de Coincidencia Laboral",
+      "roleShifts": "Cambios de Rol",
+      "positions": "posiciones",
+      "employmentGap": "Brecha Laboral",
+      "months": "meses",
+      "skills": "Habilidades",
+      "identified": "identificadas"
+    },
+    "sections": {
+      "performanceAnalysis": "Análisis de Rendimiento",
+      "workPersonalityProfile": "Perfil de Personalidad Laboral",
+      "aiRecommendation": "Recomendación IA",
+      "keyStrengths": "Fortalezas Clave",
+      "areasForDevelopment": "Áreas de Desarrollo",
+      "technicalSkills": "Habilidades Técnicas",
+      "processingSummary": "Resumen de Procesamiento",
+      "workExperience": "Experiencia Laboral",
+      "education": "Educación",
+      "allSkills": "Todas las Habilidades",
+      "professionalLinks": "Enlaces Profesionales",
+      "socialLinks": "Enlaces Sociales",
+      "languages": "Idiomas",
+      "certifications": "Certificaciones",
+      "certificates": "Certificados",
+      "achievements": "Logros",
+      "interests": "Intereses",
+      "interestsAndCulturalFit": "Intereses y Ajuste Cultural",
+      "careerSummary": "Resumen de Carrera",
+      "projects": "Proyectos",
+      "culturalFitInterests": "Ajuste Cultural e Intereses",
+      "resumeQualityAssessment": "Evaluación de Calidad del Currículum",
+      "detailedPersonalityAnalysis": "Análisis de Personalidad Detallado",
+      "completePersonalityProfile": "Perfil de Personalidad Completo",
+      "detailedRelevanceScoring": "Puntuación de Relevancia Detallada",
+      "relevanceAnalysis": "Análisis de Relevancia",
+      "technicalAnalysisData": "Datos de Análisis Técnico"
+    },
+    "processingInfo": {
+      "status": "Estado",
+      "processingTime": "Tiempo de Procesamiento",
+      "fieldsParsed": "Campos Analizados",
+      "jobTitle": "Título del Trabajo"
+    },
+    "personalityTraits": {
+      "communication": "Estilo de Comunicación",
+      "workingStyle": "Estilo de Trabajo",
+      "leadership": "Liderazgo",
+      "problemSolving": "Resolución de Problemas",
+      "teamwork": "Trabajo en Equipo",
+      "adaptability": "Adaptabilidad"
+    },
+    "workExperience": {
+      "positions": "posiciones",
+      "company": "Empresa",
+      "duration": "Duración",
+      "responsibilities": "Responsabilidades Clave",
+      "achievements": "Logros Clave",
+      "skills": "Habilidades Utilizadas"
+    },
+    "education": {
+      "degree": "título",
+      "degrees": "títulos",
+      "institution": "Institución",
+      "year": "Año",
+      "gpa": "GPA",
+      "coursework": "Curso Relevante",
+      "achievements": "Logros Académicos"
+    },
+    "skills": {
+      "more": "+{{count}} más"
+    },
+    "socialLinks": {
+      "website": "Sitio Web",
+      "profile": "Perfil"
+    },
+    "languages": {
+      "proficiency": "Competencia",
+      "yearsOfExperience": "años de experiencia"
+    },
+    "certificates": {
+      "issuer": "Emisor",
+      "issued": "Emitido",
+      "expires": "Expira",
+      "credentialId": "ID de Credencial",
+      "skills": "Habilidades"
+    },
+    "achievements": {
+      "description": "Descripción",
+      "date": "Fecha",
+      "organization": "Organización"
+    },
+    "interests": {
+      "category": "Categoría"
+    },
+    "culturalFit": {
+      "fit": "ajuste"
+    },
+    "technicalData": {
+      "processingMetadata": "Metadatos de Procesamiento",
+      "jobFitScores": "Puntuaciones de Ajuste Laboral",
+      "personalityData": "Datos de Personalidad",
+      "rawData": "Datos de Procesamiento en Bruto",
+      "status": "Estado",
+      "processingTime": "Tiempo de Procesamiento",
+      "jobFitScore": "Puntuación de Ajuste Laboral",
+      "assessmentType": "Tipo de Evaluación"
+    },
+    "accordions": {
+      "processingMetadata": "Metadatos de Procesamiento y Rendimiento",
+      "jobFitScores": "Puntuaciones de Ajuste Laboral y Análisis",
+      "personalityAnalysis": "Datos de Análisis de Personalidad",
+      "rawProcessingData": "Datos de Procesamiento en Bruto",
+      "processingSummary": "Resumen de Procesamiento",
+      "jobFitScoreBreakdown": "Desglose de Puntuación de Ajuste",
+      "completeRawData": "Datos Brutos Completos"
+    },
+    "careerSummary": {
+      "totalExperience": "Experiencia Total",
+      "years": "años",
+      "currentRole": "Rol Actual",
+      "careerProgression": "Progresión de Carrera",
+      "industryExperience": "Experiencia en la Industria",
+      "keySkills": "Habilidades Clave",
+      "majorAchievements": "Logros Principales"
+    },
+    "projects": {
+      "title": "Título",
+      "description": "Descripción",
+      "technologies": "Tecnologías",
+      "duration": "Duración",
+      "role": "Rol",
+      "outcomes": "Resultados"
+    },
+    "scores": {
+      "skillsRelevance": "Relevancia de Habilidades",
+      "educationRelevance": "Relevancia de Educación",
+      "workExperience": "Experiencia Laboral",
+      "careerProgression": "Progresión de Carrera",
+      "workStability": "Estabilidad Laboral",
+      "culturalFit": "Ajuste Cultural",
+      "skillsMatch": "Coincidencia de Habilidades",
+      "educationMatch": "Coincidencia de Educación",
+      "experienceMatch": "Coincidencia de Experiencia",
+      "achievementsImpact": "Impacto de Logros",
+      "overallScore": "Puntuación General"
+    },
+    "personality": {
+      "personalityOverview": "Resumen de Personalidad",
+      "keyStrengths": "Fortalezas Clave",
+      "personalityType": "Tipo de Personalidad",
+      "workStyle": "Estilo de Trabajo",
+      "culturalFitNotes": "Notas de Ajuste Cultural",
+      "hollandCodeProfile": "Perfil de Código Holland",
+      "coreCompetencies": "Competencias Básicas",
+      "holland": {
+        "realistic": "Realista (Hacedor)",
+        "investigative": "Investigativo (Pensador)",
+        "artistic": "Artístico (Creador)",
+        "social": "Social (Ayudante)",
+        "enterprising": "Emprendedor (Persuasor)",
+        "conventional": "Convencional (Organizador)"
+      },
+      "competencies": {
+        "analyticalThinking": "Pensamiento Analítico",
+        "communicationSkills": "Habilidades de Comunicación",
+        "leadershipPotential": "Potencial de Liderazgo",
+        "technicalAptitude": "Aptitud Técnica"
+      }
+    },
+    "common": {
+      "yes": "Sí",
+      "no": "No",
+      "notAvailable": "N/A"
+    },
+    "insights": {
+      "portfolio": "Portafolio",
+      "criticalRequirements": "Requisitos críticos",
+      "mandatoryMet": "Se cumplen todos los requisitos obligatorios",
+      "mandatoryNotMet": "No se cumplen los requisitos obligatorios",
+      "complianceScore": "Cumplimiento",
+      "disqualifyingFactors": "Factores descalificantes",
+      "mandatory": "Obligatorio",
+      "riskAssessment": "Evaluación de riesgo",
+      "riskLevels": {
+        "LOW": "Riesgo bajo",
+        "MEDIUM": "Riesgo medio",
+        "HIGH": "Riesgo alto",
+        "UNKNOWN": "Desconocido"
+      },
+      "riskUnknown": "No hay suficiente historial laboral para evaluar el riesgo.",
+      "noRiskFlags": "No se encontraron lagunas, rotación excesiva ni problemas de estabilidad.",
+      "profileLinks": "Enlaces de perfil",
+      "directMatch": "Coincide con los requisitos del puesto"
+    }
+  }
+}

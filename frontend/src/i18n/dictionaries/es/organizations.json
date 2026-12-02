@@ -1,0 +1,75 @@
+{
+  "title": "Mis Organizaciones",
+  "description": "Gestiona tus organizaciones",
+  "actions": {
+    "create": "Crear Organización",
+    "edit": "Editar Organización",
+    "delete": "Eliminar Organización",
+    "view": "Ver Organización",
+    "manage": "Gestionar"
+  },
+  "fields": {
+    "name": "Nombre de la Organización",
+    "description": "Descripción",
+    "industry": "Industria",
+    "size": "Tamaño de la Empresa",
+    "location": "Ubicación",
+    "website": "Sitio Web",
+    "phone": "Teléfono",
+    "email": "Correo Electrónico",
+    "status": "Estado",
+    "createdAt": "Creado en",
+    "updatedAt": "Actualizado en"
+  },
+  "status": {
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "pending": "Pendiente",
+    "suspended": "Suspendido"
+  },
+  "messages": {
+    "createSuccess": "Organización creada exitosamente",
+    "updateSuccess": "Organización actualizada exitosamente",
+    "deleteSuccess": "Organización eliminada exitosamente",
+    "createError": "Error al crear la organización",
+    "updateError": "Error al actualizar la organización",
+    "deleteError": "Error al eliminar la organización",
+    "loadError": "Error al cargar las organizaciones"
+  },
+  "validation": {
+    "nameRequired": "El nombre de la organización es requerido",
+    "nameMinLength": "El nombre de la organización debe tener al menos 2 caracteres",
+    "descriptionRequired": "La descripción es requerida",
+    "industryRequired": "La selección de industria es requerida",
+    "emailInvalid": "Por favor ingresa un correo electrónico válido",
+    "websiteInvalid": "Por favor ingresa una URL de sitio web válida"
+  },
+  "empty": {
+    "title": "No se encontraron organizaciones",
+    "description": "Aún no has creado ninguna organización. Comienza creando tu primera organización.",
+    "action": "Crear Organización"
+  },
+  "dialogs": {
+    "delete": {
+      "title": "Eliminar Organización",
+      "description": "¿Estás seguro de que quieres eliminar esta organización? Esta acción no se puede deshacer.",
+      "confirm": "Eliminar",
+      "cancel": "Cancelar"
+    }
+  },
+  "switcher": {
+    "selectOrganization": "Seleccionar Organización",
+    "switchOrganization": "Cambiar Organización",
+    "currentOrganization": "Organización Actual",
+    "searchOrganizations": "Buscar organizaciones...",
+    "searchOtherOrganizations": "Buscar otras organizaciones...",
+    "noOrganizationsFound": "No se encontraron organizaciones",
+    "noOrganizationsAvailable": "No hay organizaciones disponibles",
+    "noOrganizationsFoundSearch": "No se encontraron organizaciones que coincidan con tu búsqueda.",
+    "noOtherOrganizationsFound": "No se encontraron otras organizaciones que coincidan con tu búsqueda.",
+    "noOtherOrganizationsAvailable": "No hay otras organizaciones disponibles",
+    "verified": "Verificado",
+    "switching": "Cambiando...",
+    "loadingOrganizations": "Cargando organizaciones..."
+  }
+}

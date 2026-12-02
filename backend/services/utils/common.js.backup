@@ -1,0 +1,1295 @@
+/**
+ * Common Utilities - Barrel Export (Backward Compatibility Layer)
+ * 
+ * DEPRECATION NOTICE:
+ * This file now serves as a barrel export for backward compatibility.
+ * New code should import directly from the focused modules:
+ * 
+ * - errorHandler.js - Error categorization and user-friendly messaging
+ * - redisPublisher.js - Redis pub/sub for SSE notifications
+ * - progressTracker.js - Progress tracking and SSE updates
+ * - creditManager.js - Credit management and refunds
+ * - attemptHandler.js - Attempt tracking and auto-progression
+ * 
+ * MIGRATION GUIDE:
+ * 
+ * Old import:
+ *   import { categorizeError, handleCreditManagement } from './utils/common.js';
+ * 
+ * New imports (recommended):
+ *   import { categorizeError } from './utils/errorHandler.js';
+ *   import { handleCreditManagement } from './utils/creditManager.js';
+ * 
+ * All existing imports from common.js will continue to work without changes.
+ */
+
+import { UnrecoverableError } from "bullmq";
+
+// Re-export from focused modules
+export {
+    ErrorCategories,
+    categorizeError,
+    getUserFriendlyErrorMessage,
+    createContextualErrorHandler,
+    handleErrorQuick
+} from './errorHandler.js';
+
+export {
+    publishJobUpdateToRedis,
+    getRedis
+} from './redisPublisher.js';
+
+export {
+    PROGRESS_STAGES,
+    executeWithProgress,
+    safeExecuteWithSSE,
+    updateSSEProgress
+} from './progressTracker.js';
+
+export {
+    handleCreditManagement,
+    refundCredits,
+    handleJobFailureAndRefund
+} from './creditManager.js';
+
+export {
+    checkAndHandleAllAttemptsFailed,
+    advanceCandidateProgress
+} from './attemptHandler.js';
+
+/**
+ * Supported Job Types - matches the CORE_SERVICE_ENUM in billing constants
+ * 
+ * NOTE: Consider importing from /config/constants.js in new code
+ */
+export const JOB_TYPES = {
+    SOURCING: 'SOURCING',
+    ASSESSMENT: 'ASSESSMENT', 
+    SCREENING: 'SCREENING',
+    INTERVIEW: 'INTERVIEW',
+    JOB_POSTING: 'JOB_POSTING',
+    HIRING: 'HIRING',
+    OFFER: 'OFFER',
+    INTERVIEW_SCHEDULING: 'INTERVIEW_SCHEDULING',
+    BACKGROUND_CHECK: 'BACKGROUND_CHECK',
+    REFERENCE_CHECK: 'REFERENCE_CHECK',
+    DOCUMENT_VERIFICATION: 'DOCUMENT_VERIFICATION',
+    OFFER_MANAGEMENT: 'OFFER_MANAGEMENT'
+};
+
+// Re-export UnrecoverableError for convenience
+export { UnrecoverableError };
+
+/**
+ * USAGE EXAMPLES:
+ * 
+ * ========================================
+ * SOURCING JOB EXAMPLE:
+ * ========================================
+ * 
+ * import { JOB_TYPES, handleCreditManagement, executeWithProgress } from './utils/common.js';
+ * 
+ * async function sourcingJobProcessor(job, prisma) {
+ *   const { organizationId, candidateId, attachmentId } = job.data;
+ *   const jobId = job.id;
+ * 
+ *   try {
+ *     await handleCreditManagement(organizationId, JOB_TYPES.SOURCING, jobId, candidateId, prisma);
+ *     await executeWithProgress(jobId, candidateId, 'PROCESSING', async () => {
+ *       // Process resume
+ *     }, JOB_TYPES.SOURCING);
+ *   } catch (error) {
+ *     await handleJobFailureAndRefund({ jobId, jobType: JOB_TYPES.SOURCING, candidateId, organizationId }, error, prisma);
+ *     throw error;
+ *   }
+ * }
+ * 
+ * ========================================
+ * ASSESSMENT JOB EXAMPLE:
+ * ========================================
+ * 
+ * async function assessmentJobProcessor(job, prisma) {
+ *   const { organizationId, candidateId } = job.data;
+ *   const jobId = job.id;
+ * 
+ *   try {
+ *     await handleCreditManagement(organizationId, JOB_TYPES.ASSESSMENT, jobId, candidateId, prisma);
+ *     await executeWithProgress(jobId, candidateId, 'PROCESSING', async () => {
+ *       // Process assessment
+ *     }, JOB_TYPES.ASSESSMENT);
+ *   } catch (error) {
+ *     const { category, message } = handleErrorQuick(error, JOB_TYPES.ASSESSMENT);
+ *     console.error(`Assessment error: ${message}`);
+ *     throw error;
+ *   }
+ * }
+ */
+
+ */
+export const ErrorCategories = {
+    // Input/Data Validation Errors
+    VALIDATION: 'VALIDATION_ERROR',
+    MISSING_DATA: 'MISSING_DATA_ERROR',
+    INVALID_FORMAT: 'INVALID_FORMAT_ERROR',
+    
+    // File and Storage Related Errors
+    FILE_ACCESS: 'FILE_ACCESS_ERROR',
+    FILE_CORRUPTION: 'FILE_CORRUPTION_ERROR', 
+    FILE_SIZE: 'FILE_SIZE_ERROR',
+    STORAGE: 'STORAGE_ERROR',
+    
+    // Processing and Parsing Errors
+    PARSING: 'PARSING_ERROR',
+    CONTENT_EXTRACTION: 'CONTENT_EXTRACTION_ERROR',
+    DATA_PROCESSING: 'DATA_PROCESSING_ERROR',
+    
+    // AI/ML Related Errors
+    AI_PARSING_UNRECOVERABLE: 'AI_PARSING_UNRECOVERABLE_ERROR',
+    AI_SERVICE_UNAVAILABLE: 'AI_SERVICE_UNAVAILABLE_ERROR',
+    AI_QUOTA_EXCEEDED: 'AI_QUOTA_EXCEEDED_ERROR',
+    AI_MODEL_ERROR: 'AI_MODEL_ERROR',
+    
+    // Database and Persistence Errors
+    DATABASE: 'DATABASE_ERROR',
+    DATABASE_CONNECTION: 'DATABASE_CONNECTION_ERROR',
+    DATA_INTEGRITY: 'DATA_INTEGRITY_ERROR',
+    TRANSACTION: 'TRANSACTION_ERROR',
+    
+    // External Service and API Errors
+    EXTERNAL_API: 'EXTERNAL_API_ERROR',
+    THIRD_PARTY_SERVICE: 'THIRD_PARTY_SERVICE_ERROR',
+    API_RATE_LIMIT: 'API_RATE_LIMIT_ERROR',
+    AUTHENTICATION: 'AUTHENTICATION_ERROR',
+    AUTHORIZATION: 'AUTHORIZATION_ERROR',
+    
+    // Business Logic Errors
+    DUPLICATE: 'DUPLICATE_ERROR',
+    BUSINESS_RULE: 'BUSINESS_RULE_ERROR',
+    WORKFLOW: 'WORKFLOW_ERROR',
+    CONFIGURATION: 'CONFIGURATION_ERROR',
+    
+    // Validation Errors (Unrecoverable)
+    VALIDATION_UNRECOVERABLE: 'VALIDATION_UNRECOVERABLE_ERROR',
+    DUPLICATE_CANDIDATE_UNRECOVERABLE: 'DUPLICATE_CANDIDATE_UNRECOVERABLE_ERROR',
+    MISSING_EMAIL_UNRECOVERABLE: 'MISSING_EMAIL_UNRECOVERABLE_ERROR',
+    
+    // System and Infrastructure Errors
+    NETWORK: 'NETWORK_ERROR',
+    TIMEOUT: 'TIMEOUT_ERROR',
+    RESOURCE_EXHAUSTED: 'RESOURCE_EXHAUSTED_ERROR',
+    SYSTEM: 'SYSTEM_ERROR',
+    
+    // Job-Specific Errors
+    QUEUE: 'QUEUE_ERROR',
+    CONCURRENT_PROCESSING: 'CONCURRENT_PROCESSING_ERROR',
+    JOB_CANCELLED: 'JOB_CANCELLED_ERROR',
+    
+    // Credit and Billing Errors
+    INSUFFICIENT_CREDITS: 'INSUFFICIENT_CREDITS_ERROR',
+    BILLING: 'BILLING_ERROR',
+    SUBSCRIPTION: 'SUBSCRIPTION_ERROR',
+    
+    // Communication Errors (for screening/interview jobs)
+    COMMUNICATION: 'COMMUNICATION_ERROR',
+    CALL_FAILED: 'CALL_FAILED_ERROR',
+    RECORDING: 'RECORDING_ERROR',
+    
+    // Assessment-Specific Errors
+    ASSESSMENT_CONFIG: 'ASSESSMENT_CONFIG_ERROR',
+    QUESTION_LOADING: 'QUESTION_LOADING_ERROR',
+    RESPONSE_PROCESSING: 'RESPONSE_PROCESSING_ERROR',
+    
+    // Fallback
+    UNKNOWN: 'UNKNOWN_ERROR'
+};
+
+/**
+ * Generic Progress Stages - can be used by all stages
+ */
+export const PROGRESS_STAGES = {
+    INIT: { percent: 5, message: "Initializing processing" },
+    VALIDATION: { percent: 25, message: "Validating information" },
+    PROCESSING: { percent: 50, message: "Processing data" },
+    RESCHEDULING_CHECK: { percent: 60, message: "Checking for rescheduling requests" },
+    AI_ANALYSIS: { percent: 70, message: "Performing AI analysis" },
+    UPDATING: { percent: 75, message: "Updating records" },
+    ERROR_HANDLING: { percent: 80, message: "Handling errors" },
+    FINALIZING: { percent: 95, message: "Finalizing processing" },
+    COMPLETE: { percent: 100, message: "Processing completed" }
+};
+
+/**
+ * Generic function to execute with progress tracking - can be used by all job types
+ * @param {string} jobId - The Bull queue job ID
+ * @param {string} candidateId - The candidate ID being processed
+ * @param {string} stage - Progress stage key from PROGRESS_STAGES
+ * @param {Function} asyncFunction - The async function to execute
+ * @param {string} stageName - The job type (SOURCING, ASSESSMENT, SCREENING, etc.)
+ */
+export async function executeWithProgress(jobId, candidateId, stage, asyncFunction, stageName = "PROCESSING") {
+    const { percent, message } = PROGRESS_STAGES[stage];
+    return await safeExecuteWithSSE(jobId, candidateId, percent, message, asyncFunction, stageName);
+}
+
+/**
+ * Get user-friendly error messages based on error category and job context
+ * @param {Error} error - The original error object
+ * @param {string} category - Error category from ErrorCategories
+ * @param {string} jobType - Optional job type for context-specific messages
+ * @param {string} customContext - Optional custom context (e.g., 'resume', 'assessment', 'call recording')
+ * @returns {string} User-friendly error message
+ * 
+ * @example
+ * getUserFriendlyErrorMessage(error, ErrorCategories.FILE_ACCESS, 'SOURCING', 'resume')
+ * getUserFriendlyErrorMessage(error, ErrorCategories.AI_SERVICE_UNAVAILABLE, 'ASSESSMENT')
+ */
+export function getUserFriendlyErrorMessage(error, category, jobType = null, customContext = null) {
+    // Determine context based on job type if not provided
+    const getContextualTerm = () => {
+        if (customContext) return customContext;
+        
+        switch (jobType) {
+            case 'SOURCING': return 'resume';
+            case 'ASSESSMENT': return 'assessment';
+            case 'SCREENING': return 'call recording';
+            case 'INTERVIEW': return 'interview';
+            default: return 'document';
+        }
+    };
+    
+    const contextTerm = getContextualTerm();
+    
+    const errorMessages = {
+        // Input/Data Validation Errors
+        [ErrorCategories.VALIDATION]: "Invalid data or missing required information",
+        [ErrorCategories.MISSING_DATA]: "Required information is missing or incomplete",
+        [ErrorCategories.INVALID_FORMAT]: `The ${contextTerm} format is not supported or is corrupted`,
+        
+        // File and Storage Related Errors
+        [ErrorCategories.FILE_ACCESS]: `Unable to access or retrieve the ${contextTerm}`,
+        [ErrorCategories.FILE_CORRUPTION]: `The ${contextTerm} appears to be corrupted or damaged`,
+        [ErrorCategories.FILE_SIZE]: `The ${contextTerm} is too large or exceeds size limits`,
+        [ErrorCategories.STORAGE]: "File storage service is temporarily unavailable",
+        
+        // Processing and Parsing Errors
+        [ErrorCategories.PARSING]: `Failed to extract information from the ${contextTerm}`,
+        [ErrorCategories.CONTENT_EXTRACTION]: `Unable to extract readable content from the ${contextTerm}`,
+        [ErrorCategories.DATA_PROCESSING]: "Data processing failed due to unexpected format or content",
+        
+        // AI/ML Related Errors
+        [ErrorCategories.AI_PARSING_UNRECOVERABLE]: `${contextTerm} format is incompatible with our AI processing system`,
+        [ErrorCategories.AI_SERVICE_UNAVAILABLE]: "AI processing service is temporarily unavailable",
+        [ErrorCategories.AI_QUOTA_EXCEEDED]: "AI processing quota has been exceeded, please try again later",
+        [ErrorCategories.AI_MODEL_ERROR]: "AI model encountered an error during processing",
+        
+        // Database and Persistence Errors
+        [ErrorCategories.DATABASE]: "Database operation failed, please try again",
+        [ErrorCategories.DATABASE_CONNECTION]: "Unable to connect to database, please try again later",
+        [ErrorCategories.DATA_INTEGRITY]: "Data consistency issue detected, operation cancelled",
+        [ErrorCategories.TRANSACTION]: "Database transaction failed, no changes were made",
+        
+        // External Service and API Errors
+        [ErrorCategories.EXTERNAL_API]: "External service is temporarily unavailable",
+        [ErrorCategories.THIRD_PARTY_SERVICE]: "Third-party integration is currently unavailable",
+        [ErrorCategories.API_RATE_LIMIT]: "Service rate limit exceeded, please try again later",
+        [ErrorCategories.AUTHENTICATION]: "Authentication failed, please check your credentials",
+        [ErrorCategories.AUTHORIZATION]: "You don't have permission to perform this action",
+        
+        // Business Logic Errors
+        [ErrorCategories.DUPLICATE]: jobType === 'SOURCING' ? "Candidate already exists in the system" : "Duplicate entry detected",
+        [ErrorCategories.BUSINESS_RULE]: "Operation violates business rules or constraints",
+        [ErrorCategories.WORKFLOW]: "Workflow step cannot be completed at this time",
+        [ErrorCategories.CONFIGURATION]: "System configuration error, please contact support",
+        
+        // System and Infrastructure Errors
+        [ErrorCategories.NETWORK]: "Network connection issue, please check your internet connection",
+        [ErrorCategories.TIMEOUT]: "Operation timed out, please try again",
+        [ErrorCategories.RESOURCE_EXHAUSTED]: "System resources are temporarily exhausted",
+        [ErrorCategories.SYSTEM]: "System error occurred, please try again later",
+        
+        // Job-Specific Errors
+        [ErrorCategories.QUEUE]: "Job queue is experiencing issues, processing may be delayed",
+        [ErrorCategories.CONCURRENT_PROCESSING]: "Another process is already handling this request",
+        [ErrorCategories.JOB_CANCELLED]: "Processing was cancelled by user or system",
+        
+        // Credit and Billing Errors
+        [ErrorCategories.INSUFFICIENT_CREDITS]: "Insufficient credits to complete this operation",
+        [ErrorCategories.BILLING]: "Billing service is temporarily unavailable",
+        [ErrorCategories.SUBSCRIPTION]: "Subscription issue detected, please check your plan",
+        
+        // Communication Errors (for screening/interview jobs)
+        [ErrorCategories.COMMUNICATION]: "Communication service is temporarily unavailable",
+        [ErrorCategories.CALL_FAILED]: "Call could not be established or was interrupted",
+        [ErrorCategories.RECORDING]: "Recording service failed or is unavailable",
+        
+        // Assessment-Specific Errors
+        [ErrorCategories.ASSESSMENT_CONFIG]: "Assessment configuration error, please contact support",
+        [ErrorCategories.QUESTION_LOADING]: "Unable to load assessment questions",
+        [ErrorCategories.RESPONSE_PROCESSING]: "Failed to process assessment responses",
+        
+        // Fallback
+        [ErrorCategories.UNKNOWN]: "An unexpected error occurred, please try again"
+    };
+    
+    const message = errorMessages[category] || errorMessages[ErrorCategories.UNKNOWN];
+    
+    // Add technical details for debugging in development
+    if (process.env.NODE_ENV === 'development' && error?.message) {
+        return `${message} (Debug: ${error.message})`;
+    }
+    
+    return message;
+}
+
+/**
+ * Safe execution wrapper with SSE notifications - works with any job type
+ * @param {string} jobId - The Bull queue job ID
+ * @param {string} candidateId - The candidate ID being processed  
+ * @param {number} progressPercent - Progress percentage (0-100)
+ * @param {string} stepDescription - Description of the current step
+ * @param {Function} operation - The async operation to execute
+ * @param {string} stage - The job type (SOURCING, ASSESSMENT, SCREENING, etc.)
+ */
+export async function safeExecuteWithSSE(jobId, candidateId, progressPercent, stepDescription, operation, stage) {
+    try {
+        // Send progress update
+        await publishJobUpdateToRedis(jobId, {
+            progressPercent,
+            eventType: stage,
+            status: "PROCESSING",
+            message: stepDescription,
+            candidateId
+        });
+        
+        const result = await operation();
+        
+        // Send success update for this step
+        await publishJobUpdateToRedis(jobId, {
+            progressPercent,
+            eventType: stage,
+            status: "STEP_COMPLETED",
+            message: `${stepDescription} - completed`,
+            candidateId
+        });
+        
+        return result;
+    } catch (error) {
+        // CRITICAL: If this is an UnrecoverableError, let it bubble up directly without modification
+        if (error instanceof UnrecoverableError) {
+            console.log(`[PROGRESS] UnrecoverableError detected in step "${stepDescription}" - bypassing progress handling`);
+            throw error; // Preserve the original UnrecoverableError
+        }
+        
+        const category = categorizeError(error, stage);
+        const userMessage = getUserFriendlyErrorMessage(error, category, stage);
+        
+        // Send error update for this step
+        await publishJobUpdateToRedis(jobId, {
+            progressPercent,
+            eventType: stage,
+            status: "STEP_FAILED",
+            message: `${stepDescription} - failed: ${userMessage}`,
+            error: error.message,
+            errorCategory: category,
+            candidateId
+        });
+        
+        // Re-throw with enhanced error information
+        const enhancedError = new Error(`${stepDescription}: ${error.message}`);
+        enhancedError.originalError = error;
+        enhancedError.category = category;
+        enhancedError.step = stepDescription;
+        throw enhancedError;
+    }
+}
+
+/**
+ * Simple progress update helper for intermediate steps
+ */
+export async function updateSSEProgress(jobId, candidateId, progressPercent, message, stage) {
+    await publishJobUpdateToRedis(jobId, {
+        progressPercent,
+        eventType: stage,
+        status: "PROCESSING",
+        message,
+        candidateId
+    });
+}
+
+// Helper to publish job updates to Redis for SSE
+export async function publishJobUpdateToRedis(jobId, { 
+    progressPercent, 
+    candidateId, 
+    eventType = "PROCESSING", 
+    status = "PROCESSING",
+    message = null,
+    error = null,
+    attemptNumber = null,
+    maxAttempts = null
+}) {
+    const update = {
+        jobId,
+        candidateId,
+        eventType,
+        status,
+        progressPercent,
+        message,
+        error,
+        attemptNumber,
+        maxAttempts,
+        timestamp: new Date().toISOString()
+    };
+    
+    // Remove null values to keep the payload clean
+    Object.keys(update).forEach(key => {
+        if (update[key] === null) {
+            delete update[key];
+        }
+    });
+    
+    const channel = `job-updates:${jobId}`;
+    console.log(`[REDIS PUBLISH] Publishing to channel: ${channel}, update:`, update);
+    
+    try {
+        await redis.publish(channel, JSON.stringify(update));
+    } catch (redisError) {
+        console.error(`[REDIS PUBLISH ERROR] Failed to publish to channel ${channel}:`, redisError);
+    }
+}
+
+/**
+ * Categorize errors based on error message, type, and context
+ * Enhanced version that handles comprehensive error categories
+ * @param {Error} error - The error object to categorize
+ * @param {string} jobType - Optional job type for context-specific categorization
+ * @returns {string} Error category from ErrorCategories
+ */
+export function categorizeError(error, jobType = null) {
+    const message = (error?.message || error?.toString() || 'Unknown error').toLowerCase();
+    const errorName = error?.name?.toLowerCase() || '';
+    const errorCode = error?.code?.toString().toLowerCase() || '';
+    
+    // AI/ML Related Errors (Check first for most specific matches)
+    if (message.includes('no object generated') || 
+        message.includes('response did not match schema') ||
+        message.includes('failed to generate ai response') ||
+        message.includes('ai parsing failed') ||
+        message.includes('model response invalid')) {
+        return ErrorCategories.AI_PARSING_UNRECOVERABLE;
+    }
+    
+    if (message.includes('ai service unavailable') ||
+        message.includes('openai') && message.includes('unavailable') ||
+        message.includes('azure ai') && message.includes('error')) {
+        return ErrorCategories.AI_SERVICE_UNAVAILABLE;
+    }
+    
+    if (message.includes('quota exceeded') || 
+        message.includes('rate limit') && message.includes('ai') ||
+        message.includes('tokens exceeded')) {
+        return ErrorCategories.AI_QUOTA_EXCEEDED;
+    }
+    
+    // File and Storage Related Errors
+    if (message.includes('file not found') || 
+        message.includes('cannot access file') ||
+        message.includes('file permission')) {
+        return ErrorCategories.FILE_ACCESS;
+    }
+    
+    if (message.includes('file corrupted') || 
+        message.includes('invalid file') ||
+        message.includes('file damaged')) {
+        return ErrorCategories.FILE_CORRUPTION;
+    }
+    
+    if (message.includes('file too large') || 
+        message.includes('size limit') ||
+        message.includes('file size exceeded')) {
+        return ErrorCategories.FILE_SIZE;
+    }
+    
+    if (message.includes('storage') && (message.includes('error') || message.includes('failed'))) {
+        return ErrorCategories.STORAGE;
+    }
+    
+    // Database Related Errors
+    if (message.includes('connection refused') || 
+        message.includes('database connection') ||
+        errorCode.includes('econnrefused')) {
+        return ErrorCategories.DATABASE_CONNECTION;
+    }
+    
+    if (message.includes('transaction') && message.includes('failed')) {
+        return ErrorCategories.TRANSACTION;
+    }
+    
+    if (message.includes('constraint') || 
+        message.includes('foreign key') ||
+        message.includes('unique violation')) {
+        return ErrorCategories.DATA_INTEGRITY;
+    }
+    
+    if (message.includes('database') || 
+        message.includes('prisma') || 
+        message.includes('sql') ||
+        message.includes('query failed')) {
+        return ErrorCategories.DATABASE;
+    }
+    
+    // Network and External Service Errors
+    if (message.includes('network') || 
+        message.includes('connection') && !message.includes('database') ||
+        errorCode.includes('enetunreach') ||
+        errorCode.includes('etimedout')) {
+        return ErrorCategories.NETWORK;
+    }
+    
+    if (message.includes('timeout') || 
+        message.includes('timed out') ||
+        errorName.includes('timeout')) {
+        return ErrorCategories.TIMEOUT;
+    }
+    
+    if (message.includes('rate limit') || 
+        message.includes('too many requests') ||
+        errorCode === '429') {
+        return ErrorCategories.API_RATE_LIMIT;
+    }
+    
+    if (message.includes('unauthorized') || 
+        message.includes('authentication') ||
+        errorCode === '401') {
+        return ErrorCategories.AUTHENTICATION;
+    }
+    
+    if (message.includes('forbidden') || 
+        message.includes('not authorized') ||
+        errorCode === '403') {
+        return ErrorCategories.AUTHORIZATION;
+    }
+    
+    if (message.includes('api') || 
+        message.includes('service unavailable') ||
+        message.includes('external service') ||
+        errorCode === '503') {
+        return ErrorCategories.EXTERNAL_API;
+    }
+    
+    // Business Logic and Validation Errors
+    if (message.includes('duplicate') || 
+        message.includes('already exists') ||
+        message.includes('unique constraint')) {
+        return ErrorCategories.DUPLICATE;
+    }
+    
+    if (message.includes('not found') || 
+        message.includes('missing') && message.includes('required') ||
+        message.includes('required field')) {
+        return ErrorCategories.MISSING_DATA;
+    }
+    
+    if (message.includes('invalid format') || 
+        message.includes('format not supported') ||
+        message.includes('unsupported format')) {
+        return ErrorCategories.INVALID_FORMAT;
+    }
+    
+    if (message.includes('validation') || 
+        message.includes('invalid data') ||
+        message.includes('validation failed')) {
+        return ErrorCategories.VALIDATION;
+    }
+    
+    // Processing and Parsing Errors
+    if (message.includes('content extraction failed') || 
+        message.includes('unable to extract')) {
+        return ErrorCategories.CONTENT_EXTRACTION;
+    }
+    
+    if (message.includes('parse') || 
+        message.includes('extract') || 
+        message.includes('parsing failed')) {
+        return ErrorCategories.PARSING;
+    }
+    
+    if (message.includes('data processing') || 
+        message.includes('processing failed')) {
+        return ErrorCategories.DATA_PROCESSING;
+    }
+    
+    // Job-Specific Errors
+    if (message.includes('insufficient credits') || 
+        message.includes('no credits') ||
+        message.includes('credit limit')) {
+        return ErrorCategories.INSUFFICIENT_CREDITS;
+    }
+    
+    if (message.includes('queue') && message.includes('error')) {
+        return ErrorCategories.QUEUE;
+    }
+    
+    if (message.includes('job cancelled') || 
+        message.includes('operation cancelled')) {
+        return ErrorCategories.JOB_CANCELLED;
+    }
+    
+    // Communication Errors (for screening/interview jobs)
+    if (jobType === 'SCREENING' || jobType === 'INTERVIEW') {
+        if (message.includes('call failed') || 
+            message.includes('call error')) {
+            return ErrorCategories.CALL_FAILED;
+        }
+        
+        if (message.includes('recording') && message.includes('failed')) {
+            return ErrorCategories.RECORDING;
+        }
+        
+        if (message.includes('communication error')) {
+            return ErrorCategories.COMMUNICATION;
+        }
+    }
+    
+    // Assessment-Specific Errors
+    if (jobType === 'ASSESSMENT') {
+        if (message.includes('assessment config') || 
+            message.includes('assessment configuration')) {
+            return ErrorCategories.ASSESSMENT_CONFIG;
+        }
+        
+        if (message.includes('question loading') || 
+            message.includes('questions failed')) {
+            return ErrorCategories.QUESTION_LOADING;
+        }
+        
+        if (message.includes('response processing') || 
+            message.includes('answer processing')) {
+            return ErrorCategories.RESPONSE_PROCESSING;
+        }
+    }
+    
+    // System and Infrastructure Errors
+    if (message.includes('resource exhausted') || 
+        message.includes('out of memory') ||
+        message.includes('system overloaded')) {
+        return ErrorCategories.RESOURCE_EXHAUSTED;
+    }
+    
+    if (message.includes('configuration') && message.includes('error')) {
+        return ErrorCategories.CONFIGURATION;
+    }
+    
+    if (message.includes('system error') || 
+        message.includes('internal error')) {
+        return ErrorCategories.SYSTEM;
+    }
+    
+    // Fallback for common file-related terms
+    if (message.includes('file') || 
+        message.includes('attachment') || 
+        message.includes('document')) {
+        return ErrorCategories.FILE_ACCESS;
+    }
+    
+    return ErrorCategories.UNKNOWN;
+}
+
+
+/**
+ * Generic function to check and handle all failed attempts for any job type
+ * @param {Object} prisma - Prisma database client  
+ * @param {string} candidateId - Candidate ID being processed
+ * @param {string} jobId - Job ID for SSE notifications
+ * @param {string} jobType - Job type from JOB_TYPES (SOURCING, ASSESSMENT, SCREENING, etc.)
+ * @param {boolean} forceFailure - Whether to force mark as failed regardless of attempt count
+ * @returns {boolean} True if marked as failed, false otherwise
+ * 
+ * @example
+ * // Check sourcing job failures:
+ * const wasFailed = await checkAndHandleAllAttemptsFailed(prisma, candidateId, jobId, JOB_TYPES.SOURCING);
+ * 
+ * // Force assessment job failure:
+ * const wasFailed = await checkAndHandleAllAttemptsFailed(prisma, candidateId, jobId, JOB_TYPES.ASSESSMENT, true);
+ */
+export async function checkAndHandleAllAttemptsFailed(prisma, candidateId, jobId, jobType, forceFailure = false) {
+    try {
+        // Get candidate progress with related records
+        const candidateProgress = await prisma.candidateProgress.findUnique({
+            where: { jobUserId: candidateId },
+            include: {
+                stageProgressItems: {
+                    include: {
+                        stage: true,
+                        levelProgressItems: {
+                            include: {
+                                attempts: true
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        if (!candidateProgress) return;
+
+        // Find the stage matching the job type
+        const stageProgress = candidateProgress.stageProgressItems.find(
+            sp => sp.stage.stageType === jobType
+        );
+
+        if (!stageProgress) return;
+
+        // Check each level in the sourcing stage
+        for (const levelProgress of stageProgress.levelProgressItems) {
+            const failedAttempts = levelProgress.attempts.filter(
+                attempt => attempt.status === 'FAILED'
+            );
+
+            console.log(`Found ${failedAttempts.length} failed attempts for level ${levelProgress.id}`);
+
+            // If we have 3 or more failed attempts, OR if force failure is requested, mark level and stage as failed
+            if (failedAttempts.length >= 3 || forceFailure) {
+                console.log(`Found ${failedAttempts.length} failed attempts for level ${levelProgress.id}, marking as failed (forceFailure: ${forceFailure})`);
+
+                // Mark the level as failed if not already
+                if (levelProgress.status !== 'FAILED') {
+                    await prisma.levelProgress.update({
+                        where: { id: levelProgress.id },
+                        data: {
+                            status: 'FAILED',
+                            completedAt: new Date()
+                        }
+                    });
+
+                    // Send SSE update for level failure due to max attempts
+                    await publishJobUpdateToRedis(jobId, {
+                        progressPercent: 0,
+                        eventType: jobType,
+                        status: forceFailure ? "LEVEL_FAILED_FORCED" : "LEVEL_FAILED_MAX_ATTEMPTS",
+                        message: forceFailure ? 
+                            `Level marked as failed due to queue exhaustion` :
+                            `Level failed after ${failedAttempts.length} attempts`,
+                        error: forceFailure ?
+                            `All queue retries exhausted` :
+                            `Maximum attempts (${failedAttempts.length}) reached`,
+                        candidateId,
+                        attemptNumber: forceFailure ? 3 : failedAttempts.length,
+                        maxAttempts: 3
+                    });
+                }
+
+                // Mark the stage as failed if not already
+                if (stageProgress.status !== 'FAILED') {
+                    await prisma.stageProgress.update({
+                        where: { id: stageProgress.id },
+                        data: {
+                            status: 'FAILED',
+                            feedbackNotes: forceFailure ?
+                                `${jobType} processing failed due to queue exhaustion` :
+                                `${jobType} processing failed after ${failedAttempts.length} attempts`,
+                            completedAt: new Date()
+                        }
+                    });
+
+                    // Send SSE update for stage failure due to max attempts
+                    await publishJobUpdateToRedis(jobId, {
+                        progressPercent: 0,
+                        eventType: jobType,
+                        status: forceFailure ? "STAGE_FAILED_FORCED" : "STAGE_FAILED_MAX_ATTEMPTS",
+                        message: forceFailure ?
+                            `${jobType} stage marked as failed due to queue exhaustion` :
+                            `${jobType} stage failed after ${failedAttempts.length} attempts`,
+                        error: forceFailure ?
+                            `All queue retries exhausted` :
+                            `Maximum attempts (${failedAttempts.length}) reached`,
+                        candidateId,
+                        attemptNumber: forceFailure ? 3 : failedAttempts.length,
+                        maxAttempts: 3
+                    });
+                }
+
+                // Mark candidate progress as failed if not already
+                if (candidateProgress.status !== 'FAILED') {
+                    await prisma.candidateProgress.update({
+                        where: { id: candidateProgress.id },
+                        data: {
+                            status: 'FAILED',
+                            rejectionReason: forceFailure ?
+                                `${jobType} processing failed due to queue exhaustion` :
+                                `${jobType} processing failed after ${failedAttempts.length} attempts`,
+                            completedAt: new Date()
+                        }
+                    });
+
+                    // Send SSE update for candidate failure due to max attempts
+                    await publishJobUpdateToRedis(jobId, {
+                        progressPercent: 0,
+                        eventType: jobType,
+                        status: forceFailure ? "CANDIDATE_FAILED_FORCED" : "CANDIDATE_FAILED_MAX_ATTEMPTS",
+                        message: forceFailure ?
+                            `Candidate processing marked as failed due to queue exhaustion` :
+                            `Candidate processing failed after ${failedAttempts.length} attempts`,
+                        error: forceFailure ?
+                            `All queue retries exhausted` :
+                            `Maximum attempts (${failedAttempts.length}) reached`,
+                        candidateId,
+                        attemptNumber: forceFailure ? 3 : failedAttempts.length,
+                        maxAttempts: 3
+                    });
+                }
+
+                return true; // Exit and indicate we marked things as failed
+            }
+        }
+
+        // If no level has 3 failed attempts and we're not forcing failure, return false
+        if (!forceFailure) {
+            console.log(`No level with 3+ failed attempts found for candidate ${candidateId} and not forcing failure`);
+            return false;
+        }
+        
+        // If we're forcing failure but no levels were processed above, handle the first level
+        if (forceFailure && stageProgress.levelProgressItems.length > 0) {
+            console.log(`Forcing failure for candidate ${candidateId} - processing first level`);
+            const firstLevel = stageProgress.levelProgressItems[0];
+
+            // Force mark the first level as failed
+            if (firstLevel.status !== 'FAILED') {
+                await prisma.levelProgress.update({
+                    where: { id: firstLevel.id },
+                    data: {
+                        status: 'FAILED',
+                        completedAt: new Date()
+                    }
+                });
+
+                // Send SSE update for forced level failure
+                await publishJobUpdateToRedis(jobId, {
+                    progressPercent: 0,
+                    eventType: jobType,
+                    status: "LEVEL_FAILED_QUEUE_EXHAUSTED",
+                    message: `Level marked as failed due to queue retry exhaustion`,
+                    error: `All queue retries exhausted`,
+                    candidateId,
+                    attemptNumber: 3,
+                    maxAttempts: 3
+                });
+            }
+            
+            // Force mark the stage as failed
+            if (stageProgress.status !== 'FAILED') {
+                await prisma.stageProgress.update({
+                    where: { id: stageProgress.id },
+                    data: {
+                        status: 'FAILED',
+                        feedbackNotes: `${jobType} processing failed due to queue retry exhaustion`,
+                        completedAt: new Date()
+                    }
+                });
+
+                // Send SSE update for forced stage failure
+                await publishJobUpdateToRedis(jobId, {
+                    progressPercent: 0,
+                    eventType: jobType,
+                    status: "STAGE_FAILED_QUEUE_EXHAUSTED", 
+                    message: `${jobType} stage marked as failed due to queue retry exhaustion`,
+                    error: `All queue retries exhausted`,
+                    candidateId,
+                    attemptNumber: 3,
+                    maxAttempts: 3
+                });
+            }
+
+            // Force mark candidate progress as failed
+            if (candidateProgress.status !== 'FAILED') {
+                await prisma.candidateProgress.update({
+                    where: { id: candidateProgress.id },
+                    data: {
+                        status: 'FAILED',
+                        rejectionReason: `${jobType} processing failed due to queue retry exhaustion`,
+                        completedAt: new Date()
+                    }
+                });
+
+                // Send SSE update for forced candidate failure
+                await publishJobUpdateToRedis(jobId, {
+                    progressPercent: 0,
+                    eventType: jobType,
+                    status: "CANDIDATE_FAILED_QUEUE_EXHAUSTED",
+                    message: `Candidate processing marked as failed due to queue retry exhaustion`,
+                    error: `All queue retries exhausted`,
+                    candidateId,
+                    attemptNumber: 3,
+                    maxAttempts: 3
+                });
+            }
+            
+            return true; // Indicate we forced failure updates
+        }
+        
+        return false;
+    } catch (error) {
+        console.error(`Error checking all attempts failed for candidate ${candidateId}:`, error);
+        // Don't throw error to avoid failing the sourcing job
+        return false; // Indicate we couldn't determine failure state       
+    }
+}
+
+
+/**
+ * Generic credit management function that works with any job type
+ * @param {Object} prisma - Prisma database client
+ * @param {Object} job - Bull queue job object
+ * @param {string} organizationId - Organization ID
+ * @param {string} jobId - Job ID for SSE notifications
+ * @param {string} candidateId - Candidate ID being processed
+ * @param {string} attachmentId - Attachment ID (if applicable)
+ * @param {string} jobType - Job type from JOB_TYPES (SOURCING, ASSESSMENT, SCREENING, etc.)
+ * @param {string} displayName - Human-readable name for the job type (optional)
+ * @returns {Object} CreditManagementService instance
+ * 
+ * @example
+ * // For sourcing jobs:
+ * const creditService = await handleCreditManagement(prisma, job, orgId, jobId, candidateId, attachmentId, JOB_TYPES.SOURCING, 'resume analysis');
+ * 
+ * // For assessment jobs:
+ * const creditService = await handleCreditManagement(prisma, job, orgId, jobId, candidateId, null, JOB_TYPES.ASSESSMENT, 'candidate assessment');
+ * 
+ * // For screening jobs:
+ * const creditService = await handleCreditManagement(prisma, job, orgId, jobId, candidateId, null, JOB_TYPES.SCREENING, 'telephonic screening');
+ */
+export async function handleCreditManagement(prisma, job, organizationId, jobId, candidateId, attachmentId, jobType, jobDisplayName = null) {
+    
+    const creditService = new CreditManagementService(prisma);
+    const creditCheckResult = await creditService.checkCreditAvailability(
+        organizationId,
+        jobType,
+        1
+    );
+    
+    if (!creditCheckResult.hasCredits) {
+        const displayName = jobDisplayName || jobType.toLowerCase();
+        const errorMessage = `Insufficient credits for ${displayName}. Available: ${creditCheckResult.availableCredits}, Required: 1`;
+        await job.updateProgress(100);
+        
+        // Send failure notification
+        await publishJobUpdateToRedis(jobId, {
+            progressPercent: 100,
+            eventType: jobType,
+            status: "FAILED",
+            message: errorMessage,
+            candidateId,
+            error: 'INSUFFICIENT_CREDITS'
+        });
+        
+        throw new UnrecoverableError(errorMessage);
+    }
+  
+    try {
+        const consumptionResult = await creditService.consumeCredits(
+            organizationId,
+            jobType,
+            1,
+            `${jobDisplayName} - credit consumed upfront to prevent race conditions`,
+            {
+                jobId: jobId,
+                candidateId: candidateId,
+                attachmentId: attachmentId,
+                timestamp: new Date().toISOString(),
+                source: `${jobType.toLowerCase()}_job_upfront_consumption`
+            }
+        );
+        
+        console.log(`[${jobType} JOB] Successfully consumed 1 credit upfront for ${jobDisplayName}. Remaining credits: ${consumptionResult.remainingCredits} for organization: ${organizationId}`);
+        
+        // Store credit consumption info for potential refund if job fails
+        job.data.creditConsumed = true;
+        job.data.creditAmount = 1;
+        
+        return creditService;
+        
+    } catch (creditConsumptionError) {
+        const errorMessage = `Credit consumption failed for organization ${organizationId}: ${creditConsumptionError.message}`;
+        console.error(`[${jobType} JOB] ${errorMessage}`);
+        
+        // Send failure notification
+        await publishJobUpdateToRedis(jobId, {
+            progressPercent: 100,
+            eventType: jobType,
+            status: "FAILED",
+            message: errorMessage,
+            candidateId,
+            error: 'CREDIT_CONSUMPTION_FAILED'
+        });
+        
+        // Credit consumption failure is unrecoverable - don't retry
+        throw new UnrecoverableError(errorMessage);
+    }
+}
+export async function refundCredits(prisma, organizationId, creditAmount, reason, metadata = {}, jobType) {
+    try {
+
+        // Get current credit record to reduce consumed credits
+        const creditRecord = await prisma.organizationCredit.findUnique({
+            where: {
+                organizationId_serviceType: {
+                    organizationId,
+                    serviceType: jobType
+                }
+            }
+        });
+        
+        if (!creditRecord) {
+            console.error(`[${jobType}] No credit record found for refund - organization: ${organizationId}`);
+            return;
+        }
+        
+        // Reduce consumed credits (effectively refunding them)
+        await prisma.organizationCredit.update({
+            where: {
+                organizationId_serviceType: {
+                    organizationId,
+                    serviceType: jobType
+                }
+            },
+            data: {
+                consumedCredits: Math.max(0, creditRecord.consumedCredits - creditAmount),
+                lastUpdated: new Date()
+            }
+        });
+        
+        // Log the refund transaction
+        await prisma.creditTransaction.create({
+            data: {
+                organizationId,
+                serviceType: jobType,
+                creditType: 'REFUND',
+                amount: creditAmount,
+                transactionType: 'ADDED',
+                description: `Credit refund: ${reason}`,
+                metadata: JSON.stringify(metadata),
+                createdAt: new Date()
+            }
+        });
+
+        console.log(`[${jobType}] Successfully refunded ${creditAmount} credits for organization: ${organizationId}`);
+
+    } catch (refundError) {
+        console.error(`[${jobType}] Failed to refund credits for organization ${organizationId}:`, refundError.message);
+        // Don't throw - refund failure shouldn't block error handling
+    }
+}
+
+export async function handleJobFailureAndRefund(prisma, job, error, organizationId, jobId, candidateId, jobType) {
+    const isFinalAttempt = (job.attemptsMade + 1) >= job.opts.attempts;
+    
+    // If credits were consumed and this is the final attempt, refund them
+    if (isFinalAttempt && job.data.creditConsumed && job.data.creditAmount) {
+       await refundCredits(
+           prisma,
+           organizationId,
+           job.data.creditAmount,
+           `Job failed after ${job.opts.attempts} attempts: ${error.message}`,
+           {
+               jobId: jobId,
+                candidateId: candidateId,
+                attemptsMade: job.attemptsMade + 1,
+                maxAttempts: job.opts.attempts,
+                errorMessage: error.message,
+                timestamp: new Date().toISOString()
+            },
+            jobType
+        );
+    }
+    
+    if (isFinalAttempt) {
+        console.log(`Final attempt failed for job ${job.id}, will be marked as failed by Bull Queue`);
+    }
+}
+
+/**
+ * Create a contextual error handler for a specific job type
+ * @param {string} jobType - The job type from JOB_TYPES
+ * @returns {Object} Object with categorizeError and getUserFriendlyErrorMessage functions
+ * 
+ * @example
+ * const errorHandler = createContextualErrorHandler('SOURCING');
+ * const category = errorHandler.categorize(error);
+ * const message = errorHandler.getMessage(error, category);
+ */
+export function createContextualErrorHandler(jobType) {
+    return {
+        categorize: (error) => categorizeError(error, jobType),
+        getMessage: (error, category, customContext = null) => 
+            getUserFriendlyErrorMessage(error, category, jobType, customContext),
+        
+        // Convenience method that does both categorization and message generation
+        handleError: (error, customContext = null) => {
+            const category = categorizeError(error, jobType);
+            const message = getUserFriendlyErrorMessage(error, category, jobType, customContext);
+            return { category, message };
+        }
+    };
+}
+
+/**
+ * Quick error handling utility for any job type
+ * @param {Error} error - The error to handle
+ * @param {string} jobType - The job type for context
+ * @param {string} customContext - Optional custom context
+ * @returns {Object} Object with category and message
+ */
+export function handleErrorQuick(error, jobType, customContext = null) {
+    const category = categorizeError(error, jobType);
+    const message = getUserFriendlyErrorMessage(error, category, jobType, customContext);
+    return { category, message };
+}
+
+/**
+ * USAGE EXAMPLES FOR DIFFERENT JOB TYPES
+ * 
+ * ========================================
+ * SOURCING JOB EXAMPLE:
+ * ========================================
+ * 
+ * import { JOB_TYPES, handleCreditManagement, executeWithProgress, checkAndHandleAllAttemptsFailed } from './utils/common.js';
+ * 
+ * async function sourcingJobProcessor(job, prisma) {
+ *   const { organizationId, candidateId, attachmentId } = job.data;
+ *   const jobId = job.id;
+ *   
+ *   // Create contextual error handler for sourcing jobs
+ *   const errorHandler = createContextualErrorHandler(JOB_TYPES.SOURCING);
+ * 
+ *   try {
+ *     // Handle credit management for sourcing
+ *     await handleCreditManagement(prisma, job, organizationId, jobId, candidateId, attachmentId, JOB_TYPES.SOURCING, 'resume analysis');
+ * 
+ *     // Execute steps with progress tracking
+ *     await executeWithProgress(jobId, candidateId, 'VALIDATION', async () => {
+ *       // Validate resume data
+ *     }, JOB_TYPES.SOURCING);
+ * 
+ *     await executeWithProgress(jobId, candidateId, 'PROCESSING', async () => {
+ *       // Process resume with AI
+ *     }, JOB_TYPES.SOURCING);
+ * 
+ *   } catch (error) {
+ *     // Enhanced error handling with context
+ *     const { category, message } = errorHandler.handleError(error, 'resume');
+ *     console.error(`[SOURCING ERROR] ${category}: ${message}`, error);
+ *     
+ *     await checkAndHandleAllAttemptsFailed(prisma, candidateId, jobId, JOB_TYPES.SOURCING);
+ *     throw error;
+ *   }
+ * }
+ * 
+ * ========================================
+ * ASSESSMENT JOB EXAMPLE:
+ * ========================================
+ * 
+ * async function assessmentJobProcessor(job, prisma) {
+ *   const { organizationId, candidateId } = job.data;
+ *   const jobId = job.id;
+ * 
+ *   try {
+ *     // Handle credit management for assessment
+ *     await handleCreditManagement(prisma, job, organizationId, jobId, candidateId, null, JOB_TYPES.ASSESSMENT, 'candidate assessment');
+ * 
+ *     // Execute assessment steps with enhanced error context
+ *     await executeWithProgress(jobId, candidateId, 'INIT', async () => {
+ *       // Initialize assessment
+ *     }, JOB_TYPES.ASSESSMENT);
+ * 
+ *     await executeWithProgress(jobId, candidateId, 'PROCESSING', async () => {
+ *       // Process assessment responses
+ *     }, JOB_TYPES.ASSESSMENT);
+ * 
+ *   } catch (error) {
+ *     // Quick error handling for assessment context
+ *     const { category, message } = handleErrorQuick(error, JOB_TYPES.ASSESSMENT);
+ *     
+ *     // Log with assessment-specific context
+ *     if (category === ErrorCategories.ASSESSMENT_CONFIG) {
+ *       console.error('[ASSESSMENT CONFIG ERROR] Assessment configuration issue:', message);
+ *     } else if (category === ErrorCategories.QUESTION_LOADING) {
+ *       console.error('[QUESTION LOADING ERROR] Failed to load questions:', message);
+ *     }
+ *     
+ *     await checkAndHandleAllAttemptsFailed(prisma, candidateId, jobId, JOB_TYPES.ASSESSMENT);
+ *     throw error;
+ *   }
+ * }
+ * 
+ * ========================================
+ * SCREENING JOB EXAMPLE:
+ * ========================================
+ * 
+ * async function screeningJobProcessor(job, prisma) {
+ *   const { organizationId, candidateId } = job.data;
+ *   const jobId = job.id;
+ * 
+ *   try {
+ *     // Handle credit management for screening
+ *     await handleCreditManagement(prisma, job, organizationId, jobId, candidateId, null, JOB_TYPES.SCREENING, 'telephonic screening');
+ * 
+ *     // Execute screening steps with call-specific error context
+ *     await executeWithProgress(jobId, candidateId, 'VALIDATION', async () => {
+ *       // Validate call recording - errors here will be contextualized as 'call recording' issues
+ *     }, JOB_TYPES.SCREENING);
+ * 
+ *     await executeWithProgress(jobId, candidateId, 'PROCESSING', async () => {
+ *       // Generate screening report
+ *     }, JOB_TYPES.SCREENING);
+ * 
+ *   } catch (error) {
+ *     // Handle screening-specific errors
+ *     const category = categorizeError(error, JOB_TYPES.SCREENING);
+ *     const message = getUserFriendlyErrorMessage(error, category, JOB_TYPES.SCREENING, 'call recording');
+ *     
+ *     // Handle communication errors specifically
+ *     if (category === ErrorCategories.CALL_FAILED) {
+ *       console.error('[CALL ERROR] Call processing failed:', message);
+ *       // Could trigger call retry logic here
+ *     } else if (category === ErrorCategories.RECORDING) {
+ *       console.error('[RECORDING ERROR] Recording processing failed:', message);
+ *       // Could trigger alternative processing method
+ *     }
+ *     
+ *     await checkAndHandleAllAttemptsFailed(prisma, candidateId, jobId, JOB_TYPES.SCREENING);
+ *     throw error;
+ *   }
+ * }
+ * 
+ * ========================================
+ * ERROR HANDLING EXAMPLES:
+ * ========================================
+ * 
+ * // Example 1: Basic error handling
+ * try {
+ *   await someOperation();
+ * } catch (error) {
+ *   const { category, message } = handleErrorQuick(error, JOB_TYPES.SOURCING);
+ *   console.error(`Error: ${message}`);
+ * }
+ * 
+ * // Example 2: Contextual error handler
+ * const errorHandler = createContextualErrorHandler(JOB_TYPES.ASSESSMENT);
+ * try {
+ *   await processAssessment();
+ * } catch (error) {
+ *   const { category, message } = errorHandler.handleError(error, 'assessment questions');
+ *   if (category === ErrorCategories.QUESTION_LOADING) {
+ *     // Handle question loading error specifically
+ *   }
+ * }
+ * 
+ * // Example 3: Custom context for different file types
+ * try {
+ *   await processDocument();
+ * } catch (error) {
+ *   const category = categorizeError(error, JOB_TYPES.SOURCING);
+ *   const message = getUserFriendlyErrorMessage(error, category, JOB_TYPES.SOURCING, 'PDF resume');
+ *   // Message will be contextualized for "PDF resume" instead of generic "resume"
+ * }
+ */

@@ -1,0 +1,16 @@
+{
+  "title": "Activité Récente",
+  "description": "Dernières mises à jour de votre processus de recrutement",
+  "loadingActivity": "Chargement de l'activité récente...",
+  "failedToLoad": "Échec du chargement de l'activité",
+  "noRecentActivity": "Aucune activité récente",
+  "noActivityFound": "Aucune activité de recrutement trouvée pour votre organisation",
+  "applicationSubmitted": "Candidature soumise",
+  "interviewScheduled": "Entretien programmé",
+  "offerExtended": "Offre étendue",
+  "hired": "Embauché",
+  "activityUpdate": "Mise à jour d'activité",
+  "failedToFetchActivity": "Échec de la récupération de l'activité récente",
+  "failedToConnect": "Échec de la connexion au serveur",
+  "noActivityData": "Aucune donnée d'activité disponible"
+}

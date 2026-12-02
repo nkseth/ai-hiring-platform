@@ -1,0 +1,285 @@
+{
+  "jobFitScore": {
+    "title": "Job Fit",
+    "labels": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor",
+      "maybe": "Maybe",
+      "no": "No",
+      "unknown": "Unknown"
+    },
+    "tooltips": {
+      "scoreExplanation": "Job fit score based on skills, experience, and requirements match"
+    }
+  },
+  "languageDisplay": {
+    "title": "Languages",
+    "noLanguageInfo": "No language information available",
+    "proficiencyLevels": {
+      "native": "Native",
+      "fluent": "Fluent",
+      "advanced": "Advanced",
+      "proficient": "Proficient",
+      "intermediate": "Intermediate", 
+      "basic": "Basic",
+      "beginner": "Beginner"
+    }
+  },
+  "levelProgress": {
+    "title": "Stage Progress",
+    "levelCount": "{{count}} stages",
+    "levelScore": "Stage Score",
+    "started": "Started",
+    "completed": "Completed",
+    "attempts": "Attempts",
+    "attemptCount": "{{count}}",
+    "buttons": {
+      "attemptScreening": "Attempt Screening",
+      "addCandidate": "Start Assessment",
+      "startAssessment": "Start Assessment",
+      "sendOffer": "Mark as Offer Sent",
+      "scheduleInterview": "Schedule Interview"
+    },
+    "status": {
+      "assessmentStarted": "Assessment has started. Status will update when the assessment ends.",
+      "interviewStarted": "Interview has started. Status will update when the interview ends.",
+      "offerStageReady": "Offer stage will activate when ready.",
+      "offerSent": "🎉 Congratulations! An offer has been sent to this candidate."
+    },
+    "loading": {
+      "screening": "Processing...",
+      "assessment": "Starting...",
+      "offer": "Sending...",
+      "interview": "Scheduling interview..."
+    },
+    "levels": "levels"
+  },
+  "loadingState": {
+    "loading": "Loading stage data...",
+    "processingStage": "Processing stage information..."
+  },
+  "offerSummary": {
+    "title": "Offer Marked as sent — Candidate Notified",
+    "description": "The offer has been successfully delivered to the candidate's inbox. We've notified them and they have all the details needed to review the offer. You can follow up if you need to speed up the process or provide additional clarification.",
+    "congratulations": "Offer Successfully Sent"
+  },
+  "realTimeProcessing": {
+    "title": "Live Updates",
+    "progress": "Progress",
+    "candidateId": "Candidate ID",
+    "processingStage": "Processing Stage", 
+    "stageType": "Stage Type",
+    "currentStatus": "Current Status",
+    "lastUpdated": "Last Updated",
+    "liveUpdatesActive": "Live updates active",
+    "stageNames": {
+      "sourcing": "Resume Processing",
+      "screening": "AI Screening Call",
+      "assessment": "Assessment Processing", 
+      "interview": "Interview Analysis",
+      "offer": "Offer Processing",
+      "jobProgress": "General Processing"
+    },
+    "statusLabels": {
+      "inProgress": "In Progress",
+      "completed": "Completed",
+      "failed": "Failed",
+      "pending": "Pending"
+    }
+  },
+  "resumeQuality": {
+    "title": "Resume Quality Assessment",
+    "overallQuality": "Overall Quality",
+    "metrics": {
+      "layoutQuality": "Layout Quality",
+      "grammarSpelling": "Grammar & Spelling",
+      "jobTailored": "Job Tailored",
+      "quantifiedImpact": "Quantified Impact",
+      "lengthAppropriate": "Appropriate Length"
+    },
+    "qualityLevels": {
+      "excellent": "Excellent",
+      "good": "Good", 
+      "average": "Average",
+      "poor": "Poor"
+    },
+    "grammarLevels": {
+      "none": "None",
+      "minor": "Minor",
+      "moderate": "Moderate", 
+      "numerous": "Numerous"
+    },
+    "lengthLevels": {
+      "appropriate": "Appropriate",
+      "tooLong": "Too Long",
+      "tooBrief": "Too Brief"
+    },
+    "indicators": {
+      "present": "Present",
+      "missing": "Missing",
+      "tailored": "Tailored",
+      "notTailored": "Not Tailored",
+      "hasImpact": "Has Impact",
+      "noImpact": "No Impact"
+    }
+  },
+  "stageStatus": {
+    "notStarted": "Not Started",
+    "inProgress": "In Progress", 
+    "completed": "Completed",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "onHold": "On Hold"
+  },
+  "screeningSummary": {
+    "tabs": {
+      "summary": "Executive Summary",
+      "communication": "Communication",
+      "experience": "Experience",
+      "evaluation": "Final Evaluation"
+    },
+    "executiveSummary": {
+      "title": "Executive Summary",
+      "recommendation": "Recommendation",
+      "roleLevel": "Role Level",
+      "analysisConfirmed": "Analysis Confirmed",
+      "aiGeneratedSummary": "AI-Generated Summary",
+      "overallScore": "Overall Score",
+      "weightedComposite": "Weighted composite score",
+      "jobFitScore": "Job Fit Score",
+      "roleSpecificFit": "Role-Specific Fit",
+      "fitForRoleRequirements": "Fit for specific role requirements",
+      "analysisQuality": "Analysis Quality & Metadata",
+      "aiConfidence": "AI Confidence",
+      "transcriptQuality": "Transcript Quality",
+      "analysis": "Analysis",
+      "callOutcomeDetails": "Call Outcome Details",
+      "callType": "Call Type",
+      "callReason": "Call Reason",
+      "callStatus": "Call Status",
+      "nextSteps": "Next Steps & Follow-up",
+      "focusAreas": "Focus Areas for Next Interview",
+      "followUpQuestions": "Follow-up Questions Needed",
+      "redFlags": "Red Flags & Risk Assessment",
+      "riskLevel": "Risk Level",
+      "levelCompletion": "Level Completion Required",
+      "stageCompletion": "Stage Completion Required",
+      "newAttemptNeeded": "New Attempt Required",
+      "outcomeType": "Outcome Type",
+      "outcomeStatus": "Outcome Status",
+      "completionActions": "Completion Actions",
+      "shouldCompleteLevel": "Should complete level",
+      "shouldCompleteStage": "Should complete stage",
+      "shouldCreateNewAttempt": "Should create new attempt"
+    },
+    "communication": {
+      "title": "Communication Proficiency Analysis",
+      "overallScore": "Overall Communication Score",
+      "verbalFluency": "Verbal Fluency Score",
+      "grammarVocabulary": "Grammar & Vocabulary Rating",
+      "fillerWordsAnalysis": "Filler Words Analysis",
+      "fillerWordPercentage": "Filler Word Percentage",
+      "pronunciation": "Pronunciation Rating",
+      "listeningResponsiveness": "Listening & Responsiveness",
+      "interviewTone": "Overall Interview Tone",
+      "tone": "Tone",
+      "communicationNotes": "Communication Notes"
+    },
+    "experience": {
+      "roleUnderstanding": "Role Understanding & Intent",
+      "roleUnderstandingScore": "Role Understanding Score",
+      "jobRoleUnderstanding": "Job Role Understanding",
+      "storytellingClarity": "Experience Storytelling Clarity",
+      "motivationLevel": "Motivation Level",
+      "projectComplexity": "Project Complexity",
+      "technologiesMentioned": "Technologies Mentioned",
+      "salaryExpectation": "Salary Expectation Mentioned",
+      "salaryRange": "Salary Range",
+      "jobSwitchReason": "Job Switch Reason",
+      "experienceValidation": "Experience Validation & Consistency",
+      "experienceScore": "Experience Validation Score",
+      "resumeConsistency": "Resume-Call Consistency",
+      "employmentGaps": "Employment Gaps Discussed",
+      "inflatedClaims": "Inflated Claims Detected",
+      "experienceRelevance": "Experience Relevance Score",
+      "leadershipExamples": "Leadership Examples",
+      "consistencyNotes": "Consistency Notes",
+      "technicalAssessment": "Technical Assessment",
+      "technicalProficiency": "Technical Proficiency Level",
+      "criticalSkillsMet": "Critical Skills Met",
+      "criticalSkillsMissing": "Critical Skills Missing"
+    },
+    "evaluation": {
+      "finalRecommendation": "Final Recommendation",
+      "recommendation": "Recommendation",
+      "cultureFit": "Culture Fit",
+      "roleSpecificThresholds": "Role-Specific Thresholds",
+      "passingThreshold": "Passing Threshold",
+      "currentScore": "Current Score",
+      "topStrengths": "Top Strengths",
+      "areasOfConcern": "Areas of Concern",
+      "behavioralIndicators": "Behavioral Indicators",
+      "enthusiasm": "Enthusiasm",
+      "preparedness": "Preparedness",
+      "questionsQuality": "Questions Asked Quality",
+      "cultureFitAssessment": "Culture Fit Assessment",
+      "availability": "Availability",
+      "nextAvailable": "Next Available",
+      "interviewerComments": "Interviewer Final Comments"
+    },
+    "statusLabels": {
+      "pending": "Pending",
+      "notSpecified": "Not Specified",
+      "yes": "Yes",
+      "no": "No", 
+      "maybe": "Maybe",
+      "moveToNextRound": "Move to Next Round",
+      "holdForReview": "Hold for Review",
+      "reject": "Reject",
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor",
+      "consistent": "Consistent",
+      "partiallyConsistent": "Partially Consistent",
+      "inconsistent": "Inconsistent",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "junior": "Junior",
+      "midLevel": "Mid Level",
+      "senior": "Senior",
+      "executive": "Executive",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "metadata": {
+      "analysisTimestamp": "Analysis Timestamp",
+      "callDuration": "Call Duration",
+      "interviewDate": "Interview Date",
+      "interviewer": "Interviewer",
+      "candidateName": "Candidate Name",
+      "jobTitle": "Job Title",
+      "scheduleRequested": "Schedule Requested",
+      "callTermination": "Call Termination Reason"
+    }
+  },
+  "common": {
+    "score": "Score",
+    "status": "Status",
+    "date": "Date",
+    "time": "Time",
+    "duration": "Duration",
+    "notes": "Notes",
+    "feedback": "Feedback",
+    "noData": "No data available",
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "retry": "Retry",
+    "refresh": "Refresh"
+  }
+}

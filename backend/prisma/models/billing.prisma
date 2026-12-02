@@ -1,0 +1,232 @@
+model Payment {
+  id               Int               @id @default(autoincrement())
+  userId           Int               @map("user_id")
+  organizationId   Int?              @map("organization_id") // Make it optional for backward compatibility
+  planId           Int?              @map("plan_id") // Link to billing plan (optional for backward compatibility)
+  uniqueId         String            @unique @map("unique_id") @db.Uuid
+  transactionId    Int?              @unique @map("transaction_id")
+  bankTxnId        String?           @map("bank_txn_id")
+  pgTxnId          String            @map("pg_txn_id")
+  orderId          String            @unique @map("order_id")
+  udf1             String?
+  udf2             String?
+  paymentMethod    String?           @map("payment_method")
+  paymentStatus    PaymentStatusEnum @map("payment_status")
+  amount           Decimal
+  currency         String?           @default("USD") @db.VarChar(3) // Add currency support
+  paymentGateway   PaymentGateway?   @relation(fields: [paymentGatewayId], references: [id])
+  paymentGatewayId Int? // Link to PaymentGateway used for this payment
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("payments")
+}
+
+model PaymentGateway {
+  id        Int                @id @default(autoincrement())
+  name      PaymentGatewayEnum
+  config    Json? // Store API keys, metadata, etc.
+  payments  Payment[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@map("payment_gateways")
+}
+
+model TempPendingPayment {
+  id             Int                @id @default(autoincrement())
+  userId         Int                @map("user_id")
+  organizationId Int?               @map("organization_id") // Optional for backward compatibility
+  planId         Int?               @map("plan_id") // Link to billing plan
+  paymentAmount  Decimal            @map("payment_amount")
+  orderId        String             @map("order_id")
+  udf1           String?
+  paymentGateway PaymentGatewayEnum @map("payment_gateway")
+  ipAddress      String             @map("ip_address")
+  checkCount     Int                @map("check_count")
+  currency       String?            @default("USD") @db.VarChar(3) // Add currency support
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([orderId, paymentGateway])
+  @@map("temp_pending_payments")
+}
+
+model VerificationRequest {
+  id                          Int                  @id @default(autoincrement())
+  userId                      Int                  @map("user_id")
+  verificationType            VerificationTypeEnum @map("verification_type")
+  verificationToken           String               @map("verification_token") @db.Uuid
+  verificationValue           String?              @map("verification_value")
+  verificationPayload         Json?                @map("verification_payload")
+  verificationExpiresAt       DateTime             @map("verification_expires_at") @db.Timestamptz
+  createVerificationAttempts  Int                  @map("create_verification_attempts")
+  invalidVerificationAttempts Int                  @map("invalid_verification_attempts")
+  createdAt                   DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                   DateTime             @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([verificationType, userId])
+  @@map("verification_requests")
+}
+
+model BillingSubscription {
+  id                    Int                @id @default(autoincrement())
+  organizationId        Int                @map("organization_id")
+  billingPlanId         String?            @map("billing_plan_id")
+  gatewayType           PaymentGatewayEnum @map("gateway_type")
+  gatewaySubscriptionId String             @map("gateway_subscription_id")
+  status                SubscriptionStatus
+  currentPeriodStart    DateTime           @map("current_period_start") @db.Timestamptz
+  currentPeriodEnd      DateTime           @map("current_period_end") @db.Timestamptz
+  cancelAtPeriodEnd     Boolean            @default(false) @map("cancel_at_period_end")
+  cancelledAt           DateTime?          @map("cancelled_at") @db.Timestamptz
+  gatewayData           Json?              @map("gateway_data") @db.JsonB
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  organization Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([gatewaySubscriptionId, gatewayType])
+  @@index([organizationId])
+  @@index([gatewayType])
+  @@index([status])
+  @@index([gatewaySubscriptionId])
+  @@map("billing_subscriptions")
+}
+
+model BillingTransaction {
+  id                   Int                @id @default(autoincrement())
+  organizationId       Int                @map("organization_id")
+  billingPlanId        String?            @map("billing_plan_id")
+  amount               Decimal            @db.Decimal(10, 2)
+  currency             String             @db.VarChar(3)
+  status               PaymentStatusEnum
+  gatewayType          PaymentGatewayEnum @map("gateway_type")
+  gatewayTransactionId String             @map("gateway_transaction_id")
+  gatewayData          Json?              @map("gateway_data") @db.JsonB
+  invoiceId            String?            @map("invoice_id")
+  failureReason        String?            @map("failure_reason") @db.Text
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz
+
+  // Relations
+  organization Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([organizationId])
+  @@index([gatewayTransactionId])
+  @@index([gatewayType])
+  @@index([status])
+  @@index([createdAt])
+  @@map("billing_transactions")
+}
+
+model OrganizationCredit {
+  id                  Int             @id @default(autoincrement())
+  organizationId      Int             @map("organization_id")
+  serviceType         CoreServiceEnum @map("service_type")
+  subscriptionCredits Decimal         @default(0) @map("subscription_credits") @db.Decimal(10, 2)
+  boosterCredits      Decimal         @default(0) @map("booster_credits") @db.Decimal(10, 2)
+  consumedCredits     Decimal         @default(0) @map("consumed_credits") @db.Decimal(10, 2)
+  subscriptionId      String?         @map("subscription_id")
+  lastUpdated         DateTime        @default(now()) @map("last_updated") @db.Timestamptz
+  createdAt           DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  // Relations
+  organization Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  // Unique constraint for organization-service combination
+  @@unique([organizationId, serviceType], name: "organizationId_serviceType")
+  // Indexes for performance
+  @@index([organizationId])
+  @@index([serviceType])
+  @@index([subscriptionId])
+  @@map("organization_credits")
+}
+
+model CreditTransaction {
+  id              Int             @id @default(autoincrement())
+  organizationId  Int             @map("organization_id")
+  serviceType     CoreServiceEnum @map("service_type")
+  creditType      String          @map("credit_type")
+  amount          Decimal         @db.Decimal(10, 2)
+  transactionType String          @map("transaction_type")
+  description     String
+  subscriptionId  String?         @map("subscription_id")
+  metadata        Json?           @db.JsonB
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  // Relations
+  organization Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  // Indexes for performance
+  @@index([organizationId])
+  @@index([serviceType])
+  @@index([creditType])
+  @@index([transactionType])
+  @@index([createdAt])
+  @@index([subscriptionId])
+  @@map("credit_transactions")
+}
+
+model CreditConsumptionRate {
+  id          Int             @id @default(autoincrement())
+  serviceName ServiceNameEnum @map("service_name")
+  credits     Decimal
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("default_credit_consumption")
+}
+
+model CurrenciesConversionPerOrganization {
+  id             Int           @id @default(autoincrement())
+  organizationId Int           @map("organization_id")
+  currencyId     Int           @map("currency_id")
+  credits        Decimal       @map("conversion_rate")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  // Relations
+  organization   Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  currency       currencyRates @relation(fields: [currencyId], references: [currencyId], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([organizationId])
+  @@index([currencyId])
+  @@map("currencies_conversion_per_organization")
+}
+
+model currencyRates {
+  currencyId  Int                                   @id @default(autoincrement())
+  currency    String                                @unique
+  defaultRate Decimal                               @unique
+  isActive    Boolean                               @default(true)
+  // Relation to CurrenciesConversionPerOrganization
+  conversions CurrenciesConversionPerOrganization[]
+
+  organizations        Organizations[]
+  verificationRequests OrganizationVerificationRequest[]
+
+  @@map("currency_rates")
+}
+
+model Settings {
+  id               Int      @id @default(1)
+  quote            String   @db.Text
+  quotedBy         String   @unique @db.VarChar(255)
+  terms            String   @db.Text
+  termsUpdatedAt   DateTime @updatedAt @map("terms_updated_at") @db.Timestamptz
+  privacy          String   @db.Text
+  privacyUpdatedAt DateTime @updatedAt @map("privacy_updated_at") @db.Timestamptz
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("settings")
+}

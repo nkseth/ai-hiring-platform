@@ -1,0 +1,57 @@
+{
+  "title": "Bulk Actions",
+  "description": "View and manage all bulk operations across jobs",
+  "jobDescription": "Manage bulk operations for",
+  "details": {
+    "title": "Bulk Action Details",
+    "description": "View bulk action details and progress",
+    "jobInfo": "Job:"
+  },
+  "status": {
+    "pending": "Pending",
+    "processing": "Processing",
+    "completed": "Completed",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "queued": "Queued",
+    "in_progress": "In Progress"
+  },
+  "types": {
+    "advance_stage": "Advance Stage",
+    "send_notification": "Send Notification",
+    "export_data": "Export Data",
+    "archive_candidates": "Archive Candidates",
+    "schedule_screening_call": "Schedule Screening Call",
+    "cancel_screening_call": "Cancel Screening Call",
+    "reschedule_screening_call": "Reschedule Screening Call",
+    "add_to_assessment": "Add to Assessment"
+  },
+  "actions": {
+    "view": "View",
+    "cancel": "Cancel",
+    "retry": "Retry"
+  },
+  "cancelDescription": "Are you sure you want to cancel this bulk action? This cannot be undone.",
+  "error": {
+    "cancelFailed": "Failed to cancel bulk action",
+    "generic": "An error occurred"
+  },
+  "table": {
+    "name": "Name",
+    "type": "Type",
+    "status": "Status",
+    "progress": "Progress",
+    "createdAt": "Created",
+    "actions": "Actions"
+  },
+  "progress": {
+    "processed": "Processed",
+    "total": "Total",
+    "successRate": "Success Rate"
+  },
+  "timeline": "Timeline",
+  "errors": "Error",
+  "showAll": "Show all",
+  "showLess": "Show less",
+  "history": "Bulk Actions History"
+}

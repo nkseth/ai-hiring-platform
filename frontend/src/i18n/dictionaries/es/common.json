@@ -1,0 +1,61 @@
+{
+  "notAvailable": "N/D",
+  "loading": "Cargando...",
+  "error": "Error",
+  "success": "Éxito",
+  "somethingWentWrong": "Algo salió mal",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "edit": "Editar",
+  "create": "Crear",
+  "update": "Actualizar",
+  "search": "Buscar",
+  "filter": "Filtrar",
+  "reset": "Restablecer",
+  "submit": "Enviar",
+  "close": "Cerrar",
+  "back": "Atrás",
+  "next": "Siguiente",
+  "previous": "Anterior",
+  "yes": "Sí",
+  "no": "No",
+  "confirm": "Confirmar",
+  "updating": "Actualizando",
+  "understood": "Entendido",
+  "cancellation": {
+    "title": "Seleccionar Razón de Cancelación",
+    "customReasonLabel": "Razón Personalizada",
+    "customReasonPlaceholder": "Por favor proporciona una razón detallada...",
+    "customReasonLength": "{{current}}/10 caracteres mínimo",
+    "confirmCancel": "Confirmar Cancelación",
+    "cancelling": "Cancelando...",
+    "validation": {
+      "selectReason": "Por favor selecciona una razón de cancelación",
+      "customReasonRequired": "Por favor proporciona una razón personalizada",
+      "customReasonMinLength": "La razón personalizada debe tener al menos 10 caracteres"
+    },
+    "reasons": {
+      "candidate_unavailable": "El candidato ya no está disponible",
+      "schedule_conflict": "Conflicto de horario",
+      "position_filled": "La posición ya ha sido ocupada",
+      "candidate_withdrew": "El candidato retiró su solicitud",
+      "requirements_changed": "Los requisitos del trabajo cambiaron",
+      "budget_constraints": "Restricciones presupuestarias",
+      "technical_issues": "Problemas técnicos",
+      "internal_decision": "Decisión interna de la empresa",
+      "other": "Otra razón"
+    },
+    "descriptions": {
+      "candidate_unavailable": "El candidato ya no está disponible para la evaluación",
+      "schedule_conflict": "No se pudo encontrar un horario adecuado para ambas partes",
+      "position_filled": "La posición ya ha sido ocupada por otro candidato",
+      "candidate_withdrew": "El candidato ha retirado su solicitud",
+      "requirements_changed": "Los requisitos del trabajo han cambiado y ya no coinciden",
+      "budget_constraints": "Las limitaciones presupuestarias han afectado el proceso de contratación",
+      "technical_issues": "Dificultades técnicas que impiden la evaluación",
+      "internal_decision": "Decisión interna de la empresa para pausar o cancelar el proceso",
+      "other": "Por favor proporciona una razón personalizada"
+    }
+  }
+}

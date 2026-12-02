@@ -1,0 +1,93 @@
+{
+  "title": "Plantillas de Correo Electrónico",
+  "description": "Gestiona las plantillas de correo de tu organización",
+  "create": {
+    "title": "Crear Plantilla de Correo",
+    "addTemplate": "Añadir Plantilla",
+    "steps": {
+      "category": "Categoría",
+      "details": "Detalles",
+      "content": "Contenido"
+    },
+    "stepDescriptions": {
+      "category": "Elige la categoría y el tipo de correo para tu plantilla",
+      "details": "Establece el nombre, asunto y variables de la plantilla",
+      "content": "Escribe el contenido de tu correo"
+    },
+    "selectCategory": "Seleccionar Categoría",
+    "emailType": "Tipo de Correo",
+    "selectEmailType": "Selecciona el correo específico al que apunta esta plantilla",
+    "pleaseSelectEmailType": "Por favor selecciona un tipo de correo específico arriba.",
+    "noEmailTypes": "Esta categoría no tiene tipos de correo específicos. Se creará una plantilla general para toda la categoría.",
+    "templateName": "Nombre de la Plantilla *",
+    "emailSubject": "Asunto del Correo *",
+    "availableVariables": "Variables Disponibles",
+    "useInSubjectAndContent": "úsaras en el asunto y contenido",
+    "emailContent": "Contenido del Correo *",
+    "clickToInsertVariable": "Haz clic para insertar variable en el cursor",
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "creating": "Creando...",
+    "createTemplate": "Crear Plantilla",
+    "validation": {
+      "selectCategory": "Por favor selecciona una categoría",
+      "selectEmailType": "Por favor selecciona un tipo de correo"
+    }
+  },
+  "edit": {
+    "title": "Editar Plantilla de Correo",
+    "steps": {
+      "details": "Detalles",
+      "content": "Contenido"
+    },
+    "stepDescriptions": {
+      "details": "Actualiza el nombre y asunto de la plantilla",
+      "content": "Edita el contenido de tu correo e inserta variables"
+    },
+    "templateName": "Nombre de la Plantilla *",
+    "emailSubject": "Asunto del Correo *",
+    "availableVariables": "Variables Disponibles",
+    "useInSubjectAndContent": "úsaras en el asunto y contenido",
+    "emailContent": "Contenido del Correo *",
+    "clickToInsertVariable": "Haz clic para insertar variable en el cursor",
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "updating": "Actualizando...",
+    "updateTemplate": "Actualizar Plantilla"
+  },
+  "preview": {
+    "title": "Vista Previa",
+    "description": "Mira cómo aparecerá este correo para los destinatarios.",
+    "from": "De:",
+    "to": "Para:",
+    "subject": "Asunto:",
+    "lastUpdated": "Última actualización",
+    "variablesUsed": "Variables utilizadas:"
+  },
+  "settings": {
+    "title": "Configuración de Correo",
+    "description": "Configura los ajustes de correo de tu organización",
+    "usingSystemDefault": "Usando valor predeterminado del sistema"
+  },
+  "success": {
+    "created": "Plantilla de correo creada exitosamente",
+    "updated": "Plantilla de correo actualizada exitosamente",
+    "deleted": "Plantilla de correo eliminada exitosamente",
+    "defaultRemoved": "Estado predeterminado eliminado",
+    "defaultSet": "Plantilla establecida como predeterminada"
+  },
+  "error": {
+    "createFailed": "Error al crear la plantilla de correo",
+    "updateFailed": "Error al actualizar la plantilla de correo",
+    "deleteFailed": "Error al eliminar la plantilla de correo"
+  },
+  "delete": {
+    "title": "Eliminar Plantilla de Correo",
+    "description": "¿Estás seguro de que deseas eliminar esta plantilla de correo? Esta acción no se puede deshacer."
+  },
+  "activeDefault": "Predeterminado Activo",
+  "setAsDefault": "Establecer como Predeterminado",
+  "actions": "Acciones"
+}

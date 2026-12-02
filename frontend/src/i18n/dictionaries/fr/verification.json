@@ -1,0 +1,175 @@
+{
+  "header": {
+    "refreshing": "Actualisation...",
+    "verificationStatus": "Statut de Vérification",
+    "allDocumentsApproved": "Tous les documents approuvés",
+    "documentsRemaining": "documents restants",
+    "complete": "Terminé",
+    "inProgress": "En Cours"
+  },
+  "status": {
+    "notstarted": {
+      "title": "Vérification Non Démarrée",
+      "description": "Commencez le processus de vérification pour sécuriser votre compte."
+    },
+    "pending": {
+      "title": "Vérification Requise",
+      "description": "Veuillez soumettre les documents requis pour la vérification."
+    },
+    "underreview": {
+      "title": "Vérification en Cours de Révision",
+      "description": "Vos documents sont en cours de révision par notre équipe."
+    },
+    "approved": {
+      "title": "Organisation Vérifiée",
+      "description": "Votre organisation a été vérifiée avec succès."
+    },
+    "rejected": {
+      "title": "Vérification Rejetée",
+      "description": "Certains documents ont été rejetés. Veuillez les soumettre à nouveau."
+    },
+    "resubmitted": {
+      "title": "Nouvelle Soumission en Révision",
+      "description": "Vos documents soumis à nouveau sont en cours de révision."
+    }
+  },
+  "progress": {
+    "title": "Progression des Documents",
+    "description": "Voir et gérer les documents selon leur statut de vérification.",
+    "noDocuments": "Aucun document trouvé",
+    "verificationComplete": "Vérification terminée",
+    "tabs": {
+      "notSubmitted": "Non Soumis",
+      "pending": "En Attente",
+      "approved": "Approuvés",
+      "rejected": "Rejetés"
+    },
+    "documentStatus": {
+      "notSubmitted": "Non Soumis",
+      "pending": "En Révision",
+      "approved": "Approuvé",
+      "rejected": "Rejeté"
+    },
+    "actions": {
+      "upload": "Télécharger",
+      "resubmit": "Resoumettre",
+      "view": "Voir"
+    },
+    "messages": {
+      "uploadRequired": "Téléchargement requis pour la vérification",
+      "resubmissionRequired": "Nouvelle soumission du document requise",
+      "reviewInProgress": "Révision en cours",
+      "documentApproved": "Document approuvé",
+      "addressFeedback": "Traiter les commentaires et resoumettre",
+      "uploadSuccess": "téléchargé avec succès",
+      "resubmitSuccess": "resoumis avec succès",
+      "refreshError": "Téléchargement réussi, mais échec de mise à jour du statut. Veuillez actualiser la page.",
+      "uploadFailed": "Échec du téléchargement du document",
+      "invalidFileType": "Type de fichier invalide. Veuillez télécharger uniquement des fichiers PDF, JPG ou PNG.",
+      "fileSizeLimit": "La taille du fichier dépasse la limite de 10MB.",
+      "awaitingSubmission": "En attente de soumission",
+      "underReview": "En cours de révision",
+      "requiresResubmission": "Nécessite une nouvelle soumission",
+      "rejectionReason": "Raison",
+      "verificationComplete": "Vérification complète",
+      "noPendingSubmission": "Aucun document en attente de soumission",
+      "noPendingReview": "Aucun document en attente de révision",
+      "noRejectedDocuments": "Aucun document rejeté",
+      "noApprovedDocuments": "Aucun document approuvé"
+    },
+    "sections": {
+      "notSubmitted": "Documents Non Soumis",
+      "pendingReview": "Révision En Attente",
+      "rejectedDocuments": "Documents Rejetés",
+      "approvedDocuments": "Documents Approuvés"
+    }
+  },
+  "requiredDocuments": {
+    "title": "Documents Requis",
+    "description": "Documents nécessaires pour la vérification.",
+    "allowedFormats": "Formats autorisés :",
+    "noDocuments": "Aucun document requis pour la vérification",
+    "noDocumentsDescription": "Votre organisation n'a pas besoin de soumettre de documents pour le moment.",
+    "statuses": {
+      "notSubmitted": "Non Soumis",
+      "submitted": "Soumis",
+      "approved": "Approuvé",
+      "rejected": "Rejeté"
+    },
+    "noFeedback": "Pas encore de commentaires"
+  },
+  "timeline": {
+    "title": "Chronologie de Vérification",
+    "description": "Suivre le progrès de votre processus de vérification.",
+    "noTimeline": "Aucune chronologie de vérification disponible",
+    "noTimelineDescription": "Le processus de vérification n'a pas encore commencé.",
+    "events": {
+      "applicationSubmitted": {
+        "title": "Demande Soumise",
+        "description": "Votre demande de vérification a été soumise et est en cours de traitement.",
+        "badge": "Initial"
+      },
+      "documentApproved": "Le document a été approuvé et vérifié.",
+      "documentRejected": "Le document nécessite une attention et une nouvelle soumission.",
+      "organizationVerified": {
+        "title": "Organisation Vérifiée",
+        "description": "Félicitations ! Votre organisation a été vérifiée avec succès.",
+        "badge": "Terminé"
+      },
+      "rejectionReason": "Raison du Rejet :",
+      "reviewedOn": "Révisé le",
+      "completedOn": "Terminé le"
+    }
+  },
+  "uploadModal": {
+    "title": "Télécharger {{documentName}}",
+    "titleResubmit": "Resoumettre {{documentName}}",
+    "description": "Téléchargez votre document <strong>{{documentName}}</strong>. Assurez-vous que le document est clair et contient toutes les informations requises.",
+    "descriptionResubmit": "Veuillez resoumettre votre document <strong>{{documentName}}</strong>. Traitez les commentaires fournis et assurez-vous de répondre à toutes les exigences.",
+    "required": "Requis pour la vérification",
+    "rejected": "Rejeté",
+    "uploadDocument": "Télécharger le Document",
+    "uploadGuidelines": {
+      "title": "Directives de Téléchargement",
+      "supportedFormats": "Formats supportés : PDF, JPG, JPEG, PNG",
+      "maxFileSize": "Taille maximale du fichier : 10MB",
+      "clearReadable": "Assurer que le document soit clair et lisible",
+      "validNotExpired": "Le document doit être valide et non expiré",
+      "addressFeedback": "Traiter tout commentaire ou rejet précédent"
+    },
+    "uploading": "Téléchargement de {{filename}}...",
+    "processing": "Traitement du document...",
+    "uploadSuccess": "Document téléchargé avec succès !",
+    "uploadError": "Échec du téléchargement du document. Veuillez réessayer.",
+    "buttons": {
+      "upload": "Télécharger le Document",
+      "uploading": "Téléchargement...",
+      "cancel": "Annuler"
+    }
+  },
+  "congratulations": {
+    "title": "🎉 Félicitations !",
+    "description": "Votre organisation a été vérifiée avec succès ! Cliquez sur \"Continuer\" pour accéder à votre tableau de bord avec toutes les fonctionnalités activées.",
+    "verificationComplete": "Vérification Terminée",
+    "allFeaturesAvailable": "Toutes les fonctionnalités sont maintenant disponibles",
+    "buttons": {
+      "continue": "Continuer vers le Tableau de Bord",
+      "logout": "Déconnexion & Reconnexion",
+      "updating": "Mise à jour..."
+    },
+    "messages": {
+      "verified": "🎉 Félicitations ! Votre organisation a été vérifiée !",
+      "organizationVerified": "Organisation vérifiée ! Redirection vers le tableau de bord...",
+      "sessionUpdateError": "Échec de la mise à jour de la session. Veuillez vous déconnecter et vous reconnecter."
+    }
+  },
+  "refreshButton": {
+    "refresh": "Actualiser le Statut",
+    "refreshing": "Actualisation..."
+  },
+  "errors": {
+    "title": "Erreur",
+    "description": "Quelque chose s'est mal passé",
+    "failedToLoad": "Échec du Chargement du Statut"
+  }
+}

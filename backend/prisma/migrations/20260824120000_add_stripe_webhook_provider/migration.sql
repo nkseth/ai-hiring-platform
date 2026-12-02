@@ -1,0 +1,1 @@
+ALTER TYPE "WebhookProvider" ADD VALUE 'STRIPE';

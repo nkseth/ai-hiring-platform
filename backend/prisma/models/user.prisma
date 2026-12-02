@@ -1,0 +1,169 @@
+model User {
+  id               Int           @id @default(autoincrement())
+  firstName        String        @map("first_name") @db.VarChar(100)
+  lastName         String        @map("last_name") @db.VarChar(100)
+  joid             String        @unique @db.VarChar(50)
+  password         String        @db.VarChar(255)
+  email            String        @unique @db.VarChar(255)
+  phone            String        @unique @db.VarChar(20)
+  claimed          Boolean       @default(false)
+  accountStatus    Boolean       @default(true) @map("account_status")
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt        DateTime?     @map("deleted_at") @db.Timestamptz // Soft delete
+  title            String?       @db.VarChar(100)
+  avatar           String?       @db.VarChar(500)
+  emailVerified    Boolean       @default(false) @map("email_verified")
+  mobileVerified   Boolean       @default(false) @map("mobile_verified")
+  resetToken       String?       @map("reset_token") @db.VarChar(255)
+  resetTokenExpiry DateTime?     @map("reset_token_expiry") @db.Timestamptz
+  role             UserEditRoles @default(USER)
+  lastLogin        DateTime?     @map("last_login") @db.Timestamptz
+  firstDemoDone    Boolean       @default(false) @map("first_demo_done")
+
+  //Temp Login as User
+  tempLoginToken             String?   @map("temp_login_token") @db.VarChar(255)
+  tempLoginOtp               String?   @map("temp_login_otp") @db.VarChar(10)
+  tempLoginExpiresAt         DateTime? @map("temp_login_expires_at") @db.Timestamptz
+  tempOtpAttempts            Int       @default(0) @map("temp_otp_attempts")
+  tempTokenAttempts          Int       @default(0) @map("temp_token_attempts")
+  tempTokenLastAttempt       DateTime? @map("temp_token_last_attempt") @db.Timestamptz
+  isGeneratedPasswordByAdmin Boolean   @default(false) @map("is_generated_password_by_admin")
+
+  // Relations
+  attachments                    Attachment[]
+  organizationsAsMaintainer      Organizations[]                   @relation("OrgMaintainer")
+  organizationsAsCreator         Organizations[]                   @relation("OrgCreator")
+  coupons                        Coupons[]
+  jobs                           Jobs[]                            @relation("creator")
+  closedJobs                     Jobs[]                            @relation("closeByUser")
+  interviewParticipants          InterviewParticipant[]            @relation("ParticipantUser")
+  jobOffersReceived              JobOffer[]                        @relation("OfferReceiver")
+  jobOffersManaged               JobOffer[]                        @relation("HiringManager")
+  jobOfferSignatures             JobOfferSignature[]
+  jobUsers                       JobUser[]
+  organizationMembers            OrganizationMember[]
+  payments                       Payment[]
+  profile                        Profile?
+  tempPendingPayments            TempPendingPayment[]
+  verificationRequests           VerificationRequest[]
+  reviewedVerifications          OrganizationVerificationRequest[]
+  currentOrganizationId          Int?                              @default(0) @map("current_organization_id")
+  OrganizationJoinRequest        OrganizationJoinRequest[]         @relation("OrgJoinRequest")
+  OrganizationJoinRequestCreator OrganizationJoinRequest[]         @relation("OrgJoinRequestCreator")
+  countryDocumentsCreated        CountryRequiredDocument[]
+  documentReviewer               DocumentReview[]
+  AnalysisQueue                  AnalysisQueue[]
+  assignedJobs                   Jobs[]                            @relation("AssignedToUser")
+  auditLogs                      AuditLog[] // Audit trail created by this user
+  systemConfigsCreated           SystemConfig[]                    @relation("SystemConfigCreator")
+  systemConfigsUpdated           SystemConfig[]                    @relation("SystemConfigUpdater")
+  OrgHiringFlowCreator           OrgHiringFlow[]                   @relation("OrgHiringFlowCreator")
+  OrgHiringFlowUpdated           OrgHiringFlow[]                   @relation("OrgHiringFlowUpdated")
+  OrgHiringFlowDelete            OrgHiringFlow[]                   @relation("OrgHiringFlowDelete")
+  oauthAccounts                  OauthAccount[]
+  todos                          Todo[] // User's todo items
+  agentPhoneMappingsCreated      AgentPhoneMapping[] // Agent phone mappings created by this user
+  countryLanguageMappingsCreated CountryLanguageMapping[] // Country language mappings created by this user
+  questionnairesCreated          Questionnaire[]         @relation("QuestionnaireCreator") // Questionnaires created by this user
+  questionnaireLinksCreated      JobQuestionnaireLink[]  @relation("QuestionnaireLinker") // Questionnaire-Job links created by this user
+  jobsRequested                  Jobs[]                  @relation("JobRequester") // Jobs requested by this user (for job request workflow)
+  jobsReviewed                   Jobs[]                  @relation("JobReviewer") // Jobs reviewed by this user (for job request workflow)
+  createdBulkActions             BulkAction[]
+
+  // RBAC Relations
+  userRoles                      UserRole[]
+  assignedRoles                  UserRole[]              @relation("RoleAssigner")
+
+  // Comprehensive indexing for performance
+  @@index([email]) // Email lookups (login, search)
+  @@index([phone]) // Phone lookups (verification)
+  @@index([joid]) // JOID lookups
+  @@index([role]) // Role-based filtering
+  @@index([accountStatus]) // Active/inactive users
+  @@index([emailVerified, mobileVerified]) // Verification status
+  @@index([lastLogin]) // Activity tracking
+  @@index([createdAt]) // Registration date queries
+  @@index([currentOrganizationId]) // Current organization queries
+  @@index([deletedAt]) // Soft delete queries
+  @@index([resetToken]) // Password reset lookups
+  @@index([tempLoginToken]) // Temp token lookups
+  @@index([tempLoginExpiresAt]) // Expiry cleanup queries
+  @@map("users")
+}
+
+model OauthAccount {
+  id             Int       @id @default(autoincrement())
+  userId         Int
+  provider       String // e.g., 'google', 'outlook'
+  providerUserId String // Sub or unique ID provided by OAuth provider
+  accessToken    String    @db.Text
+  refreshToken   String?   @db.Text
+  tokenExpiresAt DateTime? // UTC, expiration timestamp of access_token
+  scope          String? // space/comma-separated OAuth scopes
+  email          String? // Email from provider, if relevant
+  profileData    Json? // Store serialized raw profile, for reference/debugging
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  user           User      @relation(fields: [userId], references: [id])
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("oauth_accounts")
+}
+
+model Profile {
+  id                Int       @id @default(autoincrement())
+  userId            Int       @unique @map("user_id")
+  social            Json
+  experiences       Json
+  education         Json
+  certificates      Json
+  achievements      Json
+  languages         Json      @map("langauges") // Note: There's a typo in the ER diagram
+  interests         Json
+  hobbies           Json
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  description       String
+  personalityJobFit Json?     @map("personality_job_fit")
+  otherSkills       Json?     @map("other_skills")
+  skillsRelevance   Json?     @map("skills_relevance")
+  jobId             Int?      @map("job_id")
+  notes             String?
+  viewedAt          DateTime? @map("viewed_at") @db.Timestamptz
+
+  // Relations
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  job  Jobs? @relation(fields: [jobId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([userId])
+  @@index([jobId])
+  @@map("profiles")
+}
+
+model Todo {
+  id           String       @id @default(uuid()) @db.VarChar(50)
+  userId       Int          @map("user_id")
+  title        String       @db.VarChar(255)
+  description  String?      @db.Text
+  completed    Boolean      @default(false)
+  priority     TodoPriority @default(MEDIUM)
+  dueDate      DateTime?    @map("due_date") @db.Timestamptz
+  userTimezone String       @default("UTC") @map("user_timezone") @db.VarChar(50)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt    DateTime?    @map("deleted_at") @db.Timestamptz // Soft delete
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Indexes for performance
+  @@index([userId]) // User scoped queries
+  @@index([completed]) // Filter by completion status
+  @@index([priority]) // Filter by priority
+  @@index([dueDate]) // Sort by due date
+  @@index([createdAt]) // Sort by creation date
+  @@index([deletedAt]) // Soft delete queries
+  @@map("todos")
+}

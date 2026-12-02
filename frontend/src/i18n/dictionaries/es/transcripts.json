@@ -1,0 +1,74 @@
+{
+  "interview": {
+    "title": "Transcripción de Entrevista",
+    "loading": "Cargando transcripción...",
+    "noTranscript": "No hay transcripción disponible para esta entrevista.",
+    "copied": "Copiado al portapapeles",
+    "copiedDescription": "La transcripción de la entrevista se ha copiado al portapapeles.",
+    "downloadFilename": "transcripcion-entrevista",
+    "recording": {
+      "loading": "Cargando grabación...",
+      "unavailable": "Grabación No Disponible",
+      "noRecording": "No hay grabación disponible para esta entrevista.",
+      "expired": "Grabación Expirada",
+      "expiredMessage": "La grabación ha expirado y ya no está disponible.",
+      "processing": "Grabación en Proceso",
+      "processingMessage": "La grabación se está procesando y estará disponible pronto.",
+      "noBot": "Sin Grabación",
+      "noBotMessage": "No se creó ninguna grabación para esta entrevista.",
+      "expiringSoon": "La grabación expira pronto",
+      "expiringSoonMessage": "Esta grabación expirará en {{time}}. Descárgala antes de que deje de estar disponible.",
+      "availableLimited": "Grabación disponible por tiempo limitado",
+      "availableLimitedMessage": "Disponible hasta {{date}} ({{time}}). Descárgala para mantener una copia permanente.",
+      "storedOnExternal": "Esta grabación se almacena en los servidores de Recall.ai y puede estar sujeta a sus políticas de retención.",
+      "download": "Descargar Grabación",
+      "started": "Iniciado: {{date}}"
+    },
+    "sessionLength": "Duración de la Sesión",
+    "tabs": {
+      "recording": "Grabación",
+      "transcript": "Transcripción"
+    },
+    "actions": {
+      "copy": "Copiar Transcripción",
+      "download": "Descargar Transcripción"
+    }
+  },
+  "screening": {
+    "title": "Transcripción de Selección",
+    "loading": "Cargando transcripción...",
+    "noTranscript": "No hay transcripción disponible para esta selección.",
+    "copied": "Copiado al portapapeles",
+    "copiedDescription": "La transcripción se ha copiado al portapapeles.",
+    "downloadFilename": "transcripcion-seleccion",
+    "recording": {
+      "loading": "Cargando información de grabación...",
+      "unavailable": "Grabación No Disponible",
+      "noRecording": "No hay grabación disponible para esta selección.",
+      "deleted": "Grabación Eliminada",
+      "deletedMessage": "La grabación de audio se ha eliminado.",
+      "noAudio": "Sin Audio Grabado",
+      "noAudioMessage": "No se grabó audio para esta llamada de selección.",
+      "expiringSoon": "La Grabación Expira Pronto",
+      "expiringSoonMessage": "La grabación expira en {{time}}. Descárgala antes de que deje de estar disponible.",
+      "expired": "Grabación Expirada",
+      "expiredMessage": "Esta grabación de audio ya no está disponible. La transcripción sigue siendo accesible.",
+      "availability": "Disponibilidad de Grabación",
+      "expiredBadge": "Expirada",
+      "deletedBadge": "Eliminada",
+      "callDuration": "Duración de la llamada: {{duration}}",
+      "loadAudio": "Cargar Grabación de Audio",
+      "loadAudioMessage": "Haz clic para cargar la grabación de audio",
+      "downloadAudio": "Descargar Audio"
+    },
+    "sessionLength": "Duración",
+    "tabs": {
+      "recording": "Grabación",
+      "transcript": "Transcripción"
+    },
+    "actions": {
+      "copy": "Copiar Transcripción",
+      "download": "Descargar Transcripción"
+    }
+  }
+}

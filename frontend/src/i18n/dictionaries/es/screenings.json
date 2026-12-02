@@ -1,0 +1,99 @@
+{
+  "title": "Gestión de Llamadas",
+  "description": "Ver y gestionar entrevistas programadas.",
+  "refresh": "Actualizar",
+  "noActions": "Sin Acciones",
+  "columns": {
+    "candidate": "Candidato",
+    "job": "Empleo",
+    "scheduled": "Programado",
+    "status": "Estado",
+    "timeline": "Cronología",
+    "actions": "Acciones",
+    "createdBy": "Creado por"
+  },
+  "status": {
+    "scheduled": "Programado",
+    "completed": "Completado",
+    "canceled": "Cancelado",
+    "cancelled": "Cancelado",
+    "rescheduled": "Reprogramado",
+    "noShow": "No se presentó"
+  },
+  "timeline": {
+    "started": "Iniciado",
+    "completed": "Completado",
+    "notStarted": "No iniciado"
+  },
+  "actions": {
+    "label": "Acciones",
+    "openMenu": "Abrir menú",
+    "viewDetails": "Ver Detalles",
+    "joinMeeting": "Unirse a la Reunión",
+    "reschedule": "Reprogramar",
+    "cancel": "Cancelar",
+    "keepScreening": "Mantener Selección"
+  },
+  "cancel": {
+    "title": "Cancelar Selección",
+    "description": "¿Estás seguro de que deseas cancelar esta selección? Esta acción no se puede deshacer.",
+    "detailsTitle": "Detalles de la Selección",
+    "candidate": "Candidato",
+    "email": "Correo electrónico",
+    "job": "Empleo",
+    "scheduled": "Programado",
+    "type": "Tipo",
+    "notScheduled": "No programado",
+    "unknownType": "Desconocido",
+    "reasonLabel": "Razón de Cancelación",
+    "reasonPlaceholder": "Selecciona una razón para la cancelación",
+    "customReasonLabel": "Razón Personalizada",
+    "customReasonPlaceholder": "Por favor proporciona una razón detallada para cancelar esta selección...",
+    "warningTitle": "Aviso Importante",
+    "warningMessage": "El candidato será notificado automáticamente sobre la cancelación. Asegúrate de proporcionar una razón clara y profesional.",
+    "submitButton": "Cancelar Selección",
+    "cancelButton": "Mantener Selección",
+    "validationErrors": {
+      "selectReason": "Por favor selecciona una razón de cancelación.",
+      "customReasonRequired": "La razón personalizada debe tener al menos 10 caracteres cuando se selecciona 'Otro'."
+    },
+    "success": "Selección cancelada exitosamente",
+    "errors": {
+      "missingData": "Faltan datos de la selección",
+      "missingId": "Falta el ID de la selección. No se puede cancelar la selección.",
+      "failed": "Error al cancelar la selección",
+      "tryAgain": "Error al cancelar la selección. Por favor intenta de nuevo."
+    }
+  },
+  "reschedule": {
+    "title": "Reprogramar Selección",
+    "description": "Actualizar el horario de selección para",
+    "currentTitle": "Selección Actual",
+    "currentDate": "Fecha Actual",
+    "newDateLabel": "Nueva Fecha",
+    "newTimeLabel": "Nueva Hora",
+    "pickDate": "Seleccionar una fecha",
+    "urgencyLabel": "Nivel de Urgencia",
+    "urgencyPlaceholder": "Seleccionar nivel de urgencia",
+    "urgencyLevels": {
+      "low": "Prioridad Baja",
+      "medium": "Prioridad Media",
+      "high": "Prioridad Alta"
+    },
+    "alternativeDateLabel": "Fecha Alternativa (Opcional)",
+    "alternativeDatePlaceholder": "ej., Mañana a las 2 PM o Próximo Lunes",
+    "reasonLabel": "Razón para Reprogramar",
+    "reasonPlaceholder": "Por favor proporciona una razón para reprogramar...",
+    "submitButton": "Reprogramar Selección",
+    "cancelButton": "Cancelar",
+    "success": "Selección reprogramada exitosamente",
+    "errors": {
+      "failed": "Error al reprogramar la selección",
+      "tryAgain": "Error al reprogramar la selección. Por favor intenta de nuevo."
+    }
+  },
+  "toast": {
+    "noMeetingLink": "No hay enlace de reunión disponible",
+    "detailsComingSoon": "La vista de detalles de selección estará disponible pronto"
+  }
+}

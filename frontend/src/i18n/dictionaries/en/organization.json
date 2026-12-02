@@ -1,0 +1,21 @@
+{
+  "editOrganization": "Edit Organization",
+  "organizationName": "Organization Name",
+  "organizationNamePlaceholder": "Enter organization name",
+  "emailPlaceholder": "contact@organization.com",
+  "domainPlaceholder": "organization.com",
+  "selectCategory": "Select category",
+  "selectIndustry": "Select industry",
+  "searchIndustries": "Search industries...",
+  "makeChanges": "Make changes to your organization details here. Click save when you're done.",
+  "saveChanges": "Save changes",
+  "saving": "Saving...",
+  "organizationUpdatedSuccessfully": "Organization updated successfully",
+  "failedToUpdateOrganization": "Failed to update organization",
+  "organizationSettings": "Organization Information",
+  "manageTimezoneAndHours": "Manage your organization timezone, business hours, and holiday calendar",
+  "organizationInformation": "Organization Information",
+  "basicOrganizationDetails": "Basic organization details",
+  "verified": "Verified",
+  "notVerified": "Not Verified"
+}

@@ -1,0 +1,20 @@
+{
+  "dashboard": "Dashboard",
+  "overview": "Overview",
+  "organization": "Organization",
+  "details": "Details",
+  "members": "Members",
+  "invites": "Invites",
+  "hiringFlow": "Hiring Flow",
+  "jobs": "Jobs",
+  "assessments": "Assessments",
+  "allAssessment": "All Assessment",
+  "questions": "Question Bank",
+  "interview": "Interview",
+  "interviewScheduled": "Interview Scheduled",
+  "integrations": "Calendar Services",
+  "billing": "Billing",
+  "subscriptions": "Subscriptions",
+  "creditHistory": "Credit History",
+  "joinOrganization": "Join Organization"
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Integrations",
+  "description": "Connect your accounts to enhance your experience",
+  "status": {
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "active": "Active",
+    "expired": "Expired",
+    "connecting": "Connecting...",
+    "disconnecting": "Disconnecting..."
+  },
+  "actions": {
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "reconnect": "Reconnect",
+    "configure": "Configure",
+    "viewDetails": "View Details"
+  },
+  "providers": {
+    "google": {
+      "name": "Google",
+      "description": "Connect your Google account to sync calendar events and access drive files"
+    },
+    "microsoft": {
+      "name": "Microsoft",
+      "description": "Connect your Microsoft account to sync Outlook calendar and access Office files"
+    },
+    "azure": {
+      "name": "Microsoft Azure",
+      "description": "Connect your Azure account for enterprise integration capabilities"
+    }
+  },
+  "scopes": {
+    "calendar": "Calendar Access",
+    "email": "Email Access", 
+    "drive": "Drive Access",
+    "profile": "Profile Access",
+    "files": "File Access"
+  },
+  "messages": {
+    "connectSuccess": "Integration connected successfully",
+    "disconnectSuccess": "Integration disconnected successfully",
+    "connectError": "Failed to connect integration",
+    "disconnectError": "Failed to disconnect integration",
+    "loadError": "Failed to load integration status",
+    "pleaseLogin": "Please log in to manage your integrations",
+    "allowPopups": "Please allow popups for this site to connect integrations",
+    "connectionExpired": "Your connection has expired. Please reconnect.",
+    "noIntegrationsAvailable": "No integrations available at the moment"
+  },
+  "summary": {
+    "totalConnected": "Total Connected",
+    "activeConnections": "Active Connections",
+    "expiredConnections": "Expired Connections",
+    "lastActivity": "Last Activity"
+  },
+  "comingSoon": {
+    "title": "More integrations coming soon",
+    "description": "We're working on adding more integration options"
+  },
+  "loading": {
+    "loadingIntegrations": "Loading integrations...",
+    "connectingTo": "Connecting to {{provider}}...",
+    "disconnectingFrom": "Disconnecting from {{provider}}..."
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "title": "Entretiens Programmés",
+  "description": "Voir et gérer les entretiens programmés.",
+  "rescheduleInterview": {
+    "title": "Reprogrammer l'Entretien",
+    "description": "Reprogrammer l'entretien avec"
+  },
+  "schedule": {
+    "headings": {
+      "default": "Planifier un Entretien",
+      "manual": "Planifier un Entretien Manuel",
+      "google": "Planifier Google Meet",
+      "microsoft": "Planifier Microsoft Teams"
+    },
+    "dialogDescription": "Ajoutez des détails, choisissez une heure et invitez des participants",
+    "choosePlatform": {
+      "title": "Choisissez une plateforme",
+      "description": "Choisissez comment vous souhaitez planifier et mener l'entretien",
+      "loading": "Chargement des plateformes disponibles...",
+      "connectPrompt": "Connectez un service de calendrier pour activer la planification automatisée"
+    },
+    "platforms": {
+      "manual": {
+        "label": "Manuel",
+        "description": "Utilisez votre propre lien de réunion"
+      },
+      "google": {
+        "label": "Google Meet",
+        "description": "Créer un Meet avec calendrier"
+      },
+      "microsoft": {
+        "label": "Microsoft Teams",
+        "description": "Créer une réunion Teams"
+      }
+    },
+    "calendarPrompt": {
+      "title": "Intégrations de Calendrier",
+      "description": "Connectez votre compte Google ou Microsoft pour créer automatiquement des événements de calendrier et des vidéoconférences",
+      "button": "Connecter un Service de Calendrier"
+    }
+  },
+  "cancel": {
+    "title": "Annuler l'Entretien",
+    "description": "Êtes-vous sûr de vouloir annuler cet entretien avec {candidateName} ? Cette action ne peut pas être annulée.",
+    "reasonLabel": "Motif d'Annulation *",
+    "reasonSelectPlaceholder": "Sélectionnez un motif d'annulation",
+    "customReasonLabel": "Motif Personnalisé *",
+    "customReasonPlaceholder": "Veuillez fournir un motif détaillé pour annuler cet entretien...",
+    "keepInterview": "Conserver l'Entretien",
+    "cancelInterview": "Annuler l'Entretien",
+    "cancelling": "Annulation...",
+    "success": "Entretien annulé avec succès",
+    "error": "Échec de l'annulation de l'entretien",
+    "errorOccurred": "Une erreur s'est produite lors de l'annulation de l'entretien",
+    "reasonRequired": "Veuillez fournir un motif pour l'annulation",
+    "warningTitle": "Avis Important",
+    "warningMessage": "Le candidat sera automatiquement informé de l'annulation. Assurez-vous de fournir un motif clair et professionnel.",
+    "reasons": {
+      "candidate_unavailable": "Le candidat n'est plus disponible",
+      "schedule_conflict": "Conflit d'horaire",
+      "position_filled": "Le poste a été pourvu",
+      "candidate_withdrew": "Le candidat a retiré sa candidature",
+      "requirements_changed": "Les exigences du poste ont changé",
+      "budget_constraints": "Contraintes budgétaires",
+      "technical_issues": "Problèmes techniques",
+      "internal_decision": "Décision interne de l'entreprise",
+      "other": "Autre motif"
+    },
+    "reasonDescriptions": {
+      "candidate_unavailable": "Le candidat n'est plus disponible pour l'entretien",
+      "schedule_conflict": "Impossible de trouver un horaire convenable pour les deux parties",
+      "position_filled": "Le poste a déjà été pourvu par un autre candidat",
+      "candidate_withdrew": "Le candidat a retiré sa candidature",
+      "requirements_changed": "Les exigences du poste ont changé et ne correspondent plus",
+      "budget_constraints": "Les limitations budgétaires ont affecté le processus de recrutement",
+      "technical_issues": "Des difficultés techniques empêchent l'entretien",
+      "internal_decision": "Décision interne de l'entreprise de suspendre ou annuler le processus",
+      "other": "Veuillez fournir un motif personnalisé"
+    }
+  },
+  "reschedule": {
+    "manual": {
+      "title": "Reprogrammer l'Entretien Manuel",
+      "description": "Mettre à jour les détails de l'entretien et notifier les participants des changements"
+    },
+    "google": {
+      "title": "Reprogrammer l'Entretien Google Meet",
+      "description": "Mettre à jour les détails de l'entretien et notifier les participants des changements"
+    },
+    "microsoft": {
+      "title": "Reprogrammer l'Entretien Microsoft Teams",
+      "description": "Mettre à jour les détails de l'entretien et notifier les participants des changements"
+    },
+    "dateTime": "Date et Heure",
+    "date": "Date",
+    "startTime": "Heure de début",
+    "endTime": "Heure de fin",
+    "startDateTime": "Date et Heure de Début",
+    "duration": "Durée",
+    "meetingDetails": "Détails de la Réunion",
+    "meetingLink": "Lien de la Réunion",
+    "meetingLinkPlaceholder": "https://meet.example.com/votre-lien",
+    "participants": "Participants",
+    "participantPlaceholder": "participant@example.com",
+    "addParticipant": "Ajouter un Participant",
+    "reason": "Motif",
+    "reasonOptional": "Motif (Optionnel)",
+    "reasonPlaceholder": "Pourquoi reprogrammez-vous ?",
+    "reasonPlaceholderBrief": "Expliquez brièvement pourquoi vous reprogrammez cet entretien...",
+    "rescheduleInterview": "Reprogrammer l'Entretien",
+    "rescheduling": "Reprogrammation...",
+    "back": "Retour",
+    "success": "Entretien reprogrammé avec succès",
+    "googleSuccess": "Entretien Google reprogrammé avec succès",
+    "microsoftSuccess": "Entretien Microsoft Teams reprogrammé avec succès",
+    "error": "Échec de la reprogrammation de l'entretien. Veuillez réessayer.",
+    "calendarUpdateWarning": "Échec de la mise à jour du calendrier, mais l'entretien a été reprogrammé",
+    "botUpdateWarning": "La mise à jour du bot d'enregistrement a eu des problèmes",
+    "unsupportedType": "Type d'entretien non supporté",
+    "selectDate": "Choisissez une date",
+    "selectStartTime": "Sélectionnez l'heure de début",
+    "selectEndTime": "Sélectionnez l'heure de fin",
+    "typeTime": "Tapez une heure (HH:mm)…",
+    "endTimeLabel": "Heure de fin :",
+    "validation": {
+      "selectStartDateTime": "Veuillez sélectionner la date et l'heure de début",
+      "selectEndDateTime": "Veuillez sélectionner la date et l'heure de fin",
+      "selectDate": "Veuillez sélectionner la date et l'heure de début",
+      "futureDateRequired": "L'entretien doit être programmé dans le futur",
+      "minDuration": "L'entretien doit durer au moins 15 minutes",
+      "maxDuration": "L'entretien ne peut pas dépasser 10 heures",
+      "validMeetingLink": "Veuillez entrer un lien de réunion valide",
+      "invalidEmail": "Adresse e-mail invalide"
+    }
+  },
+  "create": {
+    "google": {
+      "title": "Créneaux Google Calendar disponibles",
+      "subtitle": "Sélectionnez un créneau existant ou créez un nouveau Google Meet",
+      "newTitle": "Nouvel entretien Google Meet",
+      "newSubtitle": "Intégration automatique du calendrier",
+      "noSlots": "Aucun créneau Google Calendar",
+      "noSlotsDescription": "Créez un nouvel entretien Google Meet pour commencer.",
+      "addParticipants": "Ajouter des participants",
+      "detailsFixed": "Les détails sont fixés depuis l'événement du calendrier",
+      "errorTitle": "Erreur Google Calendar",
+      "errorNotConnected": "Compte Google non connecté",
+      "loadingSlots": "Chargement des créneaux disponibles..."
+    },
+    "microsoft": {
+      "title": "Créneaux Outlook Calendar disponibles",
+      "subtitle": "Sélectionnez un créneau existant ou créez une nouvelle réunion Microsoft Teams",
+      "newTitle": "Nouvel entretien Microsoft Teams",
+      "newSubtitle": "Intégration automatique du calendrier",
+      "noSlots": "Aucun créneau Outlook Calendar",
+      "noSlotsDescription": "Créez un nouvel entretien Microsoft Teams pour commencer.",
+      "editInterview": "Modifier l'entretien",
+      "detailsFromCalendar": "Les détails proviennent de l'événement du calendrier",
+      "errorTitle": "Erreur Microsoft Calendar",
+      "errorNotConnected": "Compte Microsoft non connecté",
+      "loadingSlots": "Chargement des créneaux disponibles..."
+    },
+    "manual": {
+      "title": "Entretien manuel",
+      "subtitle": "Créez un entretien avec votre propre lien de réunion"
+    },
+    "common": {
+      "back": "Retour",
+      "backToSlots": "Retour aux créneaux",
+      "new": "Nouveau",
+      "createNew": "Créer nouveau",
+      "select": "Sélectionner",
+      "view": "Voir",
+      "cancel": "Annuler",
+      "schedule": "Planifier",
+      "creating": "Création...",
+      "title": "Titre",
+      "titlePlaceholder": "Titre de l'entretien",
+      "type": "Type",
+      "typePlaceholder": "Sélectionner le type",
+      "description": "Description",
+      "descriptionPlaceholder": "Ordre du jour, notes…",
+      "descriptionHelp": "Ajoutez des notes supplémentaires ou un ordre du jour pour l'entretien",
+      "date": "Date",
+      "pickDate": "Choisissez une date",
+      "startTime": "Heure de début",
+      "selectStartTime": "Sélectionnez l'heure de début",
+      "duration": "Durée",
+      "durationHelp": "Heure de fin :",
+      "meetingLink": "Lien",
+      "meetingLinkPlaceholder": "https://meet.example.com/votre-lien-de-reunion",
+      "meetingLinkHelp": "Fournissez le lien de réunion (Zoom, Teams, Google Meet)",
+      "participants": "Participants",
+      "participantPlaceholder": "participant@example.com",
+      "addParticipant": "Ajouter un participant",
+      "removeParticipant": "Supprimer",
+      "details": "Détails",
+      "meeting": "Réunion",
+      "connectCalendar": "Connecter le Calendrier",
+      "retry": "Réessayer",
+      "attendees": "Participants",
+      "joinLink": "Lien de Participation",
+      "openLink": "Ouvrir le lien"
+    },
+    "interviewTypes": {
+      "technical": "Entretien Technique",
+      "behavioral": "Entretien Comportemental",
+      "screening": "Évaluation Initiale",
+      "final": "Tour Final",
+      "cultural": "Adéquation Culturelle",
+      "other": "Autre"
+    },
+    "validation": {
+      "titleRequired": "Le titre de l'entretien est obligatoire",
+      "titleTooLong": "Le titre est trop long",
+      "selectDate": "Veuillez sélectionner une date",
+      "startTimeRequired": "L'heure de début est obligatoire",
+      "minDuration": "L'entretien doit durer au moins 15 minutes",
+      "maxDuration": "L'entretien ne peut pas dépasser 10 heures",
+      "meetLinkRequired": "Le lien de réunion est obligatoire",
+      "meetLinkInvalid": "Veuillez entrer une URL valide",
+      "emailInvalid": "Adresse e-mail invalide",
+      "futureTimeRequired": "L'heure de début doit être dans le futur pour la date d'aujourd'hui",
+      "futureInterviewRequired": "L'entretien doit être programmé dans le futur"
+    },
+    "success": {
+      "google": "Entretien Google Meet programmé avec succès",
+      "microsoft": "Entretien Microsoft Teams programmé avec succès",
+      "manual": "Entretien manuel programmé avec succès"
+    },
+    "error": {
+      "default": "Échec de la programmation de l'entretien",
+      "loadSlots": "Échec du chargement des créneaux d'entretien disponibles",
+      "unexpected": "Erreur inattendue lors du chargement des créneaux d'entretien"
+    }
+  }
+}

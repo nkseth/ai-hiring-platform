@@ -1,0 +1,57 @@
+{
+  "title": "Actions Groupées",
+  "description": "Voir et gérer toutes les opérations groupées sur les offres d'emploi",
+  "jobDescription": "Gérer les opérations groupées pour",
+  "details": {
+    "title": "Détails de l'Action Groupée",
+    "description": "Voir les détails et le progrès de l'action groupée",
+    "jobInfo": "Offre :"
+  },
+  "status": {
+    "pending": "En attente",
+    "processing": "En cours",
+    "completed": "Terminé",
+    "failed": "Échoué",
+    "cancelled": "Annulé",
+    "queued": "En attente",
+    "in_progress": "En cours"
+  },
+  "types": {
+    "advance_stage": "Faire avancer l'étape",
+    "send_notification": "Envoyer une notification",
+    "export_data": "Exporter les données",
+    "archive_candidates": "Archiver les candidats",
+    "schedule_screening_call": "Programmer un appel de présélection",
+    "cancel_screening_call": "Annuler l'appel de présélection",
+    "reschedule_screening_call": "Reprogrammer l'appel de présélection",
+    "add_to_assessment": "Ajouter à l'évaluation"
+  },
+  "actions": {
+    "view": "Voir",
+    "cancel": "Annuler",
+    "retry": "Réessayer"
+  },
+  "cancelDescription": "Êtes-vous sûr de vouloir annuler cette action groupée ? Cela ne peut pas être annulé.",
+  "error": {
+    "cancelFailed": "Échec de l'annulation de l'action groupée",
+    "generic": "Une erreur est survenue"
+  },
+  "table": {
+    "name": "Nom",
+    "type": "Type",
+    "status": "Statut",
+    "progress": "Progrès",
+    "createdAt": "Créé",
+    "actions": "Actions"
+  },
+  "progress": {
+    "processed": "Traité",
+    "total": "Total",
+    "successRate": "Taux de Réussite"
+  },
+  "timeline": "Chronologie",
+  "errors": "Erreur",
+  "showAll": "Tout afficher",
+  "showLess": "Afficher moins",
+  "history": "Historique des actions groupées"
+}

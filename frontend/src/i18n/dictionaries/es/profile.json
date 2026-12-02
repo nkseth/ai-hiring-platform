@@ -1,0 +1,56 @@
+{
+  "title": "Perfil de Usuario",
+  "description": "Ver detalles del usuario",
+  "fields": {
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "phone": "Teléfono",
+    "title": "Título",
+    "email": "Correo Electrónico",
+    "emailVerified": "Correo Verificado",
+    "mobileVerified": "Móvil Verificado"
+  },
+  "values": {
+    "notProvided": "No proporcionado",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "changePassword": {
+    "button": "Cambiar Contraseña",
+    "title": "Cambiar Contraseña",
+    "description": "Actualiza tu contraseña para mantener tu cuenta segura. Asegúrate de usar una contraseña fuerte.",
+    "fields": {
+      "currentPassword": "Contraseña Actual",
+      "newPassword": "Nueva Contraseña",
+      "confirmPassword": "Confirmar Nueva Contraseña"
+    },
+    "placeholders": {
+      "currentPassword": "Ingresa tu contraseña actual",
+      "newPassword": "Ingresa tu nueva contraseña",
+      "confirmPassword": "Confirma tu nueva contraseña"
+    },
+    "validation": {
+      "currentPasswordRequired": "La contraseña actual es requerida.",
+      "newPasswordMinLength": "La nueva contraseña debe tener al menos 8 caracteres.",
+      "passwordComplexity": "La contraseña debe contener al menos una letra mayúscula, una minúscula y un número.",
+      "passwordsMismatch": "Las contraseñas no coinciden",
+      "passwordsMustBeDifferent": "La nueva contraseña debe ser diferente a la actual"
+    },
+    "requirements": "Debe tener al menos 8 caracteres con mayúsculas, minúsculas y números.",
+    "actions": {
+      "cancel": "Cancelar",
+      "changing": "Cambiando...",
+      "change": "Cambiar Contraseña"
+    },
+    "messages": {
+      "success": "Contraseña cambiada exitosamente",
+      "error": "Error al cambiar la contraseña"
+    }
+  },
+  "userNav": {
+    "profile": "Perfil",
+    "settings": "Configuración",
+    "logout": "Cerrar sesión",
+    "logoutSuccess": "Has cerrado sesión exitosamente."
+  }
+}

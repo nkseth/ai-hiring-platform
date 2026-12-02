@@ -1,0 +1,99 @@
+{
+  "title": "Call Management",
+  "description": "View and manage scheduled interviews.",
+  "refresh": "Refresh",
+  "noActions": "No Actions",
+  "columns": {
+    "candidate": "Candidate",
+    "job": "Job",
+    "scheduled": "Scheduled",
+    "status": "Status",
+    "timeline": "Timeline",
+    "actions": "Actions",
+    "createdBy": "Created by"
+  },
+  "status": {
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "canceled": "Canceled",
+    "cancelled": "Cancelled",
+    "rescheduled": "Rescheduled",
+    "noShow": "No Show"
+  },
+  "timeline": {
+    "started": "Started",
+    "completed": "Completed",
+    "notStarted": "Not started"
+  },
+  "actions": {
+    "label": "Actions",
+    "openMenu": "Open menu",
+    "viewDetails": "View Details",
+    "joinMeeting": "Join Meeting",
+    "reschedule": "Reschedule",
+    "cancel": "Cancel",
+    "keepScreening": "Keep Screening"
+  },
+  "cancel": {
+    "title": "Cancel Screening",
+    "description": "Are you sure you want to cancel this screening? This action cannot be undone.",
+    "detailsTitle": "Screening Details",
+    "candidate": "Candidate",
+    "email": "Email",
+    "job": "Job",
+    "scheduled": "Scheduled",
+    "type": "Type",
+    "notScheduled": "Not scheduled",
+    "unknownType": "Unknown",
+    "reasonLabel": "Cancellation Reason",
+    "reasonPlaceholder": "Select a reason for cancellation",
+    "customReasonLabel": "Custom Reason",
+    "customReasonPlaceholder": "Please provide a detailed reason for cancelling this screening...",
+    "warningTitle": "Important Notice",
+    "warningMessage": "The candidate will be automatically notified about the cancellation. Make sure to provide a clear and professional reason.",
+    "submitButton": "Cancel Screening",
+    "cancelButton": "Keep Screening",
+    "validationErrors": {
+      "selectReason": "Please select a cancellation reason.",
+      "customReasonRequired": "Custom reason must be at least 10 characters when 'Other' is selected."
+    },
+    "success": "Screening cancelled successfully",
+    "errors": {
+      "missingData": "Screening data is missing",
+      "missingId": "Screening ID is missing. Cannot cancel screening.",
+      "failed": "Failed to cancel screening",
+      "tryAgain": "Failed to cancel screening. Please try again."
+    }
+  },
+  "reschedule": {
+    "title": "Reschedule Screening",
+    "description": "Update the screening schedule for",
+    "currentTitle": "Current Screening",
+    "currentDate": "Current Date",
+    "newDateLabel": "New Date",
+    "newTimeLabel": "New Time",
+    "pickDate": "Pick a date",
+    "urgencyLabel": "Urgency Level",
+    "urgencyPlaceholder": "Select urgency level",
+    "urgencyLevels": {
+      "low": "Low Priority",
+      "medium": "Medium Priority",
+      "high": "High Priority"
+    },
+    "alternativeDateLabel": "Alternative Date (Optional)",
+    "alternativeDatePlaceholder": "e.g., Tomorrow 2 PM or Next Monday",
+    "reasonLabel": "Reason for Rescheduling",
+    "reasonPlaceholder": "Please provide a reason for rescheduling...",
+    "submitButton": "Reschedule Screening",
+    "cancelButton": "Cancel",
+    "success": "Screening rescheduled successfully",
+    "errors": {
+      "failed": "Failed to reschedule screening",
+      "tryAgain": "Failed to reschedule screening. Please try again."
+    }
+  },
+  "toast": {
+    "noMeetingLink": "No meeting link available",
+    "detailsComingSoon": "Screening details view coming soon"
+  }
+}

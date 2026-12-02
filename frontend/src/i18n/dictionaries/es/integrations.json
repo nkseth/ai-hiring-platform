@@ -1,0 +1,66 @@
+{
+  "title": "Integraciones",
+  "description": "Conecta tus cuentas para mejorar tu experiencia",
+  "status": {
+    "connected": "Conectado",
+    "disconnected": "Desconectado",
+    "active": "Activo",
+    "expired": "Expirado",
+    "connecting": "Conectando...",
+    "disconnecting": "Desconectando..."
+  },
+  "actions": {
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "reconnect": "Reconectar",
+    "configure": "Configurar",
+    "viewDetails": "Ver Detalles"
+  },
+  "providers": {
+    "google": {
+      "name": "Google",
+      "description": "Conecta tu cuenta de Google para sincronizar eventos de calendario y acceder a archivos de Drive"
+    },
+    "microsoft": {
+      "name": "Microsoft",
+      "description": "Conecta tu cuenta de Microsoft para sincronizar el calendario de Outlook y acceder a archivos de Office"
+    },
+    "azure": {
+      "name": "Microsoft Azure",
+      "description": "Conecta tu cuenta de Azure para capacidades de integración empresarial"
+    }
+  },
+  "scopes": {
+    "calendar": "Acceso al Calendario",
+    "email": "Acceso al Correo", 
+    "drive": "Acceso al Drive",
+    "profile": "Acceso al Perfil",
+    "files": "Acceso a Archivos"
+  },
+  "messages": {
+    "connectSuccess": "Integración conectada exitosamente",
+    "disconnectSuccess": "Integración desconectada exitosamente",
+    "connectError": "Error al conectar la integración",
+    "disconnectError": "Error al desconectar la integración",
+    "loadError": "Error al cargar el estado de integración",
+    "pleaseLogin": "Por favor inicia sesión para gestionar tus integraciones",
+    "allowPopups": "Por favor permite ventanas emergentes para este sitio para conectar integraciones",
+    "connectionExpired": "Tu conexión ha expirado. Por favor reconéctate.",
+    "noIntegrationsAvailable": "No hay integraciones disponibles en este momento"
+  },
+  "summary": {
+    "totalConnected": "Total Conectadas",
+    "activeConnections": "Conexiones Activas",
+    "expiredConnections": "Conexiones Expiradas",
+    "lastActivity": "Última Actividad"
+  },
+  "comingSoon": {
+    "title": "Más integraciones próximamente",
+    "description": "Estamos trabajando en agregar más opciones de integración"
+  },
+  "loading": {
+    "loadingIntegrations": "Cargando integraciones...",
+    "connectingTo": "Conectando a {{provider}}...",
+    "disconnectingFrom": "Desconectando de {{provider}}..."
+  }
+}

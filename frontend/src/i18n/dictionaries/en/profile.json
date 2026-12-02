@@ -1,0 +1,56 @@
+{
+  "title": "User Profile",
+  "description": "View user details",
+  "fields": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone",
+    "title": "Title",
+    "email": "Email",
+    "emailVerified": "Email Verified",
+    "mobileVerified": "Mobile Verified"
+  },
+  "values": {
+    "notProvided": "Not provided",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "changePassword": {
+    "button": "Change Password",
+    "title": "Change Password",
+    "description": "Update your password to keep your account secure. Make sure to use a strong password.",
+    "fields": {
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password"
+    },
+    "placeholders": {
+      "currentPassword": "Enter your current password",
+      "newPassword": "Enter your new password",
+      "confirmPassword": "Confirm your new password"
+    },
+    "validation": {
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordMinLength": "New password must be at least 8 characters.",
+      "passwordComplexity": "Password must contain at least one uppercase letter, one lowercase letter, and one number.",
+      "passwordsMismatch": "Passwords don't match",
+      "passwordsMustBeDifferent": "New password must be different from current password"
+    },
+    "requirements": "Must be at least 8 characters with uppercase, lowercase, and number.",
+    "actions": {
+      "cancel": "Cancel",
+      "changing": "Changing...",
+      "change": "Change Password"
+    },
+    "messages": {
+      "success": "Password changed successfully",
+      "error": "Failed to change password"
+    }
+  },
+  "userNav": {
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Log out",
+    "logoutSuccess": "You have been logged out successfully."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "required": "This field is required",
+  "invalidEmail": "Please enter a valid email address",
+  "passwordTooShort": "Password must be at least 8 characters",
+  "passwordMismatch": "Passwords do not match",
+  "somethingWentWrong": "Something went wrong",
+  "networkError": "Network error. Please check your connection",
+  "unauthorized": "You are not authorized to perform this action",
+  "notFound": "The requested resource was not found",
+  "firstNameRequired": "First name must be at least 2 characters",
+  "lastNameRequired": "Last name must be at least 2 characters",
+  "phoneRequired": "Please enter a valid phone number",
+  "passwordStrengthRequired": "Password must meet all strength requirements",
+  "passwordRequired": "Password is required"
+}

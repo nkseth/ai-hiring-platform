@@ -1,0 +1,565 @@
+{
+  "stageDetails": {
+    "title": "Stage Details",
+    "description": "Stage details for {{candidateName}}",
+    "loadingStageData": "Loading stage data...",
+    "stageStatus": "Stage Status",
+    "startedDate": "Started Date",
+    "completedDate": "Completed Date",
+    "stageScore": "Stage Score"
+  },
+  "stageTypes": {
+    "SOURCING": "Sourcing Stage",
+    "SCREENING": "Screening Stage",
+    "ASSESSMENT": "Assessment Stage",
+    "INTERVIEW": "Interview Stage",
+    "OFFER": "Offer Stage",
+    "HIRING": "Hiring Stage"
+  },
+  "stageStatus": {
+    "PENDING": "Pending",
+    "IN_PROGRESS": "In Progress",
+    "COMPLETED": "Completed",
+    "PROCESSING": "Processing",
+    "FAILED": "Failed"
+  },
+  "processingStatus": {
+    "title": "Real-time Processing Status",
+    "queueLabel": "Queue:",
+    "progress": "Progress",
+    "queueId": "Queue ID",
+    "status": "Status",
+    "processingFile": "Processing File"
+  },
+  "levelProgress": {
+    "title": "Stage Progress",
+    "levelsCount": "{{count}} stages",
+    "levelName": "Stage {{number}}",
+    "description": "Description",
+    "levelScore": "Stage Score",
+    "startedAt": "Started",
+    "completedAt": "Completed",
+    "attempts": "Attempts",
+    "attemptNumber": "Attempt {{number}}",
+    "attemptScore": "Score: {{score}}",
+    "attemptDate": "Date: {{date}}",
+    "noAttempts": "No attempts yet"
+  },
+  "stageDescription": {
+    "title": "Stage Description"
+  },
+  "riskAssessment": {
+    "title": "Risk Assessment",
+    "lowRisk": "LOW Risk",
+    "mediumRisk": "MEDIUM Risk",
+    "highRisk": "HIGH Risk"
+  },
+  "candidate": {
+    "unknownCandidate": "Unknown Candidate",
+    "candidateInitials": "CN"
+  },
+  "dateFormats": {
+    "shortDate": "MMM d, yyyy",
+    "dateTime": "MMM d, yyyy 'at' h:mm a"
+  },
+  "editCandidate": {
+    "title": "Edit Candidate",
+    "description": "Update the contact information for {{candidateName}}.",
+    "emailLabel": "Email *",
+    "phoneLabel": "Phone",
+    "emailPlaceholder": "candidate@example.com",
+    "phonePlaceholder": "+1 (555) 123-4567",
+    "cancelButton": "Cancel",
+    "saveButton": "Save Changes",
+    "savingButton": "Saving...",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Please enter a valid email address",
+    "updateSuccess": "Contact information updated successfully",
+    "updateError": "Failed to update candidate contact information"
+  },
+  "stageDetailsDialog": {
+    "professionalAnalysisReport": "Professional Analysis Report for {{candidateName}}",
+    "tabs": {
+      "report": "Analysis Report",
+      "stageDetails": "Stage Details",
+      "timeline": "Timeline",
+      "resume": "Resume",
+      "transcript": "Transcript",
+      "prescreening": "Pre-Screening"
+    },
+    "transcriptNotAvailable": "Transcript not available.",
+    "loading": {
+      "title": "Generating Analysis Report",
+      "description": "Processing the latest data to create your comprehensive analysis report..."
+    },
+    "noReport": {
+      "title": "No Analysis Report Available",
+      "description": "The analysis report will be automatically generated once the stage is completed with processed data. Check the Timeline tab for current progress."
+    },
+    "timeline": {
+      "overview": "{{stageName}} - Timeline Overview",
+      "completedLevels": "Completed",
+      "inProgress": "In Progress",
+      "totalAttempts": "Total Attempts",
+      "stageStatus": "Stage Status",
+      "stageScore": "Stage Score",
+      "levelProgressTitle": "Stage Progress Timeline",
+      "started": "Started",
+      "completed": "Completed",
+      "score": "Score",
+      "attempts": "Attempts",
+      "attemptNumber": "Attempt #{{number}}",
+      "buttons": {
+        "attemptScreening": "Attempt Screening",
+        "startAssessment": "Start Assessment",
+        "scheduleInterview": "Schedule Interview",
+        "sendOffer": "Send Offer"
+      },
+      "status": {
+        "processing": "Processing...",
+        "starting": "Starting...",
+        "sending": "Sending...",
+        "assessmentStarted": "Assessment has started. Status will update when the assessment ends.",
+        "offerSent": "Offer sent successfully",
+        "cancelScheduledCall": "Cancel Scheduled Call",
+        "cancelling": "Cancelling..."
+      },
+      "noData": {
+        "title": "No Timeline Data Available",
+        "description": "Timeline information will appear once processing begins"
+      },
+      "activity": {
+        "title": "Activity",
+        "level": "Level {{number}}",
+        "attempts": "{{count}} attempt",
+        "attempts_plural": "{{count}} attempts",
+        "attemptTitle": "Attempt #{{number}}",
+        "score": "Score: {{score}}",
+        "feedback": "Feedback",
+        "noFeedback": "No feedback available",
+        "scheduledFor": "Scheduled for {{date}}",
+        "completedOn": "Completed on {{date}}",
+        "startedOn": "Started on {{date}}",
+        "duration": "Duration: {{duration}}",
+        "noActivityYet": "No activity yet"
+      },
+      "statusTypes": {
+        "COMPLETED": "Completed",
+        "IN_PROGRESS": "In Progress",
+        "SCHEDULED": "Scheduled",
+        "FAILED": "Failed",
+        "PENDING": "Pending"
+      },
+      "emptyState": {
+        "title": "No activity yet",
+        "description": "Activity will appear here as the candidate progresses through the stages"
+      }
+    },
+    "resume": {
+      "loading": "Loading Resume",
+      "loadingDescription": "Please wait while we fetch the resume...",
+      "error": "Failed to Load Resume",
+      "noResume": "No Resume Available",
+      "noResumeDescription": "This candidate does not have a resume uploaded yet."
+    },
+    "loadingMessage": "Loading stage data...",
+    "noStageData": "No stage data available"
+  },
+  "attemptDetails": {
+    "attemptNumber": "Attempt #{{number}}",
+    "score": "Score",
+    "feedback": "Feedback",
+    "queueId": "Queue ID: {{queueId}}",
+    "duration": "Duration",
+    "minutes": "{{minutes}} minutes",
+    "resumeAnalysisResults": "Resume Analysis Results"
+  },
+  "sourcingAnalysis": {
+    "jobFitScore": "Job Fit Score",
+    "skillsMatch": "Skills Match",
+    "educationMatch": "Education Match",
+    "experienceMatch": "Experience Match",
+    "jobFitAnalysis": "Job Fit Analysis:",
+    "skills": "Skills:",
+    "keyPoints": "Key Points:",
+    "riskStatus": "Risk Status:",
+    "riskLevels": {
+      "LOW": "LOW",
+      "MEDIUM": "MEDIUM",
+      "HIGH": "HIGH"
+    }
+  },
+  "careerSummary": {
+    "title": "Career Summary",
+    "totalExperience": "Total Experience",
+    "years": "years",
+    "jobChanges": "Job Changes (5 yrs)",
+    "employmentGaps": "Employment Gaps",
+    "months": "months",
+    "unexplainedGaps": "Unexplained gaps",
+    "industriesWorkedIn": "Industries Worked In ({{count}})",
+    "industryChanges": "{{count}} industry changes"
+  },
+  "projects": {
+    "title": "Projects ({{count}})",
+    "relevance": {
+      "High": "High Relevance",
+      "Medium": "Medium Relevance",
+      "Low": "Low Relevance"
+    },
+    "personalProject": "Personal Project",
+    "noProjects": "No projects available"
+  },
+  "experience": {
+    "positionNotSpecified": "Position not specified",
+    "present": "Present",
+    "noExperienceAvailable": "No work experience available"
+  },
+  "personalityDisplay": {
+    "personalityTraits": "Personality Traits:",
+    "jobCompatibility": "Job Compatibility:"
+  },
+  "jobFitScore": {
+    "title": "Job Fit Score",
+    "analysisSummary": "Analysis Summary",
+    "scores": {
+      "EXCELLENT": "EXCELLENT",
+      "GOOD": "GOOD",
+      "MAYBE": "MAYBE",
+      "FAIR": "FAIR",
+      "POOR": "POOR",
+      "NO": "NO"
+    }
+  },
+  "assessmentSummary": {
+    "title": "Assessment Summary",
+    "candidate": "Candidate",
+    "overallScore": "Overall Score",
+    "attempted": "Attempted",
+    "timeTaken": "Time Taken",
+    "warnings": "Warnings",
+    "noWarnings": "No Warnings",
+    "assessmentDetails": "Assessment Details",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "totalQuestions": "Total Questions",
+    "attemptedQuestions": "Attempted",
+    "notAttemptedQuestions": "Not Attempted",
+    "warningCount": "Warnings",
+    "isProctored": "Proctored",
+    "yes": "Yes",
+    "no": "No",
+    "processedAt": "Processed at",
+    "schemaVersion": "Schema Version",
+    "areasForImprovement": "Areas for Improvement",
+    "timeManagementTip": "Consider reviewing time management strategies for future assessments.",
+    "notAttemptedMessage": "{{count}} question(s) were not attempted out of {{total}} total questions.",
+    "downloadReport": "Download Report",
+    "downloading": "Downloading...",
+    "download": "Download",
+    "downloadSuccess": "Assessment report downloaded successfully",
+    "downloadError": "Failed to download assessment report",
+    "noAssessmentData": "No assessment data available",
+    "seconds": "sec",
+    "minutes": "m",
+    "hours": "h",
+    "status": {
+      "PASSED": "Passed",
+      "FAILED": "Failed",
+      "IN_PROGRESS": "In Progress",
+      "COMPLETED": "Completed",
+      "UNKNOWN": "Unknown"
+    }
+  },
+  "interviewReport": {
+    "title": "AI Interview Analysis",
+    "candidate": "Candidate",
+    "position": "Position",
+    "interviewer": "Interviewer",
+    "date": "Date",
+    "tabs": {
+      "overview": "Overview",
+      "biases": "Biases",
+      "communication": "Communication",
+      "analysis": "Analysis",
+      "insights": "Insights",
+      "actions": "Actions"
+    },
+    "sections": {
+      "summary": "Interview Summary",
+      "assessmentSummary": "AI Assessment Summary",
+      "sentimentAnalysis": "Sentiment Analysis",
+      "biasDetection": "Bias Detection & Analysis",
+      "languageUse": "Language Usage",
+      "conversationFlow": "Conversation Flow",
+      "keyPointsArguments": "Key Points & Arguments",
+      "questionAnswerDynamics": "Question-Answer Dynamics",
+      "contextualUnderstanding": "Contextual Understanding",
+      "factChecking": "Fact Checking",
+      "actionItems": "Action Items & Decisions"
+    },
+    "sentimentFields": {
+      "overallTone": "Overall Tone",
+      "emotionalStates": "Emotional States",
+      "changesInSentiment": "Changes in Sentiment",
+      "speakingPatterns": "Speaking Patterns",
+      "communicationStyle": "Communication Style",
+      "confidenceLevel": "Confidence Level",
+      "adaptability": "Adaptability",
+      "softSkills": "Soft Skills"
+    },
+    "languageFields": {
+      "vocabularyComplexity": "Vocabulary Complexity",
+      "grammarSyntax": "Grammar & Syntax Patterns",
+      "idiomsJargon": "Idioms, Metaphors, or Technical Jargon"
+    },
+    "conversationFields": {
+      "turnTakingPatterns": "Turn-Taking Patterns",
+      "interruptionsOverlaps": "Interruptions and Overlaps",
+      "pausesHesitations": "Pauses and Hesitations"
+    },
+    "keyPointsFields": {
+      "frequencyOfWords": "Frequency of Specific Words or Phrases",
+      "argumentStructures": "Argument Structures",
+      "persuasionTechniques": "Persuasion Techniques"
+    },
+    "questionAnswerFields": {
+      "typesOfQuestions": "Types of Questions",
+      "qualityOfAnswers": "Quality of Answers",
+      "followUpPatterns": "Follow-Up Patterns"
+    },
+    "contextualFields": {
+      "sarcasmHumor": "Sarcasm or Humor",
+      "impliedMeanings": "Implied Meanings"
+    },
+    "factCheckingFields": {
+      "factualClaims": "Factual Claims"
+    },
+    "actionFields": {
+      "conclusions": "Conclusions",
+      "nextSteps": "Next Steps"
+    },
+    "biasMessages": {
+      "noBiasDetected": "No potential biases detected in this interview analysis.",
+      "goodPractice": "This suggests the interview was conducted following good hiring practices.",
+      "biasesDetected": "The following potential biases were detected in the interview:",
+      "biasRecommendation": "Consider reviewing these areas to ensure fair and objective candidate evaluation."
+    },
+    "aiSummaryPoints": [
+      "This AI-powered analysis provides insights into communication patterns, potential biases, and overall interview dynamics.",
+      "The analysis helps identify areas for improvement in the interview process and candidate evaluation.",
+      "Use these insights to make more informed hiring decisions and improve interview consistency."
+    ]
+  },
+  "sourcingSummary": {
+    "title": "Candidate Analysis Report",
+    "subtitle": "AI-powered resume analysis and job fit assessment",
+    "badges": {
+      "aiAnalysis": "AI Analysis",
+      "fit": "Fit"
+    },
+    "tabs": {
+      "overview": "Executive Summary",
+      "detailed": "Detailed Analysis",
+      "data": "Technical Data"
+    },
+    "candidate": {
+      "professionalSummary": "Professional Summary"
+    },
+    "metrics": {
+      "jobMatchScore": "Job Match Score",
+      "roleShifts": "Role Shifts",
+      "positions": "positions",
+      "employmentGap": "Employment Gap",
+      "months": "months",
+      "skills": "Skills",
+      "identified": "identified"
+    },
+    "sections": {
+      "performanceAnalysis": "Performance Analysis",
+      "workPersonalityProfile": "Work Personality Profile",
+      "aiRecommendation": "AI recommendation",
+      "keyStrengths": "Key Strengths",
+      "areasForDevelopment": "Areas for Development",
+      "technicalSkills": "Technical Skills",
+      "processingSummary": "Processing Summary",
+      "workExperience": "Work Experience",
+      "education": "Education",
+      "allSkills": "All Skills",
+      "professionalLinks": "Professional Links",
+      "socialLinks": "Social Links",
+      "languages": "Languages",
+      "certifications": "Certifications",
+      "certificates": "Certificates",
+      "achievements": "Achievements",
+      "interests": "Interests",
+      "interestsAndCulturalFit": "Interests & Cultural Fit",
+      "careerSummary": "Career Summary",
+      "projects": "Projects",
+      "culturalFitInterests": "Cultural Fit & Interests",
+      "resumeQualityAssessment": "Resume Quality Assessment",
+      "detailedPersonalityAnalysis": "Detailed Personality Analysis",
+      "completePersonalityProfile": "Complete Personality Profile",
+      "detailedRelevanceScoring": "Detailed Relevance Scoring",
+      "relevanceAnalysis": "Relevance Analysis",
+      "technicalAnalysisData": "Technical Analysis Data"
+    },
+    "processingInfo": {
+      "status": "Status",
+      "processingTime": "Processing Time",
+      "fieldsParsed": "Fields Parsed",
+      "jobTitle": "Job Title"
+    },
+    "personalityTraits": {
+      "communication": "Communication Style",
+      "workingStyle": "Working Style",
+      "leadership": "Leadership",
+      "problemSolving": "Problem Solving",
+      "teamwork": "Teamwork",
+      "adaptability": "Adaptability"
+    },
+    "workExperience": {
+      "positions": "positions",
+      "company": "Company",
+      "duration": "Duration",
+      "responsibilities": "Key Responsibilities",
+      "achievements": "Key Achievements",
+      "skills": "Skills Used"
+    },
+    "education": {
+      "degree": "degree",
+      "degrees": "degrees",
+      "institution": "Institution",
+      "year": "Year",
+      "gpa": "GPA",
+      "coursework": "Relevant Coursework",
+      "achievements": "Academic Achievements"
+    },
+    "skills": {
+      "more": "+{{count}} more"
+    },
+    "socialLinks": {
+      "website": "Website",
+      "profile": "Profile"
+    },
+    "languages": {
+      "proficiency": "Proficiency",
+      "yearsOfExperience": "years of experience"
+    },
+    "certificates": {
+      "issuer": "Issuer",
+      "issued": "Issued",
+      "expires": "Expires",
+      "credentialId": "Credential ID",
+      "skills": "Skills"
+    },
+    "achievements": {
+      "description": "Description",
+      "date": "Date",
+      "organization": "Organization"
+    },
+    "interests": {
+      "category": "Category"
+    },
+    "culturalFit": {
+      "fit": "fit"
+    },
+    "technicalData": {
+      "processingMetadata": "Processing Metadata",
+      "jobFitScores": "Job Fit Scores",
+      "personalityData": "Personality Data",
+      "rawData": "Raw Processing Data",
+      "status": "Status",
+      "processingTime": "Processing Time",
+      "jobFitScore": "Job Fit Score",
+      "assessmentType": "Assessment Type"
+    },
+    "accordions": {
+      "processingMetadata": "Processing Metadata & Performance",
+      "jobFitScores": "Job Fit Scores & Analysis",
+      "personalityAnalysis": "Personality Analysis Data",
+      "rawProcessingData": "Raw Processing Data",
+      "processingSummary": "Processing Summary",
+      "jobFitScoreBreakdown": "Job Fit Score Breakdown",
+      "completeRawData": "Complete Raw Data"
+    },
+    "careerSummary": {
+      "totalExperience": "Total Experience",
+      "years": "years",
+      "currentRole": "Current Role",
+      "careerProgression": "Career Progression",
+      "industryExperience": "Industry Experience",
+      "keySkills": "Key Skills",
+      "majorAchievements": "Major Achievements"
+    },
+    "projects": {
+      "title": "Title",
+      "description": "Description",
+      "technologies": "Technologies",
+      "duration": "Duration",
+      "role": "Role",
+      "outcomes": "Outcomes"
+    },
+    "scores": {
+      "skillsRelevance": "Skills Relevance",
+      "educationRelevance": "Education Relevance",
+      "workExperience": "Work Experience",
+      "careerProgression": "Career Progression",
+      "workStability": "Work Stability",
+      "culturalFit": "Cultural Fit",
+      "skillsMatch": "Skills Match",
+      "educationMatch": "Education Match",
+      "experienceMatch": "Experience Match",
+      "achievementsImpact": "Achievements Impact",
+      "overallScore": "Overall Score"
+    },
+    "personality": {
+      "personalityOverview": "Personality Overview",
+      "keyStrengths": "Key Strengths",
+      "personalityType": "Personality Type",
+      "workStyle": "Work Style",
+      "culturalFitNotes": "Cultural Fit Notes",
+      "hollandCodeProfile": "Holland Code Profile",
+      "coreCompetencies": "Core Competencies",
+      "holland": {
+        "realistic": "Realistic (Doer)",
+        "investigative": "Investigative (Thinker)",
+        "artistic": "Artistic (Creator)",
+        "social": "Social (Helper)",
+        "enterprising": "Enterprising (Persuader)",
+        "conventional": "Conventional (Organizer)"
+      },
+      "competencies": {
+        "analyticalThinking": "Analytical Thinking",
+        "communicationSkills": "Communication Skills",
+        "leadershipPotential": "Leadership Potential",
+        "technicalAptitude": "Technical Aptitude"
+      }
+    },
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "notAvailable": "N/A"
+    },
+    "insights": {
+      "portfolio": "Portfolio",
+      "criticalRequirements": "Critical Requirements",
+      "mandatoryMet": "All mandatory requirements met",
+      "mandatoryNotMet": "Mandatory requirements not met",
+      "complianceScore": "Compliance",
+      "disqualifyingFactors": "Disqualifying factors",
+      "mandatory": "Mandatory",
+      "riskAssessment": "Risk Assessment",
+      "riskLevels": {
+        "LOW": "Low risk",
+        "MEDIUM": "Medium risk",
+        "HIGH": "High risk",
+        "UNKNOWN": "Unknown"
+      },
+      "riskUnknown": "Not enough work history to assess risk.",
+      "noRiskFlags": "No gaps, job-hopping or stability concerns found.",
+      "profileLinks": "Profile Links",
+      "directMatch": "Matches the job requirements"
+    }
+  }
+}

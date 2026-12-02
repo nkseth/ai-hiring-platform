@@ -1,0 +1,74 @@
+{
+  "analyticsTitle": "Tableau de Bord Analytique",
+  "analyticsDescription": "Métriques et informations complètes sur le recrutement",
+  "selectPeriod": "Sélectionner la période",
+  "pickDateRange": "Choisir une plage de dates",
+  "apply": "Appliquer",
+
+  "periods": {
+    "last7Days": "7 derniers jours",
+    "last14Days": "14 derniers jours",
+    "last30Days": "30 derniers jours",
+    "last60Days": "60 derniers jours",
+    "last90Days": "90 derniers jours",
+    "last6Months": "6 derniers mois",
+    "lastYear": "Dernière année",
+    "yearToDate": "Année en cours",
+    "customRange": "Plage personnalisée"
+  },
+
+  "tabs": {
+    "overview": "Aperçu",
+    "funnel": "Entonnoir",
+    "hiring": "Recrutement",
+    "operations": "Opérations"
+  },
+
+  "recruitmentFunnel": "Entonnoir de Recrutement",
+  "totalCandidates": "Total des Candidats",
+  "totalHires": "Total des Embauches",
+  "vsPreviousPeriod": "vs période précédente",
+  "count": "Nombre",
+  "conversion": "Conversion",
+  "dropOffAnalysis": "Analyse des Abandons",
+  "failedToLoadFunnel": "Échec du chargement des données de l'entonnoir",
+
+  "hiringTrends": "Tendances de Recrutement",
+  "applications": "Candidatures",
+  "hires": "Embauches",
+  "failedToLoadTimeline": "Échec du chargement des données chronologiques",
+  "auto": "Auto",
+  "daily": "Quotidien",
+  "weekly": "Hebdomadaire",
+  "monthly": "Mensuel",
+
+  "timeToHire": "Temps de Recrutement",
+  "average": "Moyenne",
+  "median": "Médiane",
+  "days": "jours",
+  "distribution": "Distribution",
+  "byJobCategory": "Par Catégorie d'Emploi",
+  "noDataAvailable": "Aucune donnée disponible",
+  "noDataDescription": "Aucune donnée analytique disponible pour la période sélectionnée. Essayez de sélectionner une plage de dates différente ou revenez plus tard.",
+  "failedToLoadData": "Échec du chargement des données",
+
+  "interviewAnalytics": "Analyse des Entretiens",
+  "interviews": "entretiens",
+  "completionRate": "Taux de Complétion",
+  "noShowRate": "Taux d'Absence",
+  "rescheduleRate": "Taux de Reprogrammation",
+  "averageDuration": "Durée Moyenne",
+  "min": "min",
+  "byStatus": "Par Statut",
+  "byType": "Par Type",
+
+  "avgTimeToHire": "Temps Moy. Recrutement",
+  "offerAcceptance": "Acceptation des Offres",
+  "acceptanceRate": "taux d'acceptation",
+  "attentionRequired": "Attention Requise",
+  "keyIssuesIdentified": "Problèmes clés identifiés durant cette période",
+  "recommendations": "Recommandations",
+  "aiPoweredSuggestions": "Suggestions propulsées par l'IA pour améliorer le recrutement",
+  "error": "Erreur",
+  "failedToLoadSummary": "Échec du chargement du résumé exécutif"
+}

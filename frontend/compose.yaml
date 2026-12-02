@@ -1,0 +1,51 @@
+
+
+x-default-dns: &default-dns
+  dns:
+    - 1.1.1.1
+    - 8.8.8.8
+
+x-defaults: &defaults
+  ulimits:
+    nofile:
+      soft: 65536
+      hard: 65536
+  restart: always
+  stop_grace_period: 5m
+  <<: *default-dns
+
+
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORTT:-3000}:3000"
+    networks:
+      - backend-network
+    env_file:
+      - .env
+    <<: *defaults
+
+  nginx:
+    image: mayankfawkes/nginx:stable
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    volumes:
+      - ./configs/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./configs/nginx_logrotate.conf:/etc/logrotate.d/nginx
+      - /var/log/nginx/:/var/log/nginx/
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - app
+    networks:
+      - backend-network
+    <<: *defaults
+
+
+networks:
+  backend-network:

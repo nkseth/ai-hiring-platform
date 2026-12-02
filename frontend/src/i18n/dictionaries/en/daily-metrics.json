@@ -1,0 +1,22 @@
+{
+  "title": "Hiring Pipeline",
+  "hiringPipeline": "Hiring Pipeline",
+  "description": "Comprehensive hiring stages from {fromDate} to {toDate}",
+  "dataAvailable": "Data available: {count} days",
+  "latest": "Latest: {date}",
+  "oldest": "Oldest: {date}",
+  "sourcing": "Sourcing",
+  "screening": "Screening",
+  "assessment": "Assessment",
+  "interview": "Interview",
+  "offers": "Offers",
+  "hiring": "Hiring",
+  "noActivity": "No activity",
+  "initializing": "Initializing...",
+  "noOrganizationSelected": "No organization selected",
+  "selectOrganization": "Please select an organization to view hiring data",
+  "loadingData": "Loading hiring pipeline data...",
+  "failedToLoadData": "Failed to load data",
+  "noDataAvailable": "No data available",
+  "noDataFound": "No hiring pipeline data found for the selected period"
+}

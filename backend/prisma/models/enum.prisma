@@ -1,0 +1,383 @@
+enum AnalysisStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  DUPLICATE
+}
+
+enum AnalysisType {
+  RESUME_ANALYSIS
+  JOB_ANALYSIS
+  INTERVIEW_ANALYSIS
+  SKILL_ANALYSIS
+  PERSONALITY_ANALYSIS
+  BACKGROUND_CHECK
+  REFERENCE_CHECK
+  SCREENING_ANALYSIS
+  ASSESSMENT_ANALYSIS
+  OFFER_ANALYSIS
+  DOCUMENT_VERIFICATION
+  VIDEO_ANALYSIS
+  OTHER
+}
+
+enum assessmentStageOption {
+  TECHNICAL
+  NONTECHNICAL
+}
+
+enum AttachmentType {
+  RESUME
+  JOB_POSTING
+  INTERVIEW
+  OFFER
+  OTHER
+  ORGANIZATIONVERIFICATION
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  EXPORT
+  IMPORT
+  ARCHIVE
+  RESTORE
+  PERMISSION_CHANGE
+}
+
+enum BillingCycle {
+  MONTHLY
+  YEARLY
+  ONE_TIME
+}
+
+enum CandidateInterviewStatusEnum {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  RESCHEDULED
+  NO_SHOW
+}
+
+enum CoreServiceEnum {
+  JOB_POSTING
+  ASSESSMENT
+  SOURCING
+  SCREENING
+  INTERVIEW
+  HIRING
+  OFFER
+  INTERVIEW_SCHEDULING
+  BACKGROUND_CHECK
+  REFERENCE_CHECK
+  DOCUMENT_VERIFICATION
+  OFFER_MANAGEMENT
+}
+
+enum CreditsTypeEnum {
+  PURCHASED
+  PROMOTIONAL
+  REFERRAL
+  COMPENSATION
+}
+
+enum DocumentReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DocumentsStatusTypeEnum {
+  PENDING
+  UPLOADED
+  VERIFIED
+  REJECTED
+}
+
+enum EventType {
+  JOB_POSTED
+  CANDIDATE_APPLIED
+  INTERVIEW_SCHEDULED
+  OFFER_SENT
+  OFFER_ACCEPTED
+  PAYMENT_RECEIVED
+  ACCOUNT_CREATED
+}
+
+enum FeedbackVisibility {
+  INTERNAL // Only visible to hiring team
+  CANDIDATE // Visible to candidate
+  PUBLIC // Visible to all
+}
+
+enum HiringStageType {
+  ASSESSMENT
+  SOURCING
+  SCREENING
+  INTERVIEW
+  OFFER
+  HIRING
+}
+
+enum InterviewAnalysisStatusEnum {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum InterviewParticipantRoleEnum {
+  INTERVIEWER
+  CANDIDATE
+  OBSERVER
+}
+
+enum InterviewParticipantStatusEnum {
+  INVITED
+  ACCEPTED
+  DECLINED
+  PENDING
+}
+
+enum InterviewPlatformEnum {
+  ZOOM
+  TEAMS
+  GOOGLE_MEET
+  SKYPE
+  OTHER
+}
+
+enum InterviewStatusEnum {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  RESCHEDULED
+  NO_SHOW
+}
+
+enum InterviewTypeEnum {
+  ONLINE
+  PHONE
+  IN_PERSON
+}
+
+enum JobFit {
+  FIT
+  UNFIT
+  MAYBE
+}
+
+enum JobOfferStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  WITHDRAWN
+}
+
+enum JobUserRiskStatus {
+  UNKNOWN
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum JobUserStageStatus {
+  PROCESSING
+  APPLIED
+  SCREENED
+  SHORTLISTED
+  HOLD
+  INTERVIEW_SCHEDULED
+  INTERVIEW_COMPLETED
+  FOLLOW_UP
+  OFFER_SENT
+  OFFER_ACCEPTED
+  OFFER_EXTENDED
+  OFFER_DECLINED
+  OFFER_GHOST
+  NEGOTIATION
+  REJECTED
+  HIRED
+  FAILED
+  DUPLICATE
+}
+
+enum JoinRequestStatus {
+  PENDING
+  JOINED
+  REJECTED
+  CANCELLED
+}
+
+enum OrganizationCategory {
+  ENTERPRISE
+  STARTUP
+  GOVERNMENT
+  NONPROFIT
+  EDUCATIONAL
+  OTHER
+}
+
+enum OrganizationVerificationStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  RESUBMITTED
+}
+
+enum PaymentGatewayEnum {
+  STRIPE
+  PAYPAL
+  RAZORPAY
+  BANK_TRANSFER
+}
+
+enum PaymentStatusEnum {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PlanType {
+  BASE
+  BOOSTER
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+  FAILED
+  CANCELED
+  REJECTED
+  SCHEDULED
+  RESCHEDULED
+}
+
+enum ServiceCategoryEnum {
+  CORE
+  AI
+  VERIFICATION
+  ASSESSMENT
+  COMMUNICATION
+}
+
+enum ServiceNameEnum {
+  RESUME_PARSING
+  JOB_POSTING
+  INTERVIEW_SCHEDULING
+  OFFER_MANAGEMENT
+  AI_MATCHING
+  SCREENING
+  AI_SCREENING
+  BACKGROUND_CHECK
+  SKILL_ASSESSMENT
+  VIDEO_INTERVIEW
+  DOCUMENT_VERIFICATION
+  REFERENCE_CHECK
+}
+
+enum StageType {
+  DRAFT
+  REQUEST_DRAFT      // Job request in draft state
+  REQUEST_PENDING    // Job request submitted for review
+  REQUEST_APPROVED   // Job request approved, ready to publish
+  REQUEST_REJECTED   // Job request rejected
+  PUBLISHED
+  CLOSED
+  ARCHIVED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  SUSPENDED
+  TRIAL
+}
+
+enum TodoPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TransactionTypeEnum {
+  CREDIT
+  DEBIT
+  REFUND
+}
+
+enum UserEditRoles {
+  USER
+  ADMIN
+  CREATOR
+  MANAGER
+}
+
+enum VerificationTypeEnum {
+  EMAIL
+  PHONE
+  PASSWORD_RESET
+  ACCOUNT_ACTIVATION
+}
+
+enum WebhookProvider {
+  CODEX
+  RECALL_AI
+  ELEVENLABS
+  STRIPE
+}
+
+enum screeningStageOption {
+  MANUAL
+  AI_VERIFICATION
+  AI_SCREENING
+  AI_INTERVIEW
+}
+
+enum interViewStageOption {
+  TECHNICAL
+  NONTECHNICAL
+}
+
+enum currentStage {
+  SOURCING
+  SCREENING
+  INTERVIEW
+  ASSESSMENT
+  OFFER
+  HIRING
+  REJECTED
+}
+
+enum QuestionTypeEnum {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  TEXT
+  NUMBER
+  DATE
+  BOOLEAN
+  EMAIL
+  PHONE
+  URL
+  FILE
+}
+
+enum JobRequestStatus {
+  DRAFT          // Initial state - user is still editing
+  PENDING        // Submitted for review
+  UNDER_REVIEW   // Being reviewed by admin/creator
+  APPROVED       // Approved and ready to be published
+  REJECTED       // Rejected by admin/creator
+  PUBLISHED      // Successfully converted to job and published
+  CANCELLED      // Cancelled by requester before review
+}

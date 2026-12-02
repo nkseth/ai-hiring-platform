@@ -1,0 +1,44 @@
+// RBAC - Role Based Access Control Models
+
+model Role {
+  id          Int       @id @default(autoincrement())
+  tenantId    Int?      @map("tenant_id") @db.Integer // Null for global roles
+  name        String    @db.VarChar(100)
+  description String?   @db.Text
+  permissions Json      @db.JsonB // Array of { service, actions: [] }
+  isGlobal    Boolean   @default(false) @map("is_global") // Global roles usable by all orgs
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  tenant          Organizations? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  userRoles       UserRole[]
+  joinRequests    OrganizationJoinRequest[]
+
+  // Unique constraints
+  @@unique([tenantId, name]) // Per-org unique role names
+  @@index([tenantId])
+  @@index([isGlobal])
+  @@map("roles")
+}
+
+model UserRole {
+  id         Int       @id @default(autoincrement())
+  userId     Int       @map("user_id") @db.Integer
+  roleId     Int       @map("role_id") @db.Integer
+  tenantId   Int?      @map("tenant_id") @db.Integer
+  assignedBy Int       @map("assigned_by") @db.Integer
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  // Relations
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  assigner   User      @relation("RoleAssigner", fields: [assignedBy], references: [id])
+
+  @@unique([userId, tenantId]) // One role per user per org (DB-enforced)
+  @@index([userId])
+  @@index([roleId])
+  @@index([tenantId])
+  @@map("user_roles")
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Pipeline Diario de Contratación",
+  "hiringPipeline": "Pipeline de Contratación",
+  "description": "Etapas completas de contratación desde {fromDate} hasta {toDate}",
+  "dataAvailable": "Datos disponibles: {count} días",
+  "latest": "Más reciente: {date}",
+  "oldest": "Más antiguo: {date}",
+  "sourcing": "Captación",
+  "screening": "Filtrado",
+  "assessment": "Evaluación",
+  "interview": "Entrevista",
+  "offers": "Ofertas",
+  "hiring": "Contratación",
+  "noActivity": "Sin actividad",
+  "initializing": "Inicializando...",
+  "noOrganizationSelected": "Ninguna organización seleccionada",
+  "selectOrganization": "Por favor selecciona una organización para ver los datos de contratación",
+  "loadingData": "Cargando datos del pipeline de contratación...",
+  "failedToLoadData": "Error al cargar los datos",
+  "noDataAvailable": "No hay datos disponibles",
+  "noDataFound": "No se encontraron datos del pipeline de contratación para el período seleccionado"
+}

@@ -1,0 +1,74 @@
+{
+  "analyticsTitle": "Panel de Análisis",
+  "analyticsDescription": "Métricas e información completa de contratación",
+  "selectPeriod": "Seleccionar período",
+  "pickDateRange": "Elegir rango de fechas",
+  "apply": "Aplicar",
+
+  "periods": {
+    "last7Days": "Últimos 7 días",
+    "last14Days": "Últimos 14 días",
+    "last30Days": "Últimos 30 días",
+    "last60Days": "Últimos 60 días",
+    "last90Days": "Últimos 90 días",
+    "last6Months": "Últimos 6 meses",
+    "lastYear": "Último año",
+    "yearToDate": "Año hasta la fecha",
+    "customRange": "Rango personalizado"
+  },
+
+  "tabs": {
+    "overview": "Resumen",
+    "funnel": "Embudo",
+    "hiring": "Contratación",
+    "operations": "Operaciones"
+  },
+
+  "recruitmentFunnel": "Embudo de Reclutamiento",
+  "totalCandidates": "Total de Candidatos",
+  "totalHires": "Total de Contrataciones",
+  "vsPreviousPeriod": "vs período anterior",
+  "count": "Cantidad",
+  "conversion": "Conversión",
+  "dropOffAnalysis": "Análisis de Abandono",
+  "failedToLoadFunnel": "Error al cargar datos del embudo",
+
+  "hiringTrends": "Tendencias de Contratación",
+  "applications": "Aplicaciones",
+  "hires": "Contrataciones",
+  "failedToLoadTimeline": "Error al cargar datos de línea de tiempo",
+  "auto": "Automático",
+  "daily": "Diario",
+  "weekly": "Semanal",
+  "monthly": "Mensual",
+
+  "timeToHire": "Tiempo de Contratación",
+  "average": "Promedio",
+  "median": "Mediana",
+  "days": "días",
+  "distribution": "Distribución",
+  "byJobCategory": "Por Categoría de Trabajo",
+  "noDataAvailable": "Sin datos disponibles",
+  "noDataDescription": "No hay datos de análisis disponibles para el período seleccionado. Intente seleccionar un rango de tiempo diferente o vuelva a consultar más tarde.",
+  "failedToLoadData": "Error al cargar datos",
+
+  "interviewAnalytics": "Análisis de Entrevistas",
+  "interviews": "entrevistas",
+  "completionRate": "Tasa de Finalización",
+  "noShowRate": "Tasa de Ausencia",
+  "rescheduleRate": "Tasa de Reprogramación",
+  "averageDuration": "Duración Promedio",
+  "min": "min",
+  "byStatus": "Por Estado",
+  "byType": "Por Tipo",
+
+  "avgTimeToHire": "Tiempo Prom. Contratación",
+  "offerAcceptance": "Aceptación de Ofertas",
+  "acceptanceRate": "tasa de aceptación",
+  "attentionRequired": "Atención Requerida",
+  "keyIssuesIdentified": "Problemas clave identificados en este período",
+  "recommendations": "Recomendaciones",
+  "aiPoweredSuggestions": "Sugerencias impulsadas por IA para mejorar la contratación",
+  "error": "Error",
+  "failedToLoadSummary": "Error al cargar resumen ejecutivo"
+}

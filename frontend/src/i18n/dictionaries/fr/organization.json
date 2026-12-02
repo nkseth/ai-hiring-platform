@@ -1,0 +1,21 @@
+{
+  "editOrganization": "Modifier l'Organisation",
+  "organizationName": "Nom de l'Organisation",
+  "organizationNamePlaceholder": "Entrez le nom de l'organisation",
+  "emailPlaceholder": "contact@organisation.com",
+  "domainPlaceholder": "organisation.com",
+  "selectCategory": "Sélectionner une catégorie",
+  "selectIndustry": "Sélectionner une industrie",
+  "searchIndustries": "Rechercher des industries...",
+  "makeChanges": "Apportez des modifications aux détails de votre organisation ici. Cliquez sur sauvegarder lorsque vous avez terminé.",
+  "saveChanges": "Sauvegarder les modifications",
+  "saving": "Sauvegarde...",
+  "organizationUpdatedSuccessfully": "Organisation mise à jour avec succès",
+  "failedToUpdateOrganization": "Échec de la mise à jour de l'organisation",
+  "organizationSettings": "Informations de l'Organisation",
+  "manageTimezoneAndHours": "Gérez le fuseau horaire, les heures de travail et le calendrier des vacances de votre organisation",
+  "organizationInformation": "Informations de l'Organisation",
+  "basicOrganizationDetails": "Détails de base de l'organisation",
+  "verified": "Vérifié",
+  "notVerified": "Non Vérifié"
+}

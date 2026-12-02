@@ -1,0 +1,74 @@
+{
+  "interview": {
+    "title": "Transcription d'Entretien",
+    "loading": "Chargement de la transcription...",
+    "noTranscript": "Aucune transcription disponible pour cet entretien.",
+    "copied": "Copié dans le presse-papiers",
+    "copiedDescription": "La transcription de l'entretien a été copiée dans votre presse-papiers.",
+    "downloadFilename": "transcription-entretien",
+    "recording": {
+      "loading": "Chargement de l'enregistrement...",
+      "unavailable": "Enregistrement Indisponible",
+      "noRecording": "Aucun enregistrement disponible pour cet entretien.",
+      "expired": "Enregistrement Expiré",
+      "expiredMessage": "L'enregistrement a expiré et n'est plus disponible.",
+      "processing": "Enregistrement en Cours",
+      "processingMessage": "L'enregistrement est en cours de traitement et sera bientôt disponible.",
+      "noBot": "Aucun Enregistrement",
+      "noBotMessage": "Aucun enregistrement n'a été créé pour cet entretien.",
+      "expiringSoon": "L'enregistrement expire bientôt",
+      "expiringSoonMessage": "Cet enregistrement expirera {{time}}. Téléchargez-le avant qu'il ne devienne indisponible.",
+      "availableLimited": "Enregistrement disponible pour une durée limitée",
+      "availableLimitedMessage": "Disponible jusqu'au {{date}} ({{time}}). Téléchargez-le pour conserver une copie permanente.",
+      "storedOnExternal": "Cet enregistrement est stocké sur les serveurs de Recall.ai et peut être soumis à leurs politiques de rétention.",
+      "download": "Télécharger l'Enregistrement",
+      "started": "Débuté le : {{date}}"
+    },
+    "sessionLength": "Durée de la Session",
+    "tabs": {
+      "recording": "Enregistrement",
+      "transcript": "Transcription"
+    },
+    "actions": {
+      "copy": "Copier la Transcription",
+      "download": "Télécharger la Transcription"
+    }
+  },
+  "screening": {
+    "title": "Transcription de Présélection",
+    "loading": "Chargement de la transcription...",
+    "noTranscript": "Aucune transcription disponible pour cette présélection.",
+    "copied": "Copié dans le presse-papiers",
+    "copiedDescription": "La transcription a été copiée dans votre presse-papiers.",
+    "downloadFilename": "transcription-preslection",
+    "recording": {
+      "loading": "Chargement des informations d'enregistrement...",
+      "unavailable": "Enregistrement Indisponible",
+      "noRecording": "Aucun enregistrement disponible pour cette présélection.",
+      "deleted": "Enregistrement Supprimé",
+      "deletedMessage": "L'enregistrement audio a été supprimé.",
+      "noAudio": "Aucun Audio Enregistré",
+      "noAudioMessage": "L'audio n'a pas été enregistré pour cet appel de présélection.",
+      "expiringSoon": "L'Enregistrement Expire Bientôt",
+      "expiringSoonMessage": "L'enregistrement expire dans {{time}}. Téléchargez-le avant qu'il ne devienne indisponible.",
+      "expired": "Enregistrement Expiré",
+      "expiredMessage": "Cet enregistrement audio n'est plus disponible. La transcription est toujours accessible.",
+      "availability": "Disponibilité de l'Enregistrement",
+      "expiredBadge": "Expiré",
+      "deletedBadge": "Supprimé",
+      "callDuration": "Durée de l'appel : {{duration}}",
+      "loadAudio": "Charger l'Enregistrement Audio",
+      "loadAudioMessage": "Cliquez pour charger l'enregistrement audio",
+      "downloadAudio": "Télécharger l'Audio"
+    },
+    "sessionLength": "Durée",
+    "tabs": {
+      "recording": "Enregistrement",
+      "transcript": "Transcription"
+    },
+    "actions": {
+      "copy": "Copier la Transcription",
+      "download": "Télécharger la Transcription"
+    }
+  }
+}

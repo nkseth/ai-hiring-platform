@@ -1,0 +1,16 @@
+{
+  "title": "Actividad Reciente",
+  "description": "Últimas actualizaciones de tu proceso de contratación",
+  "loadingActivity": "Cargando actividad reciente...",
+  "failedToLoad": "Error al cargar la actividad",
+  "noRecentActivity": "No hay actividad reciente",
+  "noActivityFound": "No se encontró actividad de contratación para tu organización",
+  "applicationSubmitted": "Solicitud enviada",
+  "interviewScheduled": "Entrevista programada",
+  "offerExtended": "Oferta extendida",
+  "hired": "Contratado",
+  "activityUpdate": "Actualización de actividad",
+  "failedToFetchActivity": "Error al obtener la actividad reciente",
+  "failedToConnect": "Error al conectar con el servidor",
+  "noActivityData": "No hay datos de actividad disponibles"
+}

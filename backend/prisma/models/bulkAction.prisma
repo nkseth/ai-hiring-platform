@@ -1,0 +1,66 @@
+enum BulkActionType {
+  ADVANCE_STAGE
+  SEND_NOTIFICATION
+  SCHEDULE_SCREENING_CALL
+  SCHEDULE_INTERVIEW
+  ADD_TO_ASSESSMENT
+  EXPORT_DATA
+  ARCHIVE_CANDIDATES
+}
+
+enum BulkActionStatus {
+  PENDING
+  QUEUED
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model BulkAction {
+  id             Int              @id @default(autoincrement())
+  name           String           @db.VarChar(255)
+  actionType     BulkActionType   @map("action_type")
+  status         BulkActionStatus @default(PENDING)
+
+  // Selection: manual IDs or filter criteria
+  candidateIds   Int[]            @map("candidate_ids")
+  filterCriteria Json?            @map("filter_criteria") @db.JsonB
+
+  // Action-specific configuration
+  actionConfig   Json             @map("action_config") @db.JsonB
+
+  // Progress tracking
+  totalCount     Int              @default(0) @map("total_count")
+  processedCount Int              @default(0) @map("processed_count")
+  successCount   Int              @default(0) @map("success_count")
+  failedCount    Int              @default(0) @map("failed_count")
+
+  // Queue reference
+  bullJobId      String?          @map("bull_job_id") @db.VarChar(255)
+
+  // Timestamps
+  startedAt      DateTime?        @map("started_at") @db.Timestamptz
+  completedAt    DateTime?        @map("completed_at") @db.Timestamptz
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relationships
+  jobId          Int              @map("job_id")
+  job            Jobs             @relation(fields: [jobId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  organizationId Int              @map("organization_id")
+  organization   Organizations    @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdBy      Int              @map("created_by")
+  creator        User             @relation(fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  // Error log: [{candidateId, error, timestamp}]
+  errors         Json?            @db.JsonB
+
+  @@index([organizationId])
+  @@index([jobId])
+  @@index([status])
+  @@index([createdBy])
+  @@index([actionType])
+  @@index([createdAt])
+  @@map("bulk_actions")
+}

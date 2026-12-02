@@ -1,0 +1,14 @@
+{
+  "title": "Invitaciones de la Organización",
+  "description": "Gestiona las invitaciones del equipo de tu organización",
+  "requester": "Solicitante",
+  "unknownRequester": "Solicitante Desconocido",
+  "invitedEmail": "Correo Electrónico Invitado",
+  "status": "Estado",
+  "createdAt": "Creado",
+  "pending": "Pendiente",
+  "joined": "Unido",
+  "cancelled": "Cancelado",
+  "expired": "Expirado",
+  "invalidDate": "Fecha inválida"
+}

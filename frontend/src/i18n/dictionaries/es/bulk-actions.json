@@ -1,0 +1,57 @@
+{
+  "title": "Acciones Masivas",
+  "description": "Ver y gestionar todas las operaciones masivas en los trabajos",
+  "jobDescription": "Gestionar operaciones masivas para",
+  "details": {
+    "title": "Detalles de la Acción Masiva",
+    "description": "Ver detalles y progreso de la acción masiva",
+    "jobInfo": "Trabajo:"
+  },
+  "status": {
+    "pending": "Pendiente",
+    "processing": "Procesando",
+    "completed": "Completado",
+    "failed": "Fallido",
+    "cancelled": "Cancelado",
+    "queued": "En cola",
+    "in_progress": "En progreso"
+  },
+  "types": {
+    "advance_stage": "Avanzar Etapa",
+    "send_notification": "Enviar Notificación",
+    "export_data": "Exportar Datos",
+    "archive_candidates": "Archivar Candidatos",
+    "schedule_screening_call": "Programar Llamada de Selección",
+    "cancel_screening_call": "Cancelar Llamada de Selección",
+    "reschedule_screening_call": "Reprogramar Llamada de Selección",
+    "add_to_assessment": "Añadir a Evaluación"
+  },
+  "actions": {
+    "view": "Ver",
+    "cancel": "Cancelar",
+    "retry": "Reintentar"
+  },
+  "cancelDescription": "¿Estás seguro de que deseas cancelar esta acción masiva? Esto no se puede deshacer.",
+  "error": {
+    "cancelFailed": "Error al cancelar la acción masiva",
+    "generic": "Ocurrió un error"
+  },
+  "table": {
+    "name": "Nombre",
+    "type": "Tipo",
+    "status": "Estado",
+    "progress": "Progreso",
+    "createdAt": "Creado",
+    "actions": "Acciones"
+  },
+  "progress": {
+    "processed": "Procesado",
+    "total": "Total",
+    "successRate": "Tasa de Éxito"
+  },
+  "timeline": "Cronología",
+  "errors": "Error",
+  "showAll": "Mostrar todo",
+  "showLess": "Mostrar menos",
+  "history": "Historial de acciones en lote"
+}

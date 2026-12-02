@@ -1,0 +1,20 @@
+{
+  "dashboard": "Panel",
+  "overview": "Resumen",
+  "organization": "Organización",
+  "details": "Detalles",
+  "members": "Miembros",
+  "invites": "Invitaciones",
+  "hiringFlow": "Flujo de Contratación",
+  "jobs": "Empleos",
+  "assessments": "Evaluaciones",
+  "allAssessment": "Todas las Evaluaciones",
+  "questions": "Banco de Preguntas",
+  "interview": "Entrevista",
+  "interviewScheduled": "Entrevista Programada",
+  "integrations": "Servicios de Calendario",
+  "billing": "Facturación",
+  "subscriptions": "Suscripciones",
+  "creditHistory": "Historial de Créditos",
+  "joinOrganization": "Unirse a la Organización"
+}

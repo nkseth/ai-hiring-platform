@@ -1,0 +1,237 @@
+{
+  "title": "Entrevistas Programadas",
+  "description": "Ver y gestionar entrevistas programadas.",
+  "rescheduleInterview": {
+    "title": "Reprogramar Entrevista",
+    "description": "Reprogramar entrevista con"
+  },
+  "schedule": {
+    "headings": {
+      "default": "Programar Entrevista",
+      "manual": "Programar Entrevista Manual",
+      "google": "Programar Google Meet",
+      "microsoft": "Programar Microsoft Teams"
+    },
+    "dialogDescription": "Agrega detalles, elige una hora e invita participantes",
+    "choosePlatform": {
+      "title": "Elige una plataforma",
+      "description": "Selecciona cómo quieres programar y realizar la entrevista",
+      "loading": "Cargando plataformas disponibles...",
+      "connectPrompt": "Conecta un servicio de calendario para habilitar la programación automatizada"
+    },
+    "platforms": {
+      "manual": {
+        "label": "Manual",
+        "description": "Usa tu propio enlace de reunión"
+      },
+      "google": {
+        "label": "Google Meet",
+        "description": "Crear un Meet con calendario"
+      },
+      "microsoft": {
+        "label": "Microsoft Teams",
+        "description": "Crear una reunión de Teams"
+      }
+    },
+    "calendarPrompt": {
+      "title": "Integraciones de Calendario",
+      "description": "Conecta tu cuenta de Google o Microsoft para crear automáticamente eventos de calendario y videollamadas",
+      "button": "Conectar Servicio de Calendario"
+    }
+  },
+  "cancel": {
+    "title": "Cancelar Entrevista",
+    "description": "¿Estás seguro de que quieres cancelar esta entrevista con {candidateName}? Esta acción no se puede deshacer.",
+    "reasonLabel": "Motivo de Cancelación *",
+    "reasonSelectPlaceholder": "Selecciona un motivo de cancelación",
+    "customReasonLabel": "Motivo Personalizado *",
+    "customReasonPlaceholder": "Por favor proporciona un motivo detallado para cancelar esta entrevista...",
+    "keepInterview": "Mantener Entrevista",
+    "cancelInterview": "Cancelar Entrevista",
+    "cancelling": "Cancelando...",
+    "success": "Entrevista cancelada exitosamente",
+    "error": "Error al cancelar la entrevista",
+    "errorOccurred": "Ocurrió un error al cancelar la entrevista",
+    "reasonRequired": "Por favor proporciona un motivo para la cancelación",
+    "warningTitle": "Aviso Importante",
+    "warningMessage": "El candidato será notificado automáticamente sobre la cancelación. Asegúrate de proporcionar un motivo claro y profesional.",
+    "reasons": {
+      "candidate_unavailable": "El candidato ya no está disponible",
+      "schedule_conflict": "Conflicto de horario",
+      "position_filled": "El puesto ha sido cubierto",
+      "candidate_withdrew": "El candidato retiró su solicitud",
+      "requirements_changed": "Los requisitos del puesto cambiaron",
+      "budget_constraints": "Restricciones presupuestarias",
+      "technical_issues": "Problemas técnicos",
+      "internal_decision": "Decisión interna de la empresa",
+      "other": "Otro motivo"
+    },
+    "reasonDescriptions": {
+      "candidate_unavailable": "El candidato ya no está disponible para la entrevista",
+      "schedule_conflict": "No se puede encontrar un horario adecuado para ambas partes",
+      "position_filled": "El puesto ya ha sido cubierto por otro candidato",
+      "candidate_withdrew": "El candidato ha retirado su solicitud",
+      "requirements_changed": "Los requisitos del puesto han cambiado y ya no coinciden",
+      "budget_constraints": "Las limitaciones presupuestarias han afectado el proceso de contratación",
+      "technical_issues": "Dificultades técnicas que impiden la entrevista",
+      "internal_decision": "Decisión interna de la empresa de pausar o cancelar el proceso",
+      "other": "Por favor proporciona un motivo personalizado"
+    }
+  },
+  "reschedule": {
+    "manual": {
+      "title": "Reprogramar Entrevista Manual",
+      "description": "Actualizar detalles de la entrevista y notificar a los participantes de los cambios"
+    },
+    "google": {
+      "title": "Reprogramar Entrevista Google Meet",
+      "description": "Actualizar detalles de la entrevista y notificar a los participantes de los cambios"
+    },
+    "microsoft": {
+      "title": "Reprogramar Entrevista Microsoft Teams",
+      "description": "Actualizar detalles de la entrevista y notificar a los participantes de los cambios"
+    },
+    "dateTime": "Fecha y Hora",
+    "date": "Fecha",
+    "startTime": "Hora de inicio",
+    "endTime": "Hora de fin",
+    "startDateTime": "Fecha y Hora de Inicio",
+    "duration": "Duración",
+    "meetingDetails": "Detalles de la Reunión",
+    "meetingLink": "Enlace de la Reunión",
+    "meetingLinkPlaceholder": "https://meet.example.com/tu-enlace",
+    "participants": "Participantes",
+    "participantPlaceholder": "participante@example.com",
+    "addParticipant": "Agregar Participante",
+    "reason": "Motivo",
+    "reasonOptional": "Motivo (Opcional)",
+    "reasonPlaceholder": "¿Por qué estás reprogramando?",
+    "reasonPlaceholderBrief": "Explica brevemente por qué estás reprogramando esta entrevista...",
+    "rescheduleInterview": "Reprogramar Entrevista",
+    "rescheduling": "Reprogramando...",
+    "back": "Atrás",
+    "success": "Entrevista reprogramada exitosamente",
+    "googleSuccess": "Entrevista de Google reprogramada exitosamente",
+    "microsoftSuccess": "Entrevista de Microsoft Teams reprogramada exitosamente",
+    "error": "Error al reprogramar la entrevista. Por favor intenta de nuevo.",
+    "calendarUpdateWarning": "Error al actualizar el calendario, pero la entrevista fue reprogramada",
+    "botUpdateWarning": "La actualización del bot de grabación tuvo problemas",
+    "unsupportedType": "Tipo de entrevista no soportado",
+    "selectDate": "Selecciona una fecha",
+    "selectStartTime": "Selecciona hora de inicio",
+    "selectEndTime": "Selecciona hora de fin",
+    "typeTime": "Escribe una hora (HH:mm)…",
+    "endTimeLabel": "Hora de fin:",
+    "validation": {
+      "selectStartDateTime": "Por favor selecciona fecha y hora de inicio",
+      "selectEndDateTime": "Por favor selecciona fecha y hora de fin",
+      "selectDate": "Por favor selecciona fecha y hora de inicio",
+      "futureDateRequired": "La entrevista debe programarse en el futuro",
+      "minDuration": "La entrevista debe durar al menos 15 minutos",
+      "maxDuration": "La entrevista no puede exceder 10 horas",
+      "validMeetingLink": "Por favor ingresa un enlace de reunión válido",
+      "invalidEmail": "Dirección de email inválida"
+    }
+  },
+  "create": {
+    "google": {
+      "title": "Espacios disponibles de Google Calendar",
+      "subtitle": "Selecciona un espacio existente o crea un nuevo Google Meet",
+      "newTitle": "Nueva entrevista Google Meet",
+      "newSubtitle": "Integración automática con calendario",
+      "noSlots": "Sin espacios de Google Calendar",
+      "noSlotsDescription": "Crea una nueva entrevista de Google Meet para comenzar.",
+      "addParticipants": "Agregar participantes",
+      "detailsFixed": "Los detalles están fijados desde el evento del calendario",
+      "errorTitle": "Error de Google Calendar",
+      "errorNotConnected": "Cuenta de Google no conectada",
+      "loadingSlots": "Cargando espacios disponibles..."
+    },
+    "microsoft": {
+      "title": "Espacios disponibles de Outlook Calendar",
+      "subtitle": "Selecciona un espacio existente o crea una nueva reunión de Microsoft Teams",
+      "newTitle": "Nueva entrevista Microsoft Teams",
+      "newSubtitle": "Integración automática con calendario",
+      "noSlots": "Sin espacios de Outlook Calendar",
+      "noSlotsDescription": "Crea una nueva entrevista de Microsoft Teams para comenzar.",
+      "editInterview": "Editar entrevista",
+      "detailsFromCalendar": "Los detalles provienen del evento del calendario",
+      "errorTitle": "Error de Microsoft Calendar",
+      "errorNotConnected": "Cuenta de Microsoft no conectada",
+      "loadingSlots": "Cargando espacios disponibles..."
+    },
+    "manual": {
+      "title": "Entrevista manual",
+      "subtitle": "Crea una entrevista con tu propio enlace de reunión"
+    },
+    "common": {
+      "back": "Atrás",
+      "backToSlots": "Volver a espacios",
+      "new": "Nuevo",
+      "createNew": "Crear nuevo",
+      "select": "Seleccionar",
+      "view": "Ver",
+      "cancel": "Cancelar",
+      "schedule": "Programar",
+      "creating": "Creando...",
+      "title": "Título",
+      "titlePlaceholder": "Título de la entrevista",
+      "type": "Tipo",
+      "typePlaceholder": "Seleccionar tipo",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Agenda, notas…",
+      "descriptionHelp": "Agrega notas adicionales o agenda para la entrevista",
+      "date": "Fecha",
+      "pickDate": "Selecciona una fecha",
+      "startTime": "Hora de inicio",
+      "selectStartTime": "Selecciona hora de inicio",
+      "duration": "Duración",
+      "durationHelp": "Hora de fin:",
+      "meetingLink": "Enlace",
+      "meetingLinkPlaceholder": "https://meet.example.com/tu-enlace-de-reunion",
+      "meetingLinkHelp": "Proporciona el enlace de reunión (Zoom, Teams, Google Meet)",
+      "participants": "Participantes",
+      "participantPlaceholder": "participante@example.com",
+      "addParticipant": "Agregar participante",
+      "removeParticipant": "Eliminar",
+      "details": "Detalles",
+      "meeting": "Reunión",
+      "connectCalendar": "Conectar Calendario",
+      "retry": "Reintentar",
+      "attendees": "Asistentes",
+      "joinLink": "Enlace de Unión",
+      "openLink": "Abrir enlace"
+    },
+    "interviewTypes": {
+      "technical": "Entrevista Técnica",
+      "behavioral": "Entrevista de Comportamiento",
+      "screening": "Evaluación Inicial",
+      "final": "Ronda Final",
+      "cultural": "Ajuste Cultural",
+      "other": "Otro"
+    },
+    "validation": {
+      "titleRequired": "El título de la entrevista es obligatorio",
+      "titleTooLong": "El título es demasiado largo",
+      "selectDate": "Por favor selecciona una fecha",
+      "startTimeRequired": "La hora de inicio es obligatoria",
+      "minDuration": "La entrevista debe durar al menos 15 minutos",
+      "maxDuration": "La entrevista no puede exceder 10 horas",
+      "meetLinkRequired": "El enlace de reunión es obligatorio",
+      "meetLinkInvalid": "Por favor ingresa una URL válida",
+      "emailInvalid": "Dirección de email inválida",
+      "futureTimeRequired": "La hora de inicio debe ser en el futuro para la fecha de hoy",
+      "futureInterviewRequired": "La entrevista debe programarse en el futuro"
+    },
+    "success": {
+      "google": "Entrevista Google Meet programada exitosamente",
+      "microsoft": "Entrevista Microsoft Teams programada exitosamente",
+      "manual": "Entrevista manual programada exitosamente"
+    },
+    "error": {
+      "default": "Error al programar la entrevista",
+      "loadSlots": "Error al cargar los espacios de entrevista disponibles",
+      "unexpected": "Error inesperado al cargar los espacios de entrevista"
+    }
+  }
+}

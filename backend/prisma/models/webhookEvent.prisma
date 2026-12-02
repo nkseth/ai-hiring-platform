@@ -1,0 +1,10 @@
+model WebhookEvent {
+  id         Int             @id @default(autoincrement())
+  provider   WebhookProvider
+  dedupKey   String          @map("dedup_key") @db.VarChar(255)
+  payload    Json            @db.JsonB
+  receivedAt DateTime        @default(now()) @map("received_at") @db.Timestamptz
+
+  @@unique([provider, dedupKey])
+  @@map("webhook_events")
+}

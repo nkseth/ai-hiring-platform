@@ -1,0 +1,27 @@
+// Email Template Model
+
+model EmailTemplate {
+  id             Int       @id @default(autoincrement())
+  name           String    @db.VarChar(255)
+  subject        String    @db.VarChar(500)
+  htmlContent    String    @map("html_content") @db.Text
+  textContent    String?   @map("text_content") @db.Text
+  allowedVars    Json?     @map("allowed_vars") @db.JsonB
+  category       String?   @map("category") @db.VarChar(100)
+  emailType      String?   @map("email_type") @db.VarChar(100)
+  isGlobal       Boolean   @default(false) @map("is_global")
+  isDefault      Boolean   @default(false) @map("is_default")
+  organizationId Int?      @map("organization_id")
+  createdBy      Int       @map("created_by")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([organizationId])
+  @@index([category])
+  @@index([emailType])
+  @@index([isGlobal])
+  @@index([isDefault])
+  @@index([organizationId, category, isDefault])
+  @@index([organizationId, emailType, isDefault])
+  @@map("email_templates")
+}

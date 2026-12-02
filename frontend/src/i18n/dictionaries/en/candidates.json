@@ -1,0 +1,165 @@
+{
+  "title": "Candidates",
+  "name": "Name",
+  "email": "Email",
+  "phone": "Phone",
+  "position": "Position",
+  "appliedDate": "Applied Date",
+  "resume": "Resume",
+  "profile": "Profile",
+  "interview": "Interview",
+  "assessment": "Assessment",
+  "noCandidates": "No candidates found",
+  "actions": {
+    "view": "View Candidate",
+    "edit": "Edit Candidate",
+    "delete": "Delete Candidate",
+    "schedule": "Schedule Interview",
+    "sendAssessment": "Send Assessment",
+    "hire": "Hire",
+    "reject": "Reject",
+    "shortlist": "Shortlist"
+  },
+  "fields": {
+    "candidateId": "Candidate ID",
+    "fullName": "Full Name",
+    "contactNumber": "Contact Number",
+    "emailAddress": "Email Address",
+    "applicationDate": "Application Date",
+    "currentStage": "Current Stage",
+    "totalScore": "Total Score",
+    "interviewScore": "Interview Score",
+    "assessmentScore": "Assessment Score",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "location": "Location",
+    "status": "Status"
+  },
+  "status": {
+    "new": "New",
+    "screening": "Screening", 
+    "interviewed": "Interviewed",
+    "assessed": "Assessed",
+    "shortlisted": "Shortlisted",
+    "hired": "Hired",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn",
+    "onHold": "On Hold"
+  },
+  "loading": {
+    "loadingCandidates": "Loading candidates...",
+    "processingApplication": "Processing application...",
+    "updatingStatus": "Updating candidate status..."
+  },
+  "messages": {
+    "candidateHired": "Candidate hired successfully",
+    "candidateRejected": "Candidate rejected",
+    "statusUpdated": "Candidate status updated",
+    "assessmentSent": "Assessment sent to candidate",
+    "interviewScheduled": "Interview scheduled successfully"
+  },
+  "moveForward": {
+    "title": "Move to Next Stage",
+    "description": "You are about to advance this candidate to the next stage in their hiring flow.",
+    "scoreLabel": "Stage Performance Score (0-100)",
+    "scorePlaceholder": "Enter performance score",
+    "reasonLabel": "Reason for Moving Forward",
+    "reasonOptional": "(Optional)",
+    "reasonPlaceholder": "Select a reason for moving forward",
+    "customReasonLabel": "Please specify",
+    "customReasonRequired": "*",
+    "customReasonPlaceholder": "Enter specific reason for advancing candidate...",
+    "customReasonHelpText": "Provide specific context for this decision",
+    "reasonHelpText": "Provide context for this decision (helps with tracking and reports)",
+    "warning": "This action cannot be undone once confirmed.",
+    "confirmButton": "Confirm & Move Forward",
+    "cancelButton": "Cancel",
+    "movingText": "Moving...",
+    "successMessage": "Candidate moved forward successfully",
+    "errorMessage": "Error",
+    "scoreError": "Score must be a number between 0 and 100",
+    "reasons": {
+      "qualifications": "Meets mandatory qualifications",
+      "communication": "Clear communication",
+      "technicalSkills": "Strong technical/non-technical skills",
+      "interviewFeedback": "Positive interview feedback",
+      "culturalFit": "Strong Cultural fit",
+      "joiningConfirmed": "Joining confirmed",
+      "internalReference": "Internal Reference",
+      "other": "Other"
+    }
+  },
+  "addCandidate": {
+    "title": "Add Candidates",
+    "description": "Upload candidate resumes to automatically extract information and add them to this job.",
+    "uploadArea": {
+      "title": "Upload Resume Files",
+      "description": "Drag and drop resume files here, or click to browse",
+      "supportedFormats": "Supported formats: PDF, DOC, DOCX (Max 10MB per file)",
+      "clickToBrowse": "Click to browse files"
+    },
+    "fileList": {
+      "title": "Selected Files",
+      "noFiles": "No files selected yet",
+      "processing": "Processing...",
+      "completed": "Completed",
+      "failed": "Failed",
+      "retrying": "Retrying...",
+      "retry": "Retry",
+      "remove": "Remove"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "upload": "Upload & Process",
+      "uploading": "Uploading...",
+      "close": "Close"
+    },
+    "validation": {
+      "selectFiles": "Please select at least one resume",
+      "fileSize": "Each file must be 10MB or smaller",
+      "fileFormat": "Only .pdf and .doc/docx formats are supported."
+    },
+    "status": {
+      "uploading": "uploading",
+      "processing": "Processing resumes...",
+      "extracting": "Extracting candidate information...",
+      "validating": "Validating data...",
+      "saving": "Saving candidates...",
+      "completed": "Upload completed successfully!",
+      "failed": "Upload failed",
+      "cancelled": "Upload cancelled",
+      "timeout": "Upload timed out after 2 minutes"
+    },
+    "confirmDialog": {
+      "title": "Confirm Close",
+      "description": "You have active uploads or errors. Are you sure you want to close?",
+      "closeButton": "Close Anyway",
+      "cancelButton": "Keep Open"
+    },
+    "badge": {
+      "uploading": "uploading",
+      "errors": "errors"
+    },
+    "timeAgo": {
+      "justNow": "Just now",
+      "minutesAgo": "{{minutes}}m ago",
+      "hoursAgo": "{{hours}}h ago",
+      "daysAgo": "{{days}}d ago"
+    }
+  },
+  "jobFit": {
+    "title": "Job Relevance Analysis",
+    "description": "Detailed job relevance assessment for {{candidateName}}",
+    "overallScore": "Overall Score",
+    "status": "Status:",
+    "assessmentDetails": "Assessment Details",
+    "noAssessment": "No detailed assessment available. The job fit score is calculated based on skills match, experience level, and role requirements.",
+    "fitStatus": {
+      "excellentFit": "Excellent Fit",
+      "goodFit": "Good Fit",
+      "moderateFit": "Moderate Fit",
+      "poorFit": "Poor Fit"
+    }
+  }
+}

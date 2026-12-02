@@ -1,0 +1,16 @@
+{
+  "title": "Recent Activity",
+  "description": "Latest updates from your hiring pipeline",
+  "loadingActivity": "Loading recent activity...",
+  "failedToLoad": "Failed to load activity",
+  "noRecentActivity": "No recent activity",
+  "noActivityFound": "No hiring activity found for your organization",
+  "applicationSubmitted": "Application submitted",
+  "interviewScheduled": "Interview scheduled",
+  "offerExtended": "Offer extended",
+  "hired": "Hired",
+  "activityUpdate": "Activity update",
+  "failedToFetchActivity": "Failed to fetch recent activity",
+  "failedToConnect": "Failed to connect to server",
+  "noActivityData": "No activity data available"
+}

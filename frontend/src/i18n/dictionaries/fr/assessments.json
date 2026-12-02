@@ -1,0 +1,568 @@
+{
+  "title": "Évaluations",
+  "description": "Gérer les évaluations et inviter des candidats",
+  "createQuestion": "Créer une Question",
+  "createAssessment": "Créer une Évaluation",
+  "selectAssessmentType": "Sélectionner le Type d'Évaluation",
+  "selectAssessmentTypeDescription": "Choisissez le type d'évaluation que vous souhaitez créer. Chaque type offre différentes fonctionnalités.",
+  "assessmentTypes": {
+    "coding": {
+      "name": "Codage",
+      "description": "Créer un défi de codage avec des cas de test personnalisés."
+    },
+    "mcq": {
+      "name": "QCM",
+      "description": "Concevoir une évaluation à choix multiples."
+    },
+    "assignment": {
+      "name": "Devoir",
+      "description": "Configurer un devoir à emporter pour les candidats."
+    }
+  },
+  "creating": "Création...",
+  "columns": {
+    "name": "Nom",
+    "status": "Statut",
+    "type": "Type",
+    "candidates": "Candidats",
+    "startDate": "Date de Début",
+    "actions": "Actions"
+  },
+  "status": {
+    "expired": "Expiré",
+    "active": "Actif",
+    "started": "Commencé",
+    "draft": "Brouillon"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "clone": "Cloner",
+    "delete": "Supprimer",
+    "viewLink": "Voir le Lien"
+  },
+  "messages": {
+    "createSuccess": "Évaluation créée avec succès !",
+    "createError": "Échec de la création de l'évaluation",
+    "cloneSuccess": "Évaluation clonée avec succès !",
+    "cloneError": "Échec du clonage de l'évaluation",
+    "deleteSuccess": "Évaluation supprimée avec succès !",
+    "deleteError": "Échec de la suppression de l'évaluation",
+    "linkCopied": "Lien d'évaluation copié dans le presse-papiers !"
+  },
+  "table": {
+    "refresh": "Actualiser",
+    "bulkInvite": "Invitation Groupée",
+    "rowsSelected": "ligne(s) sélectionnée(s)",
+    "actions": {
+      "title": "Actions",
+      "editAssessment": "Modifier l'Évaluation",
+      "cloneAssessment": "Cloner l'Évaluation",
+      "copyExamUrl": "Copier l'URL de l'Examen",
+      "delete": "Supprimer"
+    },
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer \"{name}\" ?",
+    "messages": {
+      "cloneSuccess": "Évaluation \"{name}\" clonée avec succès",
+      "cloneError": "Échec du clonage de l'évaluation",
+      "deleteSuccess": "Évaluation \"{name}\" supprimée avec succès",
+      "deleteError": "Échec de la suppression de l'évaluation",
+      "examUrlCopied": "URL de l'examen copiée dans le presse-papiers",
+      "copyUrlError": "Échec de la copie de l'URL"
+    }
+  },
+  "invite": {
+    "title": "Inviter des Candidats",
+    "description": "Inviter des candidats à passer cette évaluation",
+    "bulkTitle": "Inviter des Candidats en Groupe",
+    "bulkDescription": "Inviter plusieurs candidats aux évaluations sélectionnées",
+    "selectAssessment": "Sélectionner l'Évaluation",
+    "email": "Adresse Email",
+    "emailPlaceholder": "candidat@exemple.com",
+    "uploadCsv": "Télécharger CSV",
+    "csvPlaceholder": "Télécharger un fichier CSV avec les emails des candidats",
+    "dragDropCsv": "Glissez-déposez le fichier CSV ou cliquez pour parcourir",
+    "csvFormatError": "Veuillez télécharger un fichier CSV",
+    "cancel": "Annuler",
+    "invite": "Envoyer l'Invitation",
+    "inviting": "Envoi en cours...",
+    "downloadTemplate": "Télécharger le Modèle CSV"
+  },
+  "details": {
+    "editAssessment": "Modifier l'Évaluation",
+    "editDescription": "Modifier les détails et questions de l'évaluation",
+    "backToAssessments": "Retour aux évaluations",
+    "questions": "Questions",
+    "candidates": "Candidats",
+    "questionsDescription": "Gérer les questions pour cette évaluation",
+    "candidatesDescription": "Gérer les candidats pour cette évaluation"
+  },
+  "progress": {
+    "title": "Aperçu de l'Évaluation",
+    "totalCandidates": "Total des Candidats",
+    "notStarted": "Non Commencé",
+    "started": "Commencé", 
+    "passed": "Réussi",
+    "failed": "Échoué",
+    "passRate": "Taux de Réussite",
+    "startDate": "Date de Début",
+    "duration": "Durée",
+    "proctored": "Supervisé"
+  },
+  "creation": {
+    "title": "Créer une Évaluation",
+    "description": "Configurez les détails de votre évaluation et les questions",
+    "backToAssessments": "Retour aux évaluations",
+    "cannotEdit": "L'Évaluation Ne Peut Pas Être Modifiée",
+    "cannotEditDescription": "Cette évaluation ne peut pas être modifiée dans son état actuel. Seules les évaluations avec le statut \"Actif\" ou \"Brouillon\" peuvent être modifiées.",
+    "steps": {
+      "testDetails": "Détails du Test",
+      "questions": "Ajouter des Questions"
+    },
+    "actions": {
+      "cancel": "Annuler",
+      "save": "Enregistrer les Modifications",
+      "saving": "Enregistrement...",
+      "createAssessment": "Créer une Évaluation",
+      "creating": "Création...",
+      "saveAndNext": "Enregistrer et Suivant",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "complete": "Terminer l'Évaluation",
+      "createQuestion": "Créer une Question"
+    },
+    "testDetails": {
+      "title": "Détails du Test",
+      "description": "Configurez les paramètres fondamentaux de votre évaluation",
+      "name": {
+        "label": "Nom de l'Évaluation",
+        "placeholder": "Entrez le nom de l'évaluation"
+      },
+      "startDateTime": {
+        "label": "Date et Heure de Début",
+        "description": "Quand les candidats peuvent commencer l'évaluation",
+        "date": "Date",
+        "time": "Heure"
+      },
+      "endDateTime": {
+        "label": "Date et Heure de Fin",
+        "description": "Après cette heure, les candidats ne peuvent plus commencer ni soumettre l'évaluation",
+        "date": "Date",
+        "time": "Heure"
+      },
+      "duration": {
+        "label": "Durée de l'Évaluation",
+        "description": "Temps maximum que les candidats ont pour terminer l'évaluation"
+      },
+      "programmingLanguages": {
+        "title": "Langages de Programmation",
+        "description": "Sélectionnez les langages de programmation que les candidats peuvent utiliser pour les questions de codage",
+        "selectAll": "Tout Sélectionner",
+        "deselectAll": "Tout Désélectionner"
+      },
+      "settings": {
+        "title": "Paramètres d'Évaluation",
+        "description": "Configurez les options de comportement et de sécurité",
+        "proctored": {
+          "label": "Activer la Surveillance",
+          "description": "Surveiller les candidats pendant l'évaluation"
+        },
+        "shuffle": {
+          "label": "Mélanger les Questions",
+          "description": "Randomiser l'ordre des questions pour chaque candidat"
+        },
+        "autoSelect": {
+          "label": "Sélection Automatique des Questions",
+          "description": "Sélectionner automatiquement les questions du pool disponible"
+        },
+        "codePlayback": {
+          "label": "Activer la Lecture du Code",
+          "description": "Enregistrer et rejouer le processus de codage du candidat"
+        },
+        "cameraRecording": {
+          "label": "Enregistrement Caméra",
+          "description": "Enregistrer la vidéo du candidat pendant l'évaluation"
+        },
+        "screenRecording": {
+          "label": "Enregistrement d'Écran",
+          "description": "Enregistrer l'écran du candidat pendant l'évaluation"
+        },
+        "tabSwitching": {
+          "label": "Restreindre le Changement d'Onglets",
+          "description": "Empêcher les candidats de changer d'onglets du navigateur"
+        },
+        "copyPaste": {
+          "label": "Désactiver Copier/Coller",
+          "description": "Empêcher le copier-coller dans l'éditeur de code"
+        },
+        "fullScreen": {
+          "label": "Forcer le Plein Écran",
+          "description": "Obliger les candidats à rester en mode plein écran"
+        }
+      }
+    },
+    "navigation": {
+      "stepIndicator": "Étape {current} sur {total}",
+      "saveChanges": "Enregistrer les Modifications",
+      "hasUnsavedChanges": "Vous avez des modifications non enregistrées"
+    },
+    "validation": {
+      "nameRequired": "Le nom de l'évaluation est requis",
+      "startTimeRequired": "La date et l'heure de début sont requises",
+      "durationRequired": "La durée de l'évaluation est requise",
+      "languageRequired": "Au moins un langage de programmation doit être sélectionné"
+    }
+  },
+  "questions": {
+    "title": "Sélectionner les Questions",
+    "description": "Choisissez les questions pour cette évaluation",
+    "selectedCount": "{count} questions sélectionnées",
+    "filters": {
+      "title": "Filtres",
+      "searchPlaceholder": "Rechercher des questions...",
+      "allDifficulties": "Toutes les Difficultés",
+      "allQuestions": "Toutes les Questions",
+      "public": "Publiques",
+      "private": "Privées",
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "resultsCount": "{filtered} sur {total} questions"
+    },
+    "list": {
+      "noResults": "Aucune question trouvée",
+      "noResultsDescription": "Essayez d'ajuster vos filtres pour trouver des questions.",
+      "addButton": "Sélectionner",
+      "removeButton": "Supprimer",
+      "adding": "Ajout...",
+      "removing": "Suppression...",
+      "uses": "utilisations",
+      "types": {
+        "coding": "Codage",
+        "mcq": "QCM",
+        "descriptive": "Descriptive",
+        "assignment": "Devoir"
+      }
+    },
+    "details": {
+      "title": "Détails de la Question",
+      "type": "Type",
+      "category": "Catégorie",
+      "subCategory": "Sous-catégorie", 
+      "score": "Score",
+      "uses": "Utilisations",
+      "lastUsed": "Dernière Utilisation",
+      "visibility": "Visibilité",
+      "aiGenerated": "Généré par IA",
+      "inAssessment": "Dans l'Évaluation",
+      "description": "Description",
+      "inputDescription": "Description d'Entrée",
+      "outputDescription": "Description de Sortie",
+      "constraints": "Contraintes",
+      "sampleTestCases": "Cas de Test d'Exemple",
+      "testCase": "Cas de Test",
+      "input": "Entrée",
+      "output": "Sortie",
+      "explanation": "Explication",
+      "answerOptions": "Options de Réponse",
+      "correctAnswer": "Réponse Correcte",
+      "noOptions": "Aucune option disponible pour cette question.",
+      "descriptiveType": "Il s'agit d'une question descriptive qui nécessite une réponse écrite du candidat.",
+      "additionalInfo": "Informations Supplémentaires",
+      "createdBy": "Créé par",
+      "never": "Jamais"
+    },
+    "messages": {
+      "addSuccess": "Question ajoutée avec succès",
+      "removeSuccess": "Question supprimée avec succès",
+      "addError": "Échec de l'ajout de la question",
+      "removeError": "Échec de la suppression de la question"
+    }
+  },
+  "questionCreation": {
+    "selectQuestionType": "Sélectionner le Type de Question",
+    "selectQuestionTypeDescription": "Choisissez le type de question que vous souhaitez créer",
+    "importFromExcel": "Importer des questions depuis Excel",
+    "or": "ou",
+    "answerOptions": {
+      "title": "Options de Réponse",
+      "description": "Ajouter des options de choix multiples et sélectionner la bonne réponse",
+      "addOption": "Ajouter une Option",
+      "optionPlaceholder": "Entrez le texte de l'option",
+      "emptyState": {
+        "description": "Ajoutez votre première option pour commencer"
+      }
+    },
+    "comprehension": {
+      "title": "Questions de Compréhension",
+      "addQuestionSet": "Ajouter un Ensemble de Questions",
+      "questionSetTitle": "Ensemble de Questions {{index}}",
+      "questionName": {
+        "placeholder": "Entrez le nom de la question"
+      },
+      "questionDescription": {
+        "placeholder": "Entrez la description de la question"
+      },
+      "score": {
+        "placeholder": "Entrez le score"
+      },
+      "emptyState": {
+        "description": "Ajoutez votre premier ensemble de questions pour commencer"
+      }
+    },
+    "questionTypes": {
+      "coding": {
+        "name": "Codage",
+        "description": "Créer des défis de codage avec des cas de test et un support de langage de programmation"
+      },
+      "mcq": {
+        "name": "QCM",
+        "description": "Questions à choix multiples avec modes normal ou complet"
+      },
+      "assignment": {
+        "name": "Devoir",
+        "description": "Questions basées sur des devoirs avec recommandations de temps et exigences de compétences"
+      }
+    },
+    "form": {
+      "configure": "Configurer la Question {type}",
+      "configureDescription": "Remplissez les détails et paramètres de votre question",
+      "createSuccess": "Question créée avec succès !",
+      "createSuccessDescription": "Votre question a été enregistrée et est prête à être utilisée.",
+      "createError": "Échec de la création de la question",
+      "unexpectedError": "Une erreur inattendue s'est produite",
+      "back": "Retour",
+      "create": "Créer la Question",
+      "creating": "Création...",
+      "tabs": {
+        "basicDetails": "Détails de Base",
+        "specificConfiguration": "Configuration {type}",
+        "additionalDetails": "Détails Supplémentaires",
+        "testCases": "Cas de Test",
+        "stubs": "Modèles"
+      },
+      "basicDetails": {
+        "questionName": {
+          "label": "Nom de la Question",
+          "placeholder": "Saisissez un nom clair et concis pour la question",
+          "required": "Le nom de la question est requis"
+        },
+        "questionDescription": {
+          "label": "Description de la Question",
+          "placeholder": "Saisissez une description détaillée de la question avec formatage...",
+          "required": "La description de la question est requise"
+        },
+        "difficulty": {
+          "label": "Niveau de Difficulté",
+          "placeholder": "Sélectionnez le niveau de difficulté",
+          "required": "Le niveau de difficulté est requis"
+        },
+        "score": {
+          "label": "Points de Score",
+          "placeholder": "Saisissez les points de score (ex: 10)",
+          "required": "Le score est requis"
+        }
+      },
+      "validation": {
+        "tabErrors": "Onglet {tab}",
+        "basicDetailsTab": "Détails de Base",
+        "additionalDetailsTab": "Détails Supplémentaires",
+        "testCasesTab": "Cas de Test",
+        "stubsTab": "Modèles"
+      }
+    },
+    "mcq": {
+      "type": {
+        "label": "Type de QCM",
+        "placeholder": "Sélectionnez le type de QCM",
+        "normal": "Normal",
+        "comprehension": "Compréhension"
+      },
+      "answerOptions": {
+        "title": "Options de Réponse",
+        "description": "Ajoutez des options à choix multiples et sélectionnez la bonne réponse",
+        "addOption": "Ajouter une Option",
+        "optionLabel": "Option",
+        "optionPlaceholder": "Saisissez le texte de l'option",
+        "correctAnswer": "Bonne Réponse",
+        "selectCorrect": "Sélectionner comme bonne réponse",
+        "remove": "Supprimer l'option",
+        "uploadImage": "Télécharger une Image",
+        "removeImage": "Supprimer l'Image",
+        "emptyState": {
+          "title": "Aucune option ajoutée pour le moment",
+          "description": "Ajoutez votre première option pour commencer"
+        }
+      },
+      "comprehension": {
+        "title": "Questions de Compréhension",
+        "description": "Ajoutez des ensembles de questions pour une évaluation QCM complète",
+        "addQuestionSet": "Ajouter un Ensemble de Questions",
+        "questionSetTitle": "Ensemble de Questions {{index}}",
+        "removeQuestionSet": "Supprimer l'ensemble de questions",
+        "questionName": {
+          "label": "Nom de la Question",
+          "placeholder": "Saisissez le nom de la question"
+        },
+        "questionDescription": {
+          "label": "Description de la Question",
+          "placeholder": "Saisissez la description de la question"
+        },
+        "difficulty": {
+          "label": "Difficulté",
+          "placeholder": "Sélectionnez la difficulté"
+        },
+        "score": {
+          "label": "Score",
+          "placeholder": "Saisissez le score"
+        },
+        "emptyState": {
+          "title": "Aucun ensemble de questions ajouté pour le moment",
+          "description": "Ajoutez votre premier ensemble de questions pour commencer"
+        }
+      }
+    },
+    "coding": {
+      "problemDescription": {
+        "title": "Description du Problème",
+        "inputDescription": {
+          "label": "Description de l'Entrée",
+          "placeholder": "Décrivez le format d'entrée et les contraintes...",
+          "required": "La description de l'entrée est requise"
+        },
+        "outputDescription": {
+          "label": "Description de la Sortie",
+          "placeholder": "Décrivez le format de sortie attendu...",
+          "required": "La description de la sortie est requise"
+        },
+        "constraints": {
+          "label": "Contraintes",
+          "placeholder": "Saisissez les contraintes et limitations du problème...",
+          "required": "Les contraintes sont requises"
+        },
+        "tags": {
+          "label": "Étiquettes",
+          "placeholder": "Saisissez les étiquettes séparées par des virgules (ex: tableaux, tri, programmation-dynamique)"
+        }
+      },
+      "codeStubs": {
+        "title": "Modèles de Code",
+        "description": "Fournissez des modèles de code de démarrage pour différents langages de programmation",
+        "addStub": "Ajouter un Modèle de Code",
+        "language": {
+          "label": "Langage de Programmation",
+          "placeholder": "Sélectionnez le langage"
+        },
+        "code": {
+          "label": "Code de Démarrage",
+          "placeholder": "Saisissez le modèle de code de démarrage..."
+        },
+        "remove": "Supprimer le modèle",
+        "emptyState": {
+          "title": "Aucun modèle de code ajouté pour le moment",
+          "description": "Ajoutez des modèles de code de démarrage pour différents langages de programmation"
+        }
+      },
+      "sampleTestCases": {
+        "title": "Cas de Test d'Exemple",
+        "description": "Ajoutez des cas de test d'exemple qui seront visibles pour les candidats",
+        "addTestCase": "Ajouter un Cas de Test d'Exemple",
+        "testCaseTitle": "Cas de Test d'Exemple {{index}}",
+        "input": {
+          "label": "Entrée",
+          "placeholder": "Données d'entrée d'exemple..."
+        },
+        "output": {
+          "label": "Sortie",
+          "placeholder": "Sortie attendue..."
+        },
+        "explanation": {
+          "label": "Explication",
+          "placeholder": "Expliquez comment l'entrée produit la sortie..."
+        },
+        "remove": "Supprimer le cas de test",
+        "emptyState": {
+          "title": "Aucun cas de test d'exemple ajouté pour le moment",
+          "description": "Ajoutez des cas de test d'exemple pour aider les candidats à comprendre le problème"
+        }
+      },
+      "actualTestCases": {
+        "title": "Cas de Test",
+        "description": "Ajoutez des cas de test qui seront utilisés pour évaluer la solution",
+        "addTestCase": "Ajouter un Cas de Test",
+        "testCaseTitle": "Cas de Test {{index}}",
+        "input": {
+          "label": "Entrée",
+          "placeholder": "Données d'entrée de test..."
+        },
+        "output": {
+          "label": "Sortie",
+          "placeholder": "Données de sortie attendues..."
+        },
+        "remove": "Supprimer le cas de test",
+        "emptyState": {
+          "title": "Aucun cas de test ajouté pour le moment",
+          "description": "Ajoutez des cas de test pour évaluer les solutions des candidats"
+        }
+      },
+      "hiddenTestCases": {
+        "title": "Cas de Test Cachés",
+        "description": "Ajoutez des cas de test pour l'évaluation (non visibles pour les candidats)",
+        "addTestCase": "Ajouter un Cas de Test",
+        "testCaseTitle": "Cas de Test {index}",
+        "input": {
+          "label": "Entrée",
+          "placeholder": "Saisissez l'entrée de test..."
+        },
+        "output": {
+          "label": "Sortie Attendue",
+          "placeholder": "Saisissez la sortie attendue..."
+        },
+        "remove": "Supprimer le cas de test",
+        "emptyState": {
+          "title": "Aucun cas de test ajouté pour le moment",
+          "description": "Ajoutez des cas de test pour l'évaluation"
+        },
+        "required": "Au moins un cas de test est requis"
+      }
+    },
+    "assignment": {
+      "configuration": {
+        "title": "Configuration du Devoir",
+        "recommendedTime": {
+          "label": "Temps Recommandé",
+          "placeholder": "ex: 2 heures, 30 minutes, 1 semaine"
+        },
+        "skills": {
+          "label": "Compétences Requises",
+          "placeholder": "Saisissez les compétences et aptitudes requises (ex: JavaScript, React, Résolution de Problèmes)",
+          "required": "Les compétences sont requises"
+        }
+      }
+    },
+    "bulkUpload": {
+      "title": "Télécharger des Questions en Lot",
+      "uploadMcqTitle": "Télécharger des Questions QCM",
+      "uploadCodingTitle": "Télécharger des Questions de Codage",
+      "mcqDescription": "Télécharger des questions à choix multiples avec des réponses prédéfinies.",
+      "codingDescription": "Télécharger des questions de codage qui nécessitent des solutions de programmation.",
+      "questionType": "Type de Question",
+      "selectQuestionType": "Sélectionner le type de question",
+      "dragDropText": "Glissez et déposez votre fichier Excel ici, ou",
+      "browseText": "parcourir",
+      "acceptedFormats": "Fichiers Excel pour questions QCM (.xlsx). Taille maximale du fichier : 10MB",
+      "acceptedFormatsCoding": "Fichiers Excel pour questions de codage (.xlsx). Taille maximale du fichier : 10MB",
+      "downloadTemplate": "Télécharger le modèle de questions QCM",
+      "downloadCodingTemplate": "Télécharger le modèle de questions de codage",
+      "helpText": "Besoin d'aide ? Téléchargez le modèle pour voir le format requis et la structure des colonnes.",
+      "selectFileError": "Veuillez sélectionner un fichier à télécharger",
+      "invalidFileType": "Veuillez télécharger un fichier Excel (.xlsx)",
+      "fileSizeError": "La taille du fichier ne doit pas dépasser 10MB",
+      "uploadSuccess": "Questions QCM téléchargées avec succès !",
+      "uploadCodingSuccess": "Questions de codage téléchargées avec succès !",
+      "uploadError": "Échec du téléchargement des questions",
+      "uploading": "Téléchargement...",
+      "uploadQuestions": "Télécharger les Questions",
+      "cancel": "Annuler"
+    }
+  }
+}

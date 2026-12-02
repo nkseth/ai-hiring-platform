@@ -1,0 +1,165 @@
+{
+  "title": "Candidatos",
+  "name": "Nombre",
+  "email": "Correo Electrónico",
+  "phone": "Teléfono",
+  "position": "Posición",
+  "appliedDate": "Fecha de Aplicación",
+  "resume": "Currículum",
+  "profile": "Perfil",
+  "interview": "Entrevista",
+  "assessment": "Evaluación",
+  "noCandidates": "No se encontraron candidatos",
+  "actions": {
+    "view": "Ver Candidato",
+    "edit": "Editar Candidato",
+    "delete": "Eliminar Candidato",
+    "schedule": "Programar Entrevista",
+    "sendAssessment": "Enviar Evaluación",
+    "hire": "Contratar",
+    "reject": "Rechazar",
+    "shortlist": "Preseleccionar"
+  },
+  "fields": {
+    "candidateId": "ID del Candidato",
+    "fullName": "Nombre Completo",
+    "contactNumber": "Número de Contacto",
+    "emailAddress": "Dirección de Correo Electrónico",
+    "applicationDate": "Fecha de Aplicación",
+    "currentStage": "Etapa Actual",
+    "totalScore": "Puntuación Total",
+    "interviewScore": "Puntuación de Entrevista",
+    "assessmentScore": "Puntuación de Evaluación",
+    "skills": "Habilidades",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "location": "Ubicación",
+    "status": "Estado"
+  },
+  "status": {
+    "new": "Nuevo",
+    "screening": "Preselección", 
+    "interviewed": "Entrevistado",
+    "assessed": "Evaluado",
+    "shortlisted": "Preseleccionado",
+    "hired": "Contratado",
+    "rejected": "Rechazado",
+    "withdrawn": "Retirado",
+    "onHold": "En Espera"
+  },
+  "loading": {
+    "loadingCandidates": "Cargando candidatos...",
+    "processingApplication": "Procesando aplicación...",
+    "updatingStatus": "Actualizando estado del candidato..."
+  },
+  "messages": {
+    "candidateHired": "Candidato contratado exitosamente",
+    "candidateRejected": "Candidato rechazado",
+    "statusUpdated": "Estado del candidato actualizado",
+    "assessmentSent": "Evaluación enviada al candidato",
+    "interviewScheduled": "Entrevista programada exitosamente"
+  },
+  "moveForward": {
+    "title": "Avanzar a la Siguiente Etapa",
+    "description": "Está a punto de avanzar este candidato a la siguiente etapa en su flujo de contratación.",
+    "scoreLabel": "Puntuación de Rendimiento de Etapa (0-100)",
+    "scorePlaceholder": "Ingrese puntuación de rendimiento",
+    "reasonLabel": "Razón para Avanzar",
+    "reasonOptional": "(Opcional)",
+    "reasonPlaceholder": "Seleccione una razón para avanzar",
+    "customReasonLabel": "Por favor especifique",
+    "customReasonRequired": "*",
+    "customReasonPlaceholder": "Ingrese razón específica para avanzar al candidato...",
+    "customReasonHelpText": "Proporcione contexto específico para esta decisión",
+    "reasonHelpText": "Proporcione contexto para esta decisión (ayuda con seguimiento e informes)",
+    "warning": "Esta acción no se puede deshacer una vez confirmada.",
+    "confirmButton": "Confirmar y Avanzar",
+    "cancelButton": "Cancelar",
+    "movingText": "Avanzando...",
+    "successMessage": "Candidato avanzado exitosamente",
+    "errorMessage": "Error",
+    "scoreError": "La puntuación debe ser un número entre 0 y 100",
+    "reasons": {
+      "qualifications": "Cumple calificaciones obligatorias",
+      "communication": "Comunicación clara",
+      "technicalSkills": "Habilidades técnicas/no técnicas sólidas",
+      "interviewFeedback": "Retroalimentación positiva de entrevista",
+      "culturalFit": "Buen ajuste cultural",
+      "joiningConfirmed": "Incorporación confirmada",
+      "internalReference": "Referencia interna",
+      "other": "Otro"
+    }
+  },
+  "addCandidate": {
+    "title": "Agregar Candidatos",
+    "description": "Suba currículums de candidatos para extraer automáticamente información y agregarlos a este trabajo.",
+    "uploadArea": {
+      "title": "Subir Archivos de Currículum",
+      "description": "Arrastre y suelte archivos de currículum aquí, o haga clic para navegar",
+      "supportedFormats": "Formatos soportados: PDF, DOC, DOCX (Máx 10MB por archivo)",
+      "clickToBrowse": "Haga clic para navegar archivos"
+    },
+    "fileList": {
+      "title": "Archivos Seleccionados",
+      "noFiles": "Aún no hay archivos seleccionados",
+      "processing": "Procesando...",
+      "completed": "Completado",
+      "failed": "Falló",
+      "retrying": "Reintentando...",
+      "retry": "Reintentar",
+      "remove": "Eliminar"
+    },
+    "buttons": {
+      "cancel": "Cancelar",
+      "upload": "Subir y Procesar",
+      "uploading": "Subiendo...",
+      "close": "Cerrar"
+    },
+    "validation": {
+      "selectFiles": "Por favor seleccione al menos un currículum",
+      "fileSize": "Cada archivo debe ser de 10MB o menor",
+      "fileFormat": "Solo se soportan formatos .pdf y .doc/docx."
+    },
+    "status": {
+      "uploading": "subiendo",
+      "processing": "Procesando currículums...",
+      "extracting": "Extrayendo información del candidato...",
+      "validating": "Validando datos...",
+      "saving": "Guardando candidatos...",
+      "completed": "¡Subida completada exitosamente!",
+      "failed": "Subida falló",
+      "cancelled": "Subida cancelada",
+      "timeout": "Subida expiró después de 2 minutos"
+    },
+    "confirmDialog": {
+      "title": "Confirmar Cerrar",
+      "description": "Tiene subidas activas o errores. ¿Está seguro de que quiere cerrar?",
+      "closeButton": "Cerrar De Todas Formas",
+      "cancelButton": "Mantener Abierto"
+    },
+    "badge": {
+      "uploading": "subiendo",
+      "errors": "errores"
+    },
+    "timeAgo": {
+      "justNow": "Ahora mismo",
+      "minutesAgo": "hace {{minutes}}m",
+      "hoursAgo": "hace {{hours}}h",
+      "daysAgo": "hace {{days}}d"
+    }
+  },
+  "jobFit": {
+    "title": "Análisis de Relevancia del Trabajo",
+    "description": "Evaluación detallada de relevancia del trabajo para {{candidateName}}",
+    "overallScore": "Puntuación General",
+    "status": "Estado:",
+    "assessmentDetails": "Detalles de Evaluación",
+    "noAssessment": "No hay evaluación detallada disponible. La puntuación de ajuste al trabajo se calcula basándose en la coincidencia de habilidades, nivel de experiencia y requisitos del puesto.",
+    "fitStatus": {
+      "excellentFit": "Excelente Ajuste",
+      "goodFit": "Buen Ajuste",
+      "moderateFit": "Ajuste Moderado",
+      "poorFit": "Ajuste Pobre"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Pipeline de Recrutement Quotidien",
+  "hiringPipeline": "Pipeline de Recrutement",
+  "description": "Étapes complètes de recrutement du {fromDate} au {toDate}",
+  "dataAvailable": "Données disponibles : {count} jours",
+  "latest": "Dernier : {date}",
+  "oldest": "Plus ancien : {date}",
+  "sourcing": "Sourcing",
+  "screening": "Filtrage",
+  "assessment": "Évaluation",
+  "interview": "Entretien",
+  "offers": "Offres",
+  "hiring": "Embauche",
+  "noActivity": "Aucune activité",
+  "initializing": "Initialisation...",
+  "noOrganizationSelected": "Aucune organisation sélectionnée",
+  "selectOrganization": "Veuillez sélectionner une organisation pour voir les données de recrutement",
+  "loadingData": "Chargement des données du pipeline de recrutement...",
+  "failedToLoadData": "Échec du chargement des données",
+  "noDataAvailable": "Aucune donnée disponible",
+  "noDataFound": "Aucune donnée de pipeline de recrutement trouvée pour la période sélectionnée"
+}

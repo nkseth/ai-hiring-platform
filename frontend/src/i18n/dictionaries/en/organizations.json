@@ -1,0 +1,75 @@
+{
+  "title": "My Organizations",
+  "description": "Manage your organizations",
+  "actions": {
+    "create": "Create Organization",
+    "edit": "Edit Organization",
+    "delete": "Delete Organization",
+    "view": "View Organization",
+    "manage": "Manage"
+  },
+  "fields": {
+    "name": "Organization Name",
+    "description": "Description",
+    "industry": "Industry",
+    "size": "Company Size",
+    "location": "Location",
+    "website": "Website",
+    "phone": "Phone",
+    "email": "Email",
+    "status": "Status",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "suspended": "Suspended"
+  },
+  "messages": {
+    "createSuccess": "Organization created successfully",
+    "updateSuccess": "Organization updated successfully",
+    "deleteSuccess": "Organization deleted successfully",
+    "createError": "Failed to create organization",
+    "updateError": "Failed to update organization",
+    "deleteError": "Failed to delete organization",
+    "loadError": "Failed to load organizations"
+  },
+  "validation": {
+    "nameRequired": "Organization name is required",
+    "nameMinLength": "Organization name must be at least 2 characters",
+    "descriptionRequired": "Description is required",
+    "industryRequired": "Industry selection is required",
+    "emailInvalid": "Please enter a valid email address",
+    "websiteInvalid": "Please enter a valid website URL"
+  },
+  "empty": {
+    "title": "No organizations found",
+    "description": "You haven't created any organizations yet. Get started by creating your first organization.",
+    "action": "Create Organization"
+  },
+  "dialogs": {
+    "delete": {
+      "title": "Delete Organization",
+      "description": "Are you sure you want to delete this organization? This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  },
+  "switcher": {
+    "selectOrganization": "Select Organization",
+    "switchOrganization": "Switch Organization",
+    "currentOrganization": "Current Organization",
+    "searchOrganizations": "Search organizations...",
+    "searchOtherOrganizations": "Search other organizations...",
+    "noOrganizationsFound": "No organizations found",
+    "noOrganizationsAvailable": "No organizations available",
+    "noOrganizationsFoundSearch": "No organizations found matching your search.",
+    "noOtherOrganizationsFound": "No other organizations found matching your search.",
+    "noOtherOrganizationsAvailable": "No other organizations available",
+    "verified": "Verified",
+    "switching": "Switching...",
+    "loadingOrganizations": "Loading organizations..."
+  }
+}

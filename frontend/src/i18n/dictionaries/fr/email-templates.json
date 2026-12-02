@@ -1,0 +1,93 @@
+{
+  "title": "Modèles d'E-mail",
+  "description": "Gérez les modèles d'e-mail de votre organisation",
+  "create": {
+    "title": "Créer un Modèle d'E-mail",
+    "addTemplate": "Ajouter un Modèle",
+    "steps": {
+      "category": "Catégorie",
+      "details": "Détails",
+      "content": "Contenu"
+    },
+    "stepDescriptions": {
+      "category": "Choisissez la catégorie et le type d'e-mail pour votre modèle",
+      "details": "Définissez le nom, l'objet et les variables du modèle",
+      "content": "Rédigez le contenu de votre e-mail"
+    },
+    "selectCategory": "Sélectionner une Catégorie",
+    "emailType": "Type d'E-mail",
+    "selectEmailType": "Sélectionnez l'e-mail spécifique ciblé par ce modèle",
+    "pleaseSelectEmailType": "Veuillez sélectionner un type d'e-mail spécifique ci-dessus.",
+    "noEmailTypes": "Cette catégorie n'a pas de types d'e-mail spécifiques. Un modèle général sera créé pour toute la catégorie.",
+    "templateName": "Nom du Modèle *",
+    "emailSubject": "Objet de l'E-mail *",
+    "availableVariables": "Variables Disponibles",
+    "useInSubjectAndContent": "utilisez-les dans l'objet et le contenu",
+    "emailContent": "Contenu de l'E-mail *",
+    "clickToInsertVariable": "Cliquez pour insérer une variable au curseur",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "next": "Suivant",
+    "creating": "Création...",
+    "createTemplate": "Créer le Modèle",
+    "validation": {
+      "selectCategory": "Veuillez sélectionner une catégorie",
+      "selectEmailType": "Veuillez sélectionner un type d'e-mail"
+    }
+  },
+  "edit": {
+    "title": "Modifier le Modèle d'E-mail",
+    "steps": {
+      "details": "Détails",
+      "content": "Contenu"
+    },
+    "stepDescriptions": {
+      "details": "Mettez à jour le nom et l'objet du modèle",
+      "content": "Modifiez le contenu de votre e-mail et insérez des variables"
+    },
+    "templateName": "Nom du Modèle *",
+    "emailSubject": "Objet de l'E-mail *",
+    "availableVariables": "Variables Disponibles",
+    "useInSubjectAndContent": "utilisez-les dans l'objet et le contenu",
+    "emailContent": "Contenu de l'E-mail *",
+    "clickToInsertVariable": "Cliquez pour insérer une variable au curseur",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "next": "Suivant",
+    "updating": "Mise à jour...",
+    "updateTemplate": "Mettre à jour le Modèle"
+  },
+  "preview": {
+    "title": "Aperçu",
+    "description": "Voyez comment cet e-mail apparaîtra pour les destinataires.",
+    "from": "De :",
+    "to": "À :",
+    "subject": "Objet :",
+    "lastUpdated": "Dernière mise à jour",
+    "variablesUsed": "Variables utilisées :"
+  },
+  "settings": {
+    "title": "Paramètres d'E-mail",
+    "description": "Configurez les paramètres d'e-mail de votre organisation",
+    "usingSystemDefault": "Utilisation de la valeur par défaut du système"
+  },
+  "success": {
+    "created": "Modèle d'e-mail créé avec succès",
+    "updated": "Modèle d'e-mail mis à jour avec succès",
+    "deleted": "Modèle d'e-mail supprimé avec succès",
+    "defaultRemoved": "Statut par défaut supprimé",
+    "defaultSet": "Modèle défini comme par défaut"
+  },
+  "error": {
+    "createFailed": "Échec de la création du modèle d'e-mail",
+    "updateFailed": "Échec de la mise à jour du modèle d'e-mail",
+    "deleteFailed": "Échec de la suppression du modèle d'e-mail"
+  },
+  "delete": {
+    "title": "Supprimer le Modèle d'E-mail",
+    "description": "Êtes-vous sûr de vouloir supprimer ce modèle d'e-mail ? Cette action ne peut pas être annulée."
+  },
+  "activeDefault": "Par Défaut Actif",
+  "setAsDefault": "Définir par Défaut",
+  "actions": "Actions"
+}

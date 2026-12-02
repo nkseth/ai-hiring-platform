@@ -1,0 +1,480 @@
+model Jobs {
+  id             Int       @id @default(autoincrement())
+  uniqueId       String?   @unique @map("unique_id") @db.VarChar(100) // Unique identifier for job, nullable for legacy jobs
+  title          String?   @db.VarChar(255) // Now optional for draft
+  description    String?   @db.Text // Now optional for draft
+  location       String?   @db.VarChar(255) // Now optional for draft
+  salaryMax      Int?      // Now optional for draft
+  salaryMin      Int?      // Now optional for draft
+  jobEmail       String?   @unique @map("job_email") @db.VarChar(255) // Auto-generated, nullable for legacy jobs
+  type           String?   @db.VarChar(100)
+  skills         Json?     @db.JsonB // Use JsonB for better performance, now optional
+  maxEducation   String?   @map("max_education") @db.VarChar(100) // Now optional for draft
+  stage          StageType @default(DRAFT) // Default to DRAFT for new workflow
+  joiningDate    DateTime? @map("joining_date") @db.Date // Now optional for draft
+  expiryDate     DateTime? @map("expiry_date") @db.Date // Now optional for draft
+  organizationId Int       @map("organization")
+  closeReason    String?   @map("close_reason") @db.Text
+  criticalInstructions String?   @map("critical_instructions") @db.Text
+  questionnaireEnabled Boolean   @default(false) @map("questionaire_enabled")
+  closedBy       Int?      @map("closed_by")
+  closedAt       DateTime? @map("closed_at") @db.Timestamptz
+  
+  // Job Request Workflow Fields (for request-based job creation)
+  isJobRequest         Boolean             @default(false) @map("is_job_request") // Flag to identify if this is a request-based job
+  requestStatus        JobRequestStatus?   @map("request_status") // Request workflow status
+  requestNote          String?             @map("request_note") @db.Text // Note from requester
+  reviewedBy           Int?                @map("reviewed_by") // Admin/Creator who reviewed
+  reviewNote           String?             @map("review_note") @db.Text // Review feedback
+  reviewedAt           DateTime?           @map("reviewed_at") @db.Timestamptz
+  rejectionReason      String?             @map("rejection_reason") @db.Text
+  requestedBy          Int?                @map("requested_by") // Original requester (different from createdBy for approved requests)
+  
+  totalOpening   Int       @default(1) @map("total_opening")
+  totalCount     Int       @default(0) @map("total_count")
+  totalProcessed Int       @default(0) @map("total_processed")
+  unprocessed    Json      @default("[]") @db.JsonB
+  aiOrder        Json      @default("[]") @db.JsonB
+  jobType        String?   @map("job_type") @db.VarChar(100) // Now optional for draft
+  jobCategory    String?   @map("job_category") @db.VarChar(100) // Now optional for draft
+  jobIndustry    String?   @map("job_industry") @db.VarChar(100) // Now optional for draft
+  jobCurrency    String?   @default("USD")@map("job_currency") @db.VarChar(100) // Now optional for draft
+  jobLanguage    String    @default("English") @map("job_language") @db.VarChar(100)
+  createdBy      Int       @map("created_by")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz // Soft delete
+  assignedTo     Int?      @map("assigned_to")
+
+  // Relations
+  assignedToUser  User?                          @relation("AssignedToUser", fields: [assignedTo], references: [id])
+  creator         User                           @relation("creator", fields: [createdBy], references: [id])
+  closedByUser    User?                          @relation("closeByUser", fields: [closedBy], references: [id])
+  requester       User?                          @relation("JobRequester", fields: [requestedBy], references: [id]) // For job requests
+  reviewer        User?                          @relation("JobReviewer", fields: [reviewedBy], references: [id]) // For job requests
+  organization    Organizations                  @relation(fields: [organizationId], references: [id])
+  interviews      Interview[]
+  jobOffers       JobOffer[]
+  jobTasks        JobTask[]
+  jobUsers        JobUser[]
+  profiles        Profile[]
+  AnalysisQueue   AnalysisQueue[]
+  bulkActions     BulkAction[]
+  orgHiringFlowId Int?                           @map("org_hiring_flow_id")
+  assessmentId    Int?                           @map("assessment_id")
+  jobSettings     JobSettings[]
+  questionnaireLinks JobQuestionnaireLink[]      // New relation for job questionnaires (many-to-many)
+  // assessment      Assessment?     @relation(fields: [assessmentId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  OrgHiringFlow   OrgHiringFlow?                 @relation(fields: [orgHiringFlowId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  reschedulings   CandidateRescheduling[]
+
+  // Optimized indexes for performance
+  @@index([uniqueId]) // For unique job lookups
+  @@index([jobEmail]) // For email-based job lookups
+  @@index([organizationId, stage]) // For organization's job filtering
+  @@index([stage, expiryDate]) // For job lifecycle management
+  @@index([createdBy]) // For creator's jobs
+  @@index([assignedTo]) // For assigned jobs
+  @@index([createdAt]) // For chronological ordering
+  @@index([jobType, jobCategory, jobIndustry]) // For job categorization
+  @@index([assessmentId])
+  @@index([orgHiringFlowId])
+  @@index([deletedAt]) // For soft delete queries
+  @@index([isJobRequest, requestStatus]) // For filtering job requests
+  @@index([requestedBy]) // For requester's jobs
+  @@index([reviewedBy]) // For reviewer's reviewed jobs
+  @@map("jobs")
+}
+
+model JobSettings {
+  id                Int              @id @default(autoincrement())
+  jobId             Int
+  settingType       HiringStageType  @map("job_setting_type")
+  stageId           Int?             @map("stage_id")
+  metadata          Json
+  autoPassScore     Int
+  autoStartProgress Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  job               Jobs             @relation(fields: [jobId], references: [id])
+  stage             hiringFlowStages? @relation(fields: [stageId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@map("job_settings")
+}
+
+model JobOffer {
+  id              Int            @id @default(autoincrement())
+  userId          Int            @map("user_id")
+  orgId           Int            @map("org_id")
+  hiringManagerId Int            @map("hiring_manager_id")
+  templateId      Int            @map("template_id")
+  templatePayload Json           @map("template_payload")
+  annexure        Json
+  title           String
+  department      String
+  salary          Int
+  joiningDate     DateTime       @map("joining_date") @db.Date
+  jobstartDate    DateTime?      @map("jobstart_date") @db.Date
+  offerEndDate    DateTime       @map("offer_end_date") @db.Date
+  jobLocation     String         @map("job_location")
+  offerStatus     JobOfferStatus @map("offer_status")
+  jobId           Int            @map("job_id")
+  contianerId     String
+  offerId         String         @unique @map("offer_id")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  user          User                @relation("OfferReceiver", fields: [userId], references: [id])
+  organization  Organizations       @relation(fields: [orgId], references: [id])
+  hiringManager User                @relation("HiringManager", fields: [hiringManagerId], references: [id])
+  template      JobOfferTemplate    @relation(fields: [templateId], references: [id])
+  job           Jobs                @relation(fields: [jobId], references: [id])
+  documents     JobOfferDocument[]
+  signatures    JobOfferSignature[]
+
+  @@map("job_offers")
+}
+
+model JobOfferTemplate {
+  id           Int           @id @default(autoincrement())
+  template     String
+  other        String?
+  name         String
+  createdBy    Int           @map("created_by")
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  raw          String?
+  // Relations
+  organization Organizations @relation(fields: [createdBy], references: [id])
+  jobOffers    JobOffer[]
+
+  @@map("job_offers_templates")
+}
+
+model JobOfferDocument {
+  id             Int                     @id @default(autoincrement())
+  documentName   String                  @map("document_name")
+  jobofferId     Int                     @map("joboffer_id")
+  attachmentId   Int?                    @map("attachment_id")
+  documentStatus DocumentsStatusTypeEnum @map("document_status")
+  createdAt      DateTime                @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime                @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  jobOffer   JobOffer    @relation(fields: [jobofferId], references: [id])
+  attachment Attachment? @relation(fields: [attachmentId], references: [id])
+
+  @@map("joboffers_documents")
+}
+
+model JobOfferSignature {
+  id                 Int      @id @default(autoincrement())
+  userId             Int      @map("user_id")
+  joboffersId        Int      @map("joboffers_id")
+  signature          String
+  font               String
+  ipAddress          String   @map("ip_address")
+  signatureTimestamp Int      @map("signature_timestamp")
+  browserInfo        Json     @map("browser_info")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  user     User     @relation(fields: [userId], references: [id])
+  jobOffer JobOffer @relation(fields: [joboffersId], references: [id])
+
+  @@unique([userId, joboffersId])
+  @@map("joboffers_signatures")
+}
+
+model JobTask {
+  id          Int      @id @default(autoincrement())
+  type        String
+  status      String
+  progress    Int // 0-100
+  creditsLock Decimal? @map("credits_lock")
+  jobId       Int?     @map("job_id")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  // Relations
+  job         Jobs?    @relation(fields: [jobId], references: [id])
+
+  @@map("job_tasks")
+}
+
+model JobUser {
+  id              Int     @id @default(autoincrement())
+  jobId           Int     @map("job_id")
+  name            String?
+  firstName       String? @db.VarChar(100)
+  lastName        String? @db.VarChar(100)
+  email           String  @db.VarChar(255)
+  phone           String? @db.VarChar(20)
+  skills          String? @db.Text
+  education       String? @db.Text
+  currentCompany  String? @db.VarChar(255)
+  currentPosition String? @db.VarChar(255)
+  experience      Int?
+  expectedSalary  Int?
+  resume          String? @db.Text
+
+  // Status fields for queue processing
+  stageStatus           JobUserStageStatus @default(PROCESSING) @map("stage_status")
+  riskStatus            JobUserRiskStatus  @default(UNKNOWN) @map("risk_status")
+  jobFitScore           Int?               @map("job_fit_score") @db.SmallInt
+  jobFitReason          String?            @map("job_fit_reason") @db.Text
+  overAllScore          Int?               @map("overall_score") @db.SmallInt
+  createdBy             Int?               @map("user_id")
+  currentStage          currentStage       @default(SOURCING) @map("current_stage")
+  currentStageUpdatedAt DateTime?          @map("current_stage_updated_at") @db.Timestamptz
+  currentStageIndex     Int?               @map("current_stage_index")
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt             DateTime?          @map("deleted_at") @db.Timestamptz // Soft delete
+
+  organizationId Int? @map("organization_id")
+
+  assessmentCandidateId Int? @map("assessment_candidate_id") // For assessment tracking
+
+  // Relations
+  attachments       Attachment[]
+  organization      Organizations?                @relation(fields: [organizationId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  job               Jobs                          @relation(fields: [jobId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  user              User?                         @relation(fields: [createdBy], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  AnalysisQueue     AnalysisQueue[]
+  candidateProgress CandidateProgress?
+  reschedulings     CandidateRescheduling[]
+  assessmentResults CandidateAssessmentResult[]
+  questionnaireResponses CandidateQuestionnaireResponse[] // New relation
+  consents              CandidateConsent[]
+  // OnlineInterview     OnlineInterview[]
+
+  // Note: The unique constraint has been moved to a manual migration for partial index support
+  // This allows soft-deleted candidates to be re-added with the same email/job/org combination
+
+  // Optimized indexes for performance
+  @@index([organizationId, jobId]) // Composite index for common queries
+  @@index([jobId, stageStatus]) // For filtering by status
+  @@index([email]) // For email lookups
+  @@index([createdAt]) // For time-based queries
+  @@index([stageStatus]) // For status filtering
+  @@index([riskStatus]) // For risk filtering
+  @@index([deletedAt]) // For soft delete queries
+  @@index([createdBy])
+  @@map("job_users")
+}
+
+model Interview {
+  id                           Int                          @id @default(autoincrement())
+  interviewDate                DateTime                     @map("interview_date") @db.Date
+  interviewStartTime           DateTime                     @map("interview_start_time") @db.Time
+  interviewEndTime             DateTime                     @map("interview_end_time") @db.Time
+  interviewDuration            Int                          @map("interview_duration") // Stored in minutes
+  interviewType                InterviewTypeEnum            @map("interview_type")
+  interviewLink                String?                      @map("interview_link")
+  interviewPlatform            InterviewPlatformEnum?       @map("interview_platform")
+  phoneNumber                  String?                      @map("phone_number")
+  officeAddress                String?                      @map("office_address")
+  googleMapLocation            String?                      @map("google_map_location")
+  meetingBotId                 String?                      @unique @map("meeting_bot_id")
+  jobId                        Int                          @map("job_id")
+  status                       InterviewStatusEnum
+  note                         String?
+  interviewAnalysisStatus      InterviewAnalysisStatusEnum? @map("interview_analysis_status")
+  interviewAnalysisFailureData Json?                        @map("interview_analysis_failure_data")
+  interviewTranscription       String?                      @map("interview_transcription")
+  meetingBotStatus             String?                      @map("meeting_bot_status")
+  interviewTitle               String?                      @map("interview_title")
+  createdAt                    DateTime                     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                    DateTime                     @updatedAt @map("updated_at") @db.Timestamptz
+  // Score out of 100
+  // Relations
+  job                          Jobs                         @relation(fields: [jobId], references: [id])
+  participants                 InterviewParticipant[]
+
+  @@unique([interviewDate, interviewStartTime, interviewEndTime])
+  @@map("interviews")
+}
+
+model InterviewParticipant {
+  id                Int                            @id @default(autoincrement())
+  interviewId       Int                            @map("interview_id")
+  participantId     Int                            @map("participant_id")
+  participantRole   InterviewParticipantRoleEnum   @map("participant_role")
+  participantStatus InterviewParticipantStatusEnum @map("participant_status")
+  note              String?
+  createdAt         DateTime                       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime                       @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  interview   Interview @relation(fields: [interviewId], references: [id])
+  participant User      @relation("ParticipantUser", fields: [participantId], references: [id])
+
+  @@map("interview_participants")
+}
+
+model jobCategory {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("job_category")
+}
+
+model jobIndustry {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("job_industry")
+}
+
+model jobType {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("job_type")
+}
+
+model jobTitles {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("job_titles")
+}
+
+model jobRoles {
+  id       Int     @id @default(autoincrement())
+  name     String  @unique
+  isActive Boolean @default(true)
+
+  @@map("job_roles")
+}
+
+model max_education {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("max_education")
+}
+
+model Coupons {
+  id                       Int             @id @default(autoincrement())
+  uniqueId                 String          @unique @map("unique_id")
+  redeemLimit              Int?            @map("redeem_limit")
+  amount                   Decimal
+  createdBy                Int             @map("created_by")
+  creationReason           String          @map("creation_reason")
+  description              String?
+  expiryDate               DateTime        @map("expiry_date") @db.Timestamptz
+  forSpecificOrganizations Boolean         @default(false) @map("specific_organizations")
+  oneTime                  Boolean         @map("one_time")
+  isActive                 Boolean         @map("is_active")
+  forOrganizationId        Int?            @map("organization_id")
+  createdAt                DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+  organizationsUsed        Organizations[] @relation("CouponsUsed")
+  forOrganizations         Organizations[] @relation("CouponsForOrganizations")
+  creator                  User            @relation(fields: [createdBy], references: [id])
+
+  @@map("coupons")
+}
+
+// Master Questionnaire model - questions can be reused across multiple jobs
+model Questionnaire {
+  id                Int                               @id @default(autoincrement())
+  organizationId    Int                               @map("organization_id")
+  question          String                            @db.Text
+  questionType      QuestionTypeEnum                  @map("question_type") // SINGLE_CHOICE, MULTIPLE_CHOICE, TEXT, NUMBER, DATE, BOOLEAN
+  options           Json?                             @db.JsonB // For SINGLE_CHOICE and MULTIPLE_CHOICE: ["option1", "option2"]
+  expectedAnswer    String?                           @map("expected_answer") @db.Text // For filtering/scoring
+  weightage         Int                               @default(1) // Importance of question (1-10)
+  category          String?                           @db.VarChar(100) // For grouping questions (e.g., "Technical", "Cultural Fit")
+  isActive          Boolean                           @default(true) @map("is_active")
+  createdBy         Int                               @map("created_by")
+  createdAt         DateTime                          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime                          @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  organization      Organizations                     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  creator           User                              @relation("QuestionnaireCreator", fields: [createdBy], references: [id])
+  jobLinks          JobQuestionnaireLink[]            // Many-to-many with jobs
+  responses         CandidateQuestionnaireResponse[]
+
+  // Indexes for efficient querying
+  @@index([organizationId, isActive]) // For fetching active questions for an organization
+  @@index([category]) // For filtering by category
+  @@index([createdBy]) // For creator's questions
+  @@map("questionnaires")
+}
+
+// Junction table for many-to-many relationship between Jobs and Questionnaires
+model JobQuestionnaireLink {
+  id              Int              @id @default(autoincrement())
+  jobId           Int              @map("job_id")
+  questionnaireId Int              @map("questionnaire_id")
+  isRequired      Boolean          @default(true) @map("is_required")
+  order           Int              @default(0) // For display order specific to this job
+  isActive        Boolean          @default(true) @map("is_active") // Can deactivate for specific job
+  linkedAt        DateTime         @default(now()) @map("linked_at") @db.Timestamptz
+  linkedBy        Int              @map("linked_by")
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  job             Jobs             @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  questionnaire   Questionnaire    @relation(fields: [questionnaireId], references: [id], onDelete: Cascade)
+  linker          User             @relation("QuestionnaireLinker", fields: [linkedBy], references: [id])
+
+  // Prevent duplicate links
+  @@unique([jobId, questionnaireId])
+  
+  // Indexes
+  @@index([jobId, isActive]) // For fetching active questions for a job
+  @@index([questionnaireId]) // For finding which jobs use a question
+  @@index([jobId, order]) // For ordered display
+  @@map("job_questionnaire_links")
+}
+
+model CandidateQuestionnaireResponse {
+  id              Int              @id @default(autoincrement())
+  questionnaireId Int              @map("questionnaire_id")
+  candidateId     Int              @map("candidate_id") // References JobUser
+  jobId           Int              @map("job_id")
+  answer          String           @db.Text // Stored as string, parsed based on question type
+  answerMetadata  Json?            @db.JsonB // For storing structured data: {selectedOptions: [], isCorrect: boolean, score: number}
+  score           Int?             @default(0) // Calculated score for this answer (0-100)
+  isCorrect       Boolean?         @map("is_correct") // For questions with expected answers
+  respondedAt     DateTime         @default(now()) @map("responded_at") @db.Timestamptz
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  questionnaire   Questionnaire    @relation(fields: [questionnaireId], references: [id], onDelete: Cascade)
+  candidate       JobUser          @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  // Unique constraint to prevent duplicate responses
+  @@unique([questionnaireId, candidateId, jobId])
+  
+  // Indexes optimized for filtering and analytics
+  @@index([jobId, candidateId]) // For fetching all responses for a candidate
+  @@index([questionnaireId]) // For question-level analytics
+  @@index([candidateId]) // For candidate profile
+  @@index([jobId, isCorrect]) // For filtering candidates by correct answers
+  @@index([jobId, score]) // For ranking candidates by score
+  @@index([respondedAt]) // For time-based analytics
+  @@map("candidate_questionnaire_responses")
+}

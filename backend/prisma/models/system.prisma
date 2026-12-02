@@ -1,0 +1,142 @@
+// System Configuration and Communication Models
+
+model AgentPhoneMapping {
+  id                 Int      @id @default(autoincrement())
+  agentId            String   @map("agent_id") @db.VarChar(100) // External agent identifier
+  phoneNoId          String   @map("phone_no_id") @db.VarChar(100) // Phone number identifier
+  countryCode        String   @map("country_code") @db.VarChar(5) // ISO country code (e.g., "US", "IN", "GB")
+  country            String   @db.VarChar(100) // Full country name
+  phoneNumber        String?  @map("phone_number") @db.VarChar(20) // Actual phone number for reference
+  provider           String?  @default("Twilio") @db.VarChar(50) // Service provider (e.g., "Twilio", "Vonage", etc.)
+  isActive           Boolean  @default(true) @map("is_active")
+  priority           Int      @default(1) @db.SmallInt // Priority for agent selection (1 = highest)
+  maxConcurrentCalls Int?     @default(5) @map("max_concurrent_calls") // Maximum concurrent calls for this agent
+  timezone           String?  @map("timezone") @db.VarChar(50) // Agent's timezone
+  metadata           Json?    @db.JsonB // Additional configuration data
+  // Admin form is source of truth. ElevenLabs is only the live runtime we push to.
+  agentConfig        Json?    @map("agent_config") @db.JsonB
+  agentSnapshot      Json?    @map("agent_snapshot") @db.JsonB
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  createdBy          Int?     @map("created_by") // Reference to user who created this mapping
+  firstMessage       String?  @map("first_message") @db.Text // Custom first message for calls
+  // Relations
+  creator            User?    @relation(fields: [createdBy], references: [id], onDelete: SetNull)
+
+  // Indexes for performance
+  @@index([countryCode]) // Country-based lookups
+  @@index([agentId]) // Agent-based lookups
+  @@index([phoneNoId]) // Phone number lookups
+  @@index([isActive]) // Active agents filtering
+  @@index([priority]) // Priority-based sorting
+  @@index([provider]) // Provider-based filtering
+  @@map("agent_phone_mappings")
+}
+
+model CountryLanguageMapping {
+  id             Int      @id @default(autoincrement())
+  countryCode    String   @map("country_code") @db.VarChar(5) // ISO country code (e.g., "US", "IN", "GB")
+  country        String   @db.VarChar(100) // Full country name
+  languageCode   String   @map("language_code") @db.VarChar(10) // ISO language code (e.g., "en", "es", "fr", "hi")
+  languageName   String   @map("language_name") @db.VarChar(100) // Full language name (e.g., "English", "Spanish", "French", "Hindi")
+  isNative       Boolean  @default(false) @map("is_native") // Whether this is the native/official language of the country
+  isPrimary      Boolean  @default(false) @map("is_primary") // Whether this is the primary language for business/interviews
+  isActive       Boolean  @default(true) @map("is_active")
+  priority       Int      @default(1) @db.SmallInt // Priority for language selection (1 = highest)
+  proficiency    String?  @db.VarChar(50) // Expected proficiency level (e.g., "NATIVE", "FLUENT", "CONVERSATIONAL", "BASIC")
+  percentage     Int?     @db.SmallInt // Percentage of population that speaks this language (0-100)
+  region         String?  @db.VarChar(100) // Specific region within country where this language is prevalent
+  dialectVariant String?  @map("dialect_variant") @db.VarChar(100) // Specific dialect or variant (e.g., "American English", "British English")
+  metadata       Json?    @db.JsonB // Additional configuration data
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  createdBy      Int?     @map("created_by") // Reference to user who created this mapping
+
+  // Relations
+  creator User? @relation(fields: [createdBy], references: [id], onDelete: SetNull)
+
+  // Indexes for performance
+  @@unique([countryCode, languageCode]) // Prevent duplicate country-language mappings
+  @@index([countryCode]) // Country-based lookups
+  @@index([languageCode]) // Language-based lookups
+  @@index([countryCode, isPrimary]) // Primary language lookups by country
+  @@index([countryCode, isNative]) // Native language lookups by country
+  @@index([isActive]) // Active languages filtering
+  @@index([priority]) // Priority-based sorting
+  @@index([proficiency]) // Proficiency-based filtering
+  @@index([region]) // Region-based filtering
+  @@map("country_language_mappings")
+}
+
+model AuditLog {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @map("user_id")
+  organizationId Int?     @map("organization_id")
+  action         String // The action performed (e.g., LOGIN, CREATE_JOB, etc.)
+  entityType     String // The type of entity being acted upon (e.g., USER, JOB, etc.)
+  entityId       String? // ID of the entity being acted upon
+  details        Json? // Additional details about the action
+  ipAddress      String?  @map("ip_address")
+  userAgent      String?  @map("user_agent")
+  status         String // SUCCESS, FAILURE, etc.
+  errorMessage   String?  @map("error_message")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  user         User           @relation(fields: [userId], references: [id])
+  organization Organizations? @relation(fields: [organizationId], references: [id])
+
+  @@index([userId])
+  @@index([organizationId])
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model SecurityLog {
+  id           Int      @id @default(autoincrement())
+  action       String // The action performed (e.g., LOGIN_FAILED, SUSPICIOUS_ACTIVITY, etc.)
+  entityType   String // The type of entity being acted upon (e.g., USER, SYSTEM, etc.)
+  entityId     String? // ID of the entity being acted upon (could be email, IP, etc.)
+  details      Json? // Additional details about the action
+  ipAddress    String?  @map("ip_address")
+  userAgent    String?  @map("user_agent")
+  status       String // SUCCESS, FAILURE, WARNING, etc.
+  errorMessage String?  @map("error_message")
+  severity     String   @default("LOW") // LOW, MEDIUM, HIGH, CRITICAL
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  // Indexes for security monitoring
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([ipAddress])
+  @@index([severity])
+  @@index([createdAt])
+  @@map("security_logs")
+}
+
+model SystemConfig {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique @db.VarChar(100) // Configuration key
+  value       Json     @db.JsonB // Configuration value (flexible format)
+  description String?  @db.Text // What this config does
+  category    String   @db.VarChar(50) // Group related configs
+  isActive    Boolean  @default(true) // Can be disabled
+  isPublic    Boolean  @default(false) // Can be accessed by frontend
+  createdBy   Int // Who created this config
+  updatedBy   Int? // Who last updated
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @updatedAt @db.Timestamptz
+
+  // Relations
+  creator User  @relation("SystemConfigCreator", fields: [createdBy], references: [id])
+  updater User? @relation("SystemConfigUpdater", fields: [updatedBy], references: [id])
+
+  // Indexes
+  @@index([category, isActive]) // Group by category
+  @@index([isPublic, isActive]) // Public configs
+  @@index([key, isActive]) // Quick key lookup
+  @@map("system_config")
+}

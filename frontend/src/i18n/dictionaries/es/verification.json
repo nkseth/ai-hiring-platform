@@ -1,0 +1,175 @@
+{
+  "header": {
+    "refreshing": "Actualizando...",
+    "verificationStatus": "Estado de Verificación",
+    "allDocumentsApproved": "Todos los documentos aprobados",
+    "documentsRemaining": "documentos restantes",
+    "complete": "Completo",
+    "inProgress": "En Progreso"
+  },
+  "status": {
+    "notstarted": {
+      "title": "Verificación No Iniciada",
+      "description": "Comienza el proceso de verificación para asegurar tu cuenta."
+    },
+    "pending": {
+      "title": "Verificación Requerida",
+      "description": "Por favor envía los documentos requeridos para verificación."
+    },
+    "underreview": {
+      "title": "Verificación en Revisión",
+      "description": "Tus documentos están siendo revisados por nuestro equipo."
+    },
+    "approved": {
+      "title": "Organización Verificada",
+      "description": "Tu organización ha sido verificada exitosamente."
+    },
+    "rejected": {
+      "title": "Verificación Rechazada",
+      "description": "Algunos documentos fueron rechazados. Por favor reenvíalos."
+    },
+    "resubmitted": {
+      "title": "Reenvío en Revisión",
+      "description": "Tus documentos reenviados están bajo revisión."
+    }
+  },
+  "progress": {
+    "title": "Progreso de Documentos",
+    "description": "Ver y gestionar documentos por su estado de verificación.",
+    "noDocuments": "No se encontraron documentos",
+    "verificationComplete": "Verificación completa",
+    "tabs": {
+      "notSubmitted": "No Enviados",
+      "pending": "Pendientes",
+      "approved": "Aprobados",
+      "rejected": "Rechazados"
+    },
+    "documentStatus": {
+      "notSubmitted": "No Enviado",
+      "pending": "En Revisión",
+      "approved": "Aprobado",
+      "rejected": "Rechazado"
+    },
+    "actions": {
+      "upload": "Subir",
+      "resubmit": "Reenviar",
+      "view": "Ver"
+    },
+    "messages": {
+      "uploadRequired": "Subida requerida para verificación",
+      "resubmissionRequired": "Reenvío de documento requerido",
+      "reviewInProgress": "Revisión en progreso",
+      "documentApproved": "Documento aprobado",
+      "addressFeedback": "Atender comentarios y reenviar",
+      "uploadSuccess": "subido exitosamente",
+      "resubmitSuccess": "reenviado exitosamente",
+      "refreshError": "Subida exitosa, pero falló al actualizar el estado. Por favor actualiza la página.",
+      "uploadFailed": "Falló al subir documento",
+      "invalidFileType": "Tipo de archivo inválido. Por favor sube solo archivos PDF, JPG o PNG.",
+      "fileSizeLimit": "El tamaño del archivo excede el límite de 10MB.",
+      "awaitingSubmission": "Esperando envío",
+      "underReview": "Bajo revisión",
+      "requiresResubmission": "Requiere reenvío",
+      "rejectionReason": "Razón",
+      "verificationComplete": "Verificación completa",
+      "noPendingSubmission": "No hay documentos pendientes de envío",
+      "noPendingReview": "No hay documentos pendientes de revisión",
+      "noRejectedDocuments": "No hay documentos rechazados",
+      "noApprovedDocuments": "No hay documentos aprobados"
+    },
+    "sections": {
+      "notSubmitted": "Documentos No Enviados",
+      "pendingReview": "Revisión Pendiente",
+      "rejectedDocuments": "Documentos Rechazados",
+      "approvedDocuments": "Documentos Aprobados"
+    }
+  },
+  "requiredDocuments": {
+    "title": "Documentos Requeridos",
+    "description": "Documentos necesarios para la verificación.",
+    "allowedFormats": "Formatos permitidos:",
+    "noDocuments": "No se requieren documentos para la verificación",
+    "noDocumentsDescription": "Tu organización no necesita enviar documentos en este momento.",
+    "statuses": {
+      "notSubmitted": "No Enviado",
+      "submitted": "Enviado",
+      "approved": "Aprobado",
+      "rejected": "Rechazado"
+    },
+    "noFeedback": "Sin comentarios aún"
+  },
+  "timeline": {
+    "title": "Cronología de Verificación",
+    "description": "Seguir el progreso de tu proceso de verificación.",
+    "noTimeline": "No hay cronología de verificación disponible",
+    "noTimelineDescription": "El proceso de verificación aún no ha comenzado.",
+    "events": {
+      "applicationSubmitted": {
+        "title": "Solicitud Enviada",
+        "description": "Tu solicitud de verificación ha sido enviada y está siendo procesada.",
+        "badge": "Inicial"
+      },
+      "documentApproved": "El documento ha sido aprobado y verificado.",
+      "documentRejected": "El documento requiere atención y reenvío.",
+      "organizationVerified": {
+        "title": "Organización Verificada",
+        "description": "¡Felicitaciones! Tu organización ha sido verificada exitosamente.",
+        "badge": "Completado"
+      },
+      "rejectionReason": "Motivo del Rechazo:",
+      "reviewedOn": "Revisado el",
+      "completedOn": "Completado el"
+    }
+  },
+  "uploadModal": {
+    "title": "Subir {{documentName}}",
+    "titleResubmit": "Reenviar {{documentName}}",
+    "description": "Sube tu documento <strong>{{documentName}}</strong>. Asegúrate de que el documento sea claro y contenga toda la información requerida.",
+    "descriptionResubmit": "Por favor, reenvía tu documento <strong>{{documentName}}</strong>. Atiende los comentarios proporcionados y asegúrate de cumplir todos los requisitos.",
+    "required": "Requerido para verificación",
+    "rejected": "Rechazado",
+    "uploadDocument": "Subir Documento",
+    "uploadGuidelines": {
+      "title": "Guías de Subida",
+      "supportedFormats": "Formatos soportados: PDF, JPG, JPEG, PNG",
+      "maxFileSize": "Tamaño máximo de archivo: 10MB",
+      "clearReadable": "Asegurar que el documento sea claro y legible",
+      "validNotExpired": "El documento debe ser válido y no estar vencido",
+      "addressFeedback": "Atender cualquier comentario o rechazo previo"
+    },
+    "uploading": "Subiendo {{filename}}...",
+    "processing": "Procesando documento...",
+    "uploadSuccess": "¡Documento subido exitosamente!",
+    "uploadError": "Error al subir el documento. Por favor, inténtalo de nuevo.",
+    "buttons": {
+      "upload": "Subir Documento",
+      "uploading": "Subiendo...",
+      "cancel": "Cancelar"
+    }
+  },
+  "congratulations": {
+    "title": "🎉 ¡Felicitaciones!",
+    "description": "¡Tu organización ha sido verificada exitosamente! Haz clic en \"Continuar\" para acceder a tu panel con todas las funciones habilitadas.",
+    "verificationComplete": "Verificación Completa",
+    "allFeaturesAvailable": "Todas las funciones están ahora disponibles",
+    "buttons": {
+      "continue": "Continuar al Panel",
+      "logout": "Cerrar Sesión e Iniciar de Nuevo",
+      "updating": "Actualizando..."
+    },
+    "messages": {
+      "verified": "🎉 ¡Felicitaciones! ¡Tu organización ha sido verificada!",
+      "organizationVerified": "¡Organización verificada! Redirigiendo al panel...",
+      "sessionUpdateError": "Error al actualizar la sesión. Por favor, cierra sesión y vuelve a iniciar."
+    }
+  },
+  "refreshButton": {
+    "refresh": "Actualizar Estado",
+    "refreshing": "Actualizando..."
+  },
+  "errors": {
+    "title": "Error",
+    "description": "Algo salió mal",
+    "failedToLoad": "Error al Cargar Estado"
+  }
+}

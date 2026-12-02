@@ -1,0 +1,74 @@
+{
+  "analyticsTitle": "Analytics Dashboard",
+  "analyticsDescription": "Comprehensive hiring metrics and insights",
+  "selectPeriod": "Select period",
+  "pickDateRange": "Pick a date range",
+  "apply": "Apply",
+
+  "periods": {
+    "last7Days": "Last 7 days",
+    "last14Days": "Last 14 days",
+    "last30Days": "Last 30 days",
+    "last60Days": "Last 60 days",
+    "last90Days": "Last 90 days",
+    "last6Months": "Last 6 months",
+    "lastYear": "Last year",
+    "yearToDate": "Year to date",
+    "customRange": "Custom range"
+  },
+
+  "tabs": {
+    "overview": "Overview",
+    "funnel": "Funnel",
+    "hiring": "Hiring",
+    "operations": "Operations"
+  },
+
+  "recruitmentFunnel": "Recruitment Funnel",
+  "totalCandidates": "Total Candidates",
+  "totalHires": "Total Hires",
+  "vsPreviousPeriod": "vs previous period",
+  "count": "Count",
+  "conversion": "Conversion",
+  "dropOffAnalysis": "Drop-off Analysis",
+  "failedToLoadFunnel": "Failed to load funnel data",
+
+  "hiringTrends": "Hiring Trends",
+  "applications": "Applications",
+  "hires": "Hires",
+  "failedToLoadTimeline": "Failed to load timeline data",
+  "auto": "Auto",
+  "daily": "Daily",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+
+  "timeToHire": "Time to Hire",
+  "average": "Average",
+  "median": "Median",
+  "days": "days",
+  "distribution": "Distribution",
+  "byJobCategory": "By Job Category",
+  "noDataAvailable": "No data available",
+  "noDataDescription": "There is no analytics data available for the selected period. Try selecting a different time range or check back later.",
+  "failedToLoadData": "Failed to load data",
+
+  "interviewAnalytics": "Interview Analytics",
+  "interviews": "interviews",
+  "completionRate": "Completion Rate",
+  "noShowRate": "No-Show Rate",
+  "rescheduleRate": "Reschedule Rate",
+  "averageDuration": "Average Duration",
+  "min": "min",
+  "byStatus": "By Status",
+  "byType": "By Type",
+
+  "avgTimeToHire": "Avg. Time to Hire",
+  "offerAcceptance": "Offer Acceptance",
+  "acceptanceRate": "acceptance rate",
+  "attentionRequired": "Attention Required",
+  "keyIssuesIdentified": "Key issues identified in this period",
+  "recommendations": "Recommendations",
+  "aiPoweredSuggestions": "AI-powered suggestions to improve hiring",
+  "error": "Error",
+  "failedToLoadSummary": "Failed to load executive summary"
+}

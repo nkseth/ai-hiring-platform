@@ -1,0 +1,49 @@
+model AnalysisQueue {
+  id        Int            @id @default(autoincrement())
+  status    AnalysisStatus @default(PENDING) // Use enum for better type safety
+  type      AnalysisType // Use enum for analysis types (no @db.VarChar needed for enums)
+  result    Json?          @db.JsonB // Store analysis results (PostgreSQL optimized)
+  error     String?        @db.Text // Store error message if failed
+  priority  Int            @default(1) @db.SmallInt // Higher number = higher priority
+  bullJobId String?        @db.VarChar(100) // Reference to the Bull job ID
+
+  // Relationships
+  organizationId Int
+  organization   Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  attachmentId Int?
+  attachment   Attachment? @relation(fields: [attachmentId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  candidateId Int?
+  candidate   JobUser? @relation(fields: [candidateId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  jobId Int?
+  job   Jobs? @relation(fields: [jobId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  attemptId Int?
+  attempt   LevelAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  createdBy Int
+  creator   User @relation(fields: [createdBy], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  createdAt             DateTime  @default(now()) @db.Timestamptz
+  updatedAt             DateTime  @updatedAt @db.Timestamptz
+  startedAt             DateTime? @db.Timestamptz // When processing started
+  completedAt           DateTime? @db.Timestamptz // When processing completed
+  jobUserSouringStageId Int?
+
+  // Comprehensive indexing for high-performance queue processing
+  @@index([status]) // Primary queue filtering
+  @@index([type]) // Analysis type filtering
+  @@index([priority, createdAt]) // Priority-based queue ordering
+  @@index([organizationId]) // Organization-specific queues
+  @@index([createdAt]) // Time-based queries
+  @@index([bullJobId]) // Bull job tracking
+  @@index([status, priority, createdAt]) // Composite for queue processing
+  @@index([candidateId, type]) // Candidate-specific analysis tracking
+  @@index([jobId, status]) // Job-specific analysis status
+  @@index([attemptId]) // Attempt-specific analysis tracking
+  @@index([startedAt]) // Processing time tracking
+  @@index([completedAt]) // Completion tracking
+  @@map("analysis_queue")
+}

@@ -1,0 +1,107 @@
+model Assessment {
+  id               Int       @id @default(autoincrement())
+  assessmentId     Int       @unique @map("assessment_id") // External assessment system ID
+  name             String    @map("assessment_name") @db.VarChar(255)
+  minPercentage    Int       @map("min_percentage") @db.SmallInt
+  duration         String    @map("duration") @db.VarChar(10) // e.g., "01:00:00"
+  startTime        DateTime? @map("start_time") @db.Timestamptz
+  endTime          DateTime? @map("end_time") @db.Timestamptz
+  isActive         Boolean   @default(true) @map("is_active")
+  createdBy        Int       @map("created_by")
+  assessmentStatus Int       @map("assessment_status") @db.SmallInt
+  isProctored      Boolean   @default(false) @map("is_proctored")
+  assessmentType   Int       @map("assessment_type") @db.SmallInt
+  showResult       Boolean   @default(true) @map("show_result")
+  isFlexiEnd       Boolean   @default(true) @map("is_flexi_end")
+  assessmentUrl    String?   @map("assessment_url") @db.Text
+  questionCount    Int       @map("question_count") @db.SmallInt
+  instructions     String?   @map("instructions") @db.Text
+  allowedLanguages Json?     @map("allowed_languages") @db.JsonB
+  organizationId   Int       @map("organization_id")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz
+
+  // jobs              Jobs[]        // One assessment can be used by multiple jobs
+  candidateResults CandidateAssessmentResult[]
+
+  // Indexes
+  @@index([organizationId])
+  @@index([createdBy])
+  @@index([isActive])
+  @@index([assessmentStatus])
+  @@index([startTime, endTime])
+  @@map("assessments")
+}
+
+model CandidateAssessmentResult {
+  id               Int       @id @default(autoincrement())
+  candidateId      Int       @map("candidate_id") // JobUser ID
+  assessmentId     Int       @map("assessment_id")
+  jobId            Int       @map("job_id")
+  score            Decimal?  @map("score")
+  percentage       Decimal?  @map("percentage")
+  status           String    @map("status") @db.VarChar(50) // e.g., "COMPLETED", "IN_PROGRESS", "NOT_STARTED"
+  startedAt        DateTime? @map("started_at") @db.Timestamptz
+  completedAt      DateTime? @map("completed_at") @db.Timestamptz
+  timeSpentSeconds Int?      @map("time_spent_seconds")
+  isPassed         Boolean?  @map("is_passed") // Based on min_percentage
+  rawResult        Json?     @map("raw_result") @db.JsonB
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  candidate  JobUser    @relation(fields: [candidateId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  assessment Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([candidateId, assessmentId, jobId])
+  @@index([candidateId])
+  @@index([assessmentId])
+  @@index([jobId])
+  @@index([status])
+  @@index([isPassed])
+  @@map("candidate_assessment_results")
+}
+
+model CandidateInterview {
+  id                   Int                          @id @default(autoincrement())
+  candidateId          Int                          @map("candidate_id")
+  organizationId       Int                          @map("organization_id")
+  eventId              String?                      @map("event_id") @db.VarChar(255)
+  createdBy            Int                          @map("created_by")
+  interviewType        String                       @map("interview_type")
+  jobId                Int                          @map("job_id")
+  jobTitle             String                       @default("") @map("job_title") @db.VarChar(255)
+  status               CandidateInterviewStatusEnum @default(SCHEDULED)
+  metadata             Json?                        @map("metadata") @db.JsonB
+  createdAt            DateTime                     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime                     @updatedAt @map("updated_at") @db.Timestamptz
+  attemptId            Int?                         @map("attempt_id")
+  recallBotId          String?                      @map("recall_bot_id")
+  recallBotStatus      String?                      @map("recall_bot_status")
+  recallBotScheduledAt DateTime?                    @map("recall_bot_scheduled_at") @db.Timestamptz
+  participantEmails    String[]                     @default([""]) @map("participant_emails") @db.VarChar(255)
+  candidateEmail       String                       @default("") @map("candidate_email") @db.VarChar(255)
+  candidateName        String                       @default("") @map("candidate_name") @db.VarChar(255)
+  timezone             String                       @default("") @map("timezone") @db.VarChar(255)
+  scheduledDateTime    DateTime                     @default(now()) @map("scheduled_date_time") @db.Timestamptz
+
+  @@map("candidate_interviews")
+}
+
+model AssessmentFairnessAudit {
+  id              Int       @id @default(autoincrement())
+  jobId           Int       @map("job_id")
+  candidateCohort String    @map("candidate_cohort") // Pseudonymized group identifier
+  demographicGroup String   @map("demographic_group") // gender, ethnicity, age, disability, religion
+  score           Decimal   @db.Decimal(5, 2)
+  scoreBreakdown  Json?     @map("score_breakdown")
+  assessmentType  String    @map("assessment_type")
+  timestamp       DateTime  @default(now()) @db.Timestamptz
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([jobId])
+  @@index([demographicGroup])
+  @@index([timestamp])
+  @@map("assessment_fairness_audit")
+}

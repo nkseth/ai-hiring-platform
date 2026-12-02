@@ -1,0 +1,62 @@
+{
+  "notAvailable": "N/A",
+  "loading": "Loading...",
+  "error": "Error",
+  "success": "Success",
+  "somethingWentWrong": "Something went wrong",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "edit": "Edit",
+  "create": "Create",
+  "update": "Update",
+  "updating": "Updating",
+  "search": "Search",
+  "filter": "Filter",
+  "reset": "Reset",
+  "submit": "Submit",
+  "close": "Close",
+  "back": "Back",
+  "next": "Next",
+  "previous": "Previous",
+  "yes": "Yes",
+  "no": "No",
+  "confirm": "Confirm",
+  "change": "Change",
+  "understood": "Understood",
+  "cancellation": {
+    "title": "Select Cancellation Reason",
+    "customReasonLabel": "Custom Reason",
+    "customReasonPlaceholder": "Please provide a detailed reason...",
+    "customReasonLength": "{{current}}/10 characters minimum", 
+    "confirmCancel": "Confirm Cancel",
+    "cancelling": "Cancelling...",
+    "validation": {
+      "selectReason": "Please select a cancellation reason",
+      "customReasonRequired": "Please provide a custom reason", 
+      "customReasonMinLength": "Custom reason must be at least 10 characters"
+    },
+    "reasons": {
+      "candidate_unavailable": "Candidate is no longer available",
+      "schedule_conflict": "Schedule conflict",
+      "position_filled": "Position has been filled",
+      "candidate_withdrew": "Candidate withdrew application",
+      "requirements_changed": "Job requirements changed",
+      "budget_constraints": "Budget constraints",
+      "technical_issues": "Technical issues",
+      "internal_decision": "Internal company decision",
+      "other": "Other reason"
+    },
+    "descriptions": {
+      "candidate_unavailable": "The candidate is no longer available for the screening",
+      "schedule_conflict": "Unable to find a suitable time that works for both parties",
+      "position_filled": "The position has already been filled by another candidate",
+      "candidate_withdrew": "The candidate has withdrawn their application",
+      "requirements_changed": "The job requirements have changed and no longer match",
+      "budget_constraints": "Budget limitations have affected the hiring process",
+      "technical_issues": "Technical difficulties preventing the screening",
+      "internal_decision": "Internal company decision to pause or cancel the process",
+      "other": "Please provide a custom reason"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+
+x-default-dns: &default-dns
+  dns:
+    - 1.1.1.1
+    - 8.8.8.8
+
+x-defaults: &defaults
+  ulimits:
+    nofile:
+      soft: 65536
+      hard: 65536
+  restart: always
+  stop_grace_period: 5m
+  <<: *default-dns
+
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORTT:-4000}:4000"
+    env_file:
+      - backend.env
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  # Queue workers are split into small, independently-restartable services.
+  # If one queue worker crashes, the others keep processing their own queues.
+  worker-resume:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:resume"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  worker-screening:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:screening"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  worker-assessment:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:assessment"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  worker-interview:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:interview"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  worker-calls:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:call-initiation"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  worker-bulk:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:bulk"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  worker-email:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    env_file:
+      - microservice.env
+    command: ["pnpm", "run", "worker:email"]
+    profiles: ["backend"]
+    networks:
+      - backend-network
+    <<: *defaults
+
+  nginx:
+    image: mayankfawkes/nginx:stable
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    volumes:
+      - ./configs/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./configs/nginx_logrotate.conf:/etc/logrotate.d/nginx
+      - /var/log/nginx/:/var/log/nginx/
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    profiles: ["nginx"]
+    depends_on:
+      - backend
+    networks:
+      - backend-network
+    <<: *defaults
+
+
+networks:
+  backend-network:

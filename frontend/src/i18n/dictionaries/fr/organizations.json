@@ -1,0 +1,75 @@
+{
+  "title": "Mes Organisations",
+  "description": "Gérez vos organisations",
+  "actions": {
+    "create": "Créer une Organisation",
+    "edit": "Modifier l'Organisation",
+    "delete": "Supprimer l'Organisation",
+    "view": "Voir l'Organisation",
+    "manage": "Gérer"
+  },
+  "fields": {
+    "name": "Nom de l'Organisation",
+    "description": "Description",
+    "industry": "Industrie",
+    "size": "Taille de l'Entreprise",
+    "location": "Localisation",
+    "website": "Site Web",
+    "phone": "Téléphone",
+    "email": "Email",
+    "status": "Statut",
+    "createdAt": "Créé le",
+    "updatedAt": "Mis à jour le"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En Attente",
+    "suspended": "Suspendu"
+  },
+  "messages": {
+    "createSuccess": "Organisation créée avec succès",
+    "updateSuccess": "Organisation mise à jour avec succès",
+    "deleteSuccess": "Organisation supprimée avec succès",
+    "createError": "Échec de la création de l'organisation",
+    "updateError": "Échec de la mise à jour de l'organisation",
+    "deleteError": "Échec de la suppression de l'organisation",
+    "loadError": "Échec du chargement des organisations"
+  },
+  "validation": {
+    "nameRequired": "Le nom de l'organisation est requis",
+    "nameMinLength": "Le nom de l'organisation doit comporter au moins 2 caractères",
+    "descriptionRequired": "La description est requise",
+    "industryRequired": "La sélection de l'industrie est requise",
+    "emailInvalid": "Veuillez entrer une adresse email valide",
+    "websiteInvalid": "Veuillez entrer une URL de site web valide"
+  },
+  "empty": {
+    "title": "Aucune organisation trouvée",
+    "description": "Vous n'avez encore créé aucune organisation. Commencez par créer votre première organisation.",
+    "action": "Créer une Organisation"
+  },
+  "dialogs": {
+    "delete": {
+      "title": "Supprimer l'Organisation",
+      "description": "Êtes-vous sûr de vouloir supprimer cette organisation ? Cette action ne peut pas être annulée.",
+      "confirm": "Supprimer",
+      "cancel": "Annuler"
+    }
+  },
+  "switcher": {
+    "selectOrganization": "Sélectionner une Organisation",
+    "switchOrganization": "Changer d'Organisation",
+    "currentOrganization": "Organisation Actuelle",
+    "searchOrganizations": "Rechercher des organisations...",
+    "searchOtherOrganizations": "Rechercher d'autres organisations...",
+    "noOrganizationsFound": "Aucune organisation trouvée",
+    "noOrganizationsAvailable": "Aucune organisation disponible",
+    "noOrganizationsFoundSearch": "Aucune organisation trouvée correspondant à votre recherche.",
+    "noOtherOrganizationsFound": "Aucune autre organisation trouvée correspondant à votre recherche.",
+    "noOtherOrganizationsAvailable": "Aucune autre organisation disponible",
+    "verified": "Vérifié",
+    "switching": "Changement en cours...",
+    "loadingOrganizations": "Chargement des organisations..."
+  }
+}

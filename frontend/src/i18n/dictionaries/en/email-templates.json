@@ -1,0 +1,93 @@
+{
+  "title": "Email Templates",
+  "description": "Manage your organization's email templates",
+  "create": {
+    "title": "Create Email Template",
+    "addTemplate": "Add Template",
+    "steps": {
+      "category": "Category",
+      "details": "Details",
+      "content": "Content"
+    },
+    "stepDescriptions": {
+      "category": "Choose the category and email type for your template",
+      "details": "Set template name, subject, and variables",
+      "content": "Write your email content"
+    },
+    "selectCategory": "Select Category",
+    "emailType": "Email Type",
+    "selectEmailType": "Select the specific email this template targets",
+    "pleaseSelectEmailType": "Please select a specific email type above.",
+    "noEmailTypes": "This category has no specific email types. A general template will be created for the entire category.",
+    "templateName": "Template Name *",
+    "emailSubject": "Email Subject *",
+    "availableVariables": "Available Variables",
+    "useInSubjectAndContent": "use these in subject and content",
+    "emailContent": "Email Content *",
+    "clickToInsertVariable": "Click to insert variable at cursor",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "creating": "Creating...",
+    "createTemplate": "Create Template",
+    "validation": {
+      "selectCategory": "Please select a category",
+      "selectEmailType": "Please select an email type"
+    }
+  },
+  "edit": {
+    "title": "Edit Email Template",
+    "steps": {
+      "details": "Details",
+      "content": "Content"
+    },
+    "stepDescriptions": {
+      "details": "Update the template name and email subject",
+      "content": "Edit your email content and insert variables"
+    },
+    "templateName": "Template Name *",
+    "emailSubject": "Email Subject *",
+    "availableVariables": "Available Variables",
+    "useInSubjectAndContent": "use these in subject and content",
+    "emailContent": "Email Content *",
+    "clickToInsertVariable": "Click to insert variable at cursor",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "updating": "Updating...",
+    "updateTemplate": "Update Template"
+  },
+  "preview": {
+    "title": "Preview Template",
+    "description": "See how this email will appear to recipients.",
+    "from": "From:",
+    "to": "To:",
+    "subject": "Subject:",
+    "lastUpdated": "Last updated",
+    "variablesUsed": "Variables used:"
+  },
+  "settings": {
+    "title": "Email Settings",
+    "description": "Configure email settings for your organization",
+    "usingSystemDefault": "Using system default"
+  },
+  "success": {
+    "created": "Email template created successfully",
+    "updated": "Email template updated successfully",
+    "deleted": "Email template deleted successfully",
+    "defaultRemoved": "Default status removed",
+    "defaultSet": "Template set as default"
+  },
+  "error": {
+    "createFailed": "Failed to create email template",
+    "updateFailed": "Failed to update email template",
+    "deleteFailed": "Failed to delete email template"
+  },
+  "delete": {
+    "title": "Delete Email Template",
+    "description": "Are you sure you want to delete this email template? This action cannot be undone."
+  },
+  "activeDefault": "Active Default",
+  "setAsDefault": "Set as Default",
+  "actions": "Actions"
+}

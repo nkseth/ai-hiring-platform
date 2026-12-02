@@ -1,0 +1,237 @@
+{
+  "title": "Scheduled Interviews",
+  "description": "View and manage scheduled interviews.",
+  "rescheduleInterview": {
+    "title": "Reschedule Interview",
+    "description": "Reschedule interview with"
+  },
+  "schedule": {
+    "headings": {
+      "default": "Schedule Interview",
+      "manual": "Schedule Manual Interview",
+      "google": "Schedule Google Meet",
+      "microsoft": "Schedule Microsoft Teams"
+    },
+    "dialogDescription": "Add details, pick a time, and invite participants",
+    "choosePlatform": {
+      "title": "Choose a platform",
+      "description": "Pick how you want to schedule and conduct the interview",
+      "loading": "Loading available platforms...",
+      "connectPrompt": "Connect a calendar service to enable automated scheduling"
+    },
+    "platforms": {
+      "manual": {
+        "label": "Manual",
+        "description": "Use your own meeting link"
+      },
+      "google": {
+        "label": "Google Meet",
+        "description": "Create a Meet with calendar"
+      },
+      "microsoft": {
+        "label": "Microsoft Teams",
+        "description": "Create a Teams meeting"
+      }
+    },
+    "calendarPrompt": {
+      "title": "Calendar Integrations",
+      "description": "Connect Google or Microsoft account to automatically create calendar events and video meetings",
+      "button": "Connect Calendar Service"
+    }
+  },
+  "cancel": {
+    "title": "Cancel Interview",
+    "description": "Are you sure you want to cancel this interview with {candidateName}? This action cannot be undone.",
+    "reasonLabel": "Cancellation Reason *",
+    "reasonSelectPlaceholder": "Select a reason for cancellation",
+    "customReasonLabel": "Custom Reason *",
+    "customReasonPlaceholder": "Please provide a detailed reason for cancelling this interview...",
+    "keepInterview": "Keep Interview",
+    "cancelInterview": "Cancel Interview",
+    "cancelling": "Cancelling...",
+    "success": "Interview cancelled successfully",
+    "error": "Failed to cancel interview",
+    "errorOccurred": "An error occurred while cancelling the interview",
+    "reasonRequired": "Please provide a reason for cancellation",
+    "warningTitle": "Important Notice",
+    "warningMessage": "The candidate will be automatically notified about the cancellation. Make sure to provide a clear and professional reason.",
+    "reasons": {
+      "candidate_unavailable": "Candidate is no longer available",
+      "schedule_conflict": "Schedule conflict",
+      "position_filled": "Position has been filled",
+      "candidate_withdrew": "Candidate withdrew application",
+      "requirements_changed": "Job requirements changed",
+      "budget_constraints": "Budget constraints",
+      "technical_issues": "Technical issues",
+      "internal_decision": "Internal company decision",
+      "other": "Other reason"
+    },
+    "reasonDescriptions": {
+      "candidate_unavailable": "The candidate is no longer available for the interview",
+      "schedule_conflict": "Unable to find a suitable time that works for both parties",
+      "position_filled": "The position has already been filled by another candidate",
+      "candidate_withdrew": "The candidate has withdrawn their application",
+      "requirements_changed": "The job requirements have changed and no longer match",
+      "budget_constraints": "Budget limitations have affected the hiring process",
+      "technical_issues": "Technical difficulties preventing the interview",
+      "internal_decision": "Internal company decision to pause or cancel the process",
+      "other": "Please provide a custom reason"
+    }
+  },
+  "reschedule": {
+    "manual": {
+      "title": "Reschedule Manual Interview",
+      "description": "Update interview details and notify participants of the changes"
+    },
+    "google": {
+      "title": "Reschedule Google Meet Interview",
+      "description": "Update interview details and notify participants of the changes"
+    },
+    "microsoft": {
+      "title": "Reschedule Microsoft Teams Interview",
+      "description": "Update interview details and notify participants of the changes"
+    },
+    "dateTime": "Date & Time",
+    "date": "Date",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "startDateTime": "Start Date & Time",
+    "duration": "Duration",
+    "meetingDetails": "Meeting Details",
+    "meetingLink": "Meeting Link",
+    "meetingLinkPlaceholder": "https://meet.example.com/your-link",
+    "participants": "Participants",
+    "participantPlaceholder": "participant@example.com",
+    "addParticipant": "Add Participant",
+    "reason": "Reason",
+    "reasonOptional": "Reason (Optional)",
+    "reasonPlaceholder": "Why are you rescheduling?",
+    "reasonPlaceholderBrief": "Briefly explain why you're rescheduling this interview...",
+    "rescheduleInterview": "Reschedule Interview",
+    "rescheduling": "Rescheduling...",
+    "back": "Back",
+    "success": "Interview rescheduled successfully",
+    "googleSuccess": "Google interview rescheduled successfully",
+    "microsoftSuccess": "Microsoft Teams interview rescheduled successfully",
+    "error": "Failed to reschedule interview. Please try again.",
+    "calendarUpdateWarning": "Calendar update failed, but interview was rescheduled",
+    "botUpdateWarning": "Recording bot update had issues",
+    "unsupportedType": "Unsupported interview type",
+    "selectDate": "Pick a date",
+    "selectStartTime": "Select start time",
+    "selectEndTime": "Select end time",
+    "typeTime": "Type a time (HH:mm)…",
+    "endTimeLabel": "End time:",
+    "validation": {
+      "selectStartDateTime": "Please select a start date and time",
+      "selectEndDateTime": "Please select an end date and time",
+      "selectDate": "Please select start date and time",
+      "futureDateRequired": "Interview must be scheduled in the future",
+      "minDuration": "Interview must be at least 15 minutes",
+      "maxDuration": "Interview cannot exceed 10 hours",
+      "validMeetingLink": "Please enter a valid meeting link",
+      "invalidEmail": "Invalid email address"
+    }
+  },
+  "create": {
+    "google": {
+      "title": "Available Google Calendar slots",
+      "subtitle": "Select an existing slot or create a new Google Meet",
+      "newTitle": "New Google Meet interview",
+      "newSubtitle": "Automatic calendar integration",
+      "noSlots": "No Google Calendar slots",
+      "noSlotsDescription": "Create a new Google Meet interview to get started.",
+      "addParticipants": "Add participants",
+      "detailsFixed": "Details are fixed from the calendar event",
+      "errorTitle": "Google Calendar Error",
+      "errorNotConnected": "Google account not connected",
+      "loadingSlots": "Loading available slots..."
+    },
+    "microsoft": {
+      "title": "Available Outlook Calendar slots",
+      "subtitle": "Select an existing slot or create a new Microsoft Teams meeting",
+      "newTitle": "New Microsoft Teams interview",
+      "newSubtitle": "Automatic calendar integration",
+      "noSlots": "No Outlook Calendar slots",
+      "noSlotsDescription": "Create a new Microsoft Teams interview to get started.",
+      "editInterview": "Edit interview",
+      "detailsFromCalendar": "Details come from the calendar event",
+      "errorTitle": "Microsoft Calendar Error",
+      "errorNotConnected": "Microsoft account not connected",
+      "loadingSlots": "Loading available slots..."
+    },
+    "manual": {
+      "title": "Manual interview",
+      "subtitle": "Create an interview with your own meeting link"
+    },
+    "common": {
+      "back": "Back",
+      "backToSlots": "Back to slots",
+      "new": "New",
+      "createNew": "Create new",
+      "select": "Select",
+      "view": "View",
+      "cancel": "Cancel",
+      "schedule": "Schedule",
+      "creating": "Creating...",
+      "title": "Title",
+      "titlePlaceholder": "Interview title",
+      "type": "Type",
+      "typePlaceholder": "Select type",
+      "description": "Description",
+      "descriptionPlaceholder": "Agenda, notes…",
+      "descriptionHelp": "Add any additional notes or agenda for the interview",
+      "date": "Date",
+      "pickDate": "Pick a date",
+      "startTime": "Start time",
+      "selectStartTime": "Select start time",
+      "duration": "Duration",
+      "durationHelp": "End time:",
+      "meetingLink": "Link",
+      "meetingLinkPlaceholder": "https://meet.example.com/your-meeting-link",
+      "meetingLinkHelp": "Provide the meeting link (Zoom, Teams, Google Meet)",
+      "participants": "Participants",
+      "participantPlaceholder": "participant@example.com",
+      "addParticipant": "Add participant",
+      "removeParticipant": "Remove",
+      "details": "Details",
+      "meeting": "Meeting",
+      "connectCalendar": "Connect Calendar",
+      "retry": "Try Again",
+      "attendees": "Attendees",
+      "joinLink": "Join Link",
+      "openLink": "Open link"
+    },
+    "interviewTypes": {
+      "technical": "Technical Interview",
+      "behavioral": "Behavioral Interview",
+      "screening": "Initial Screening",
+      "final": "Final Round",
+      "cultural": "Cultural Fit",
+      "other": "Other"
+    },
+    "validation": {
+      "titleRequired": "Interview title is required",
+      "titleTooLong": "Title is too long",
+      "selectDate": "Please select a date",
+      "startTimeRequired": "Start time is required",
+      "minDuration": "Interview must be at least 15 minutes",
+      "maxDuration": "Interview cannot exceed 10 hours",
+      "meetLinkRequired": "Meeting link is required",
+      "meetLinkInvalid": "Please enter a valid URL",
+      "emailInvalid": "Invalid email address",
+      "futureTimeRequired": "Start time must be in the future for today's date",
+      "futureInterviewRequired": "Interview must be scheduled in the future"
+    },
+    "success": {
+      "google": "Google Meet interview scheduled successfully",
+      "microsoft": "Microsoft Teams interview scheduled successfully",
+      "manual": "Manual interview scheduled successfully"
+    },
+    "error": {
+      "default": "Failed to schedule interview",
+      "loadSlots": "Failed to load available interview slots",
+      "unexpected": "Unexpected error loading interview slots"
+    }
+  }
+}

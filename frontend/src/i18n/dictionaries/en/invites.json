@@ -1,0 +1,14 @@
+{
+  "title": "Organization Invites",
+  "description": "Manage your organization's team Invites",
+  "requester": "Requester",
+  "unknownRequester": "Unknown Requester",
+  "invitedEmail": "Invited Email",
+  "status": "Status",
+  "createdAt": "Created",
+  "pending": "Pending",
+  "joined": "Joined",
+  "cancelled": "Cancelled",
+  "expired": "Expired",
+  "invalidDate": "Invalid date"
+}

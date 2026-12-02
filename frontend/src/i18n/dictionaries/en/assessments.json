@@ -1,0 +1,569 @@
+{
+  "title": "Assessments",
+  "description": "Manage assessments and invite candidates",
+  "createQuestion": "Create Question",
+  "createAssessment": "Create Assessment",
+  "selectAssessmentType": "Select Assessment Type",
+  "selectAssessmentTypeDescription": "Choose the type of assessment you want to create. Each type offers different features.",
+  "assessmentTypes": {
+    "coding": {
+      "name": "Coding",
+      "description": "Create a coding challenge with custom test cases."
+    },
+    "mcq": {
+      "name": "MCQ",
+      "description": "Design a multiple-choice question assessment."
+    },
+    "assignment": {
+      "name": "Assignment",
+      "description": "Set up a take-home assignment for candidates."
+    }
+  },
+  "creating": "Creating...",
+  "columns": {
+    "name": "Name",
+    "status": "Status",
+    "type": "Type",
+    "candidates": "Candidates",
+    "startDate": "Start Date",
+    "actions": "Actions"
+  },
+  "status": {
+    "expired": "Expired",
+    "active": "Active",
+    "started": "Started",
+    "draft": "Draft"
+  },
+  "actions": {
+    "edit": "Edit",
+    "clone": "Clone",
+    "delete": "Delete",
+    "viewLink": "View Link"
+  },
+  "messages": {
+    "createSuccess": "Assessment created successfully!",
+    "createError": "Failed to create assessment",
+    "cloneSuccess": "Assessment cloned successfully!",
+    "cloneError": "Failed to clone assessment",
+    "deleteSuccess": "Assessment deleted successfully!",
+    "deleteError": "Failed to delete assessment",
+    "linkCopied": "Assessment link copied to clipboard!"
+  },
+  "table": {
+    "refresh": "Refresh",
+    "bulkInvite": "Bulk Invite",
+    "rowsSelected": "row(s) selected",
+    "actions": {
+      "title": "Actions",
+      "editAssessment": "Edit Assessment",
+      "cloneAssessment": "Clone Assessment",
+      "copyExamUrl": "Copy Exam URL",
+      "delete": "Delete"
+    },
+    "confirmDelete": "Are you sure you want to delete \"{name}\"?",
+    "messages": {
+      "cloneSuccess": "Assessment \"{name}\" cloned successfully",
+      "cloneError": "Failed to clone assessment",
+      "deleteSuccess": "Assessment \"{name}\" deleted successfully",
+      "deleteError": "Failed to delete assessment",
+      "examUrlCopied": "Exam URL copied to clipboard",
+      "copyUrlError": "Failed to copy URL"
+    }
+  },
+  "invite": {
+    "title": "Invite Candidates",
+    "description": "Invite candidates to take this assessment",
+    "bulkTitle": "Bulk Invite Candidates",
+    "bulkDescription": "Invite multiple candidates to selected assessments",
+    "selectAssessment": "Select Assessment",
+    "email": "Email Address",
+    "emailPlaceholder": "candidate@example.com",
+    "uploadCsv": "Upload CSV",
+    "csvPlaceholder": "Upload a CSV file with candidate emails",
+    "dragDropCsv": "Drag and drop CSV file or click to browse",
+    "csvFormatError": "Please upload a CSV file",
+    "cancel": "Cancel",
+    "invite": "Send Invite",
+    "inviting": "Sending...",
+    "downloadTemplate": "Download CSV Template"
+  },
+  "details": {
+    "editAssessment": "Edit Assessment",
+    "editDescription": "Edit assessment details and questions",
+    "backToAssessments": "Back to assessments",
+    "questions": "Questions",
+    "candidates": "Candidates",
+    "questionsDescription": "Manage questions for this assessment",
+    "candidatesDescription": "Manage candidates for this assessment"
+  },
+  "progress": {
+    "title": "Assessment Overview",
+    "totalCandidates": "Total Candidates",
+    "notStarted": "Not Started",
+    "started": "Started", 
+    "passed": "Passed",
+    "failed": "Failed",
+    "passRate": "Pass Rate",
+    "startDate": "Start Date",
+    "duration": "Duration",
+    "proctored": "Proctored"
+  },
+  "creation": {
+    "title": "Create Assessment",
+    "description": "Configure your assessment details and questions",
+    "backToAssessments": "Back to assessments",
+    "cannotEdit": "Assessment Cannot Be Edited",
+    "cannotEditDescription": "This assessment cannot be edited in its current status. Only assessments with \"Active\" or \"Draft\" status can be modified.",
+    "steps": {
+      "testDetails": "Test Details",
+      "questions": "Add Questions"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "save": "Save Changes",
+      "saving": "Saving...",
+      "createAssessment": "Create Assessment",
+      "creating": "Creating...",
+      "saveAndNext": "Save and Next",
+      "previous": "Previous",
+      "next": "Next",
+      "complete": "Complete Assessment",
+      "createQuestion": "Create Question"
+    },
+    "testDetails": {
+      "title": "Test Details",
+      "description": "Configure the fundamental settings for your assessment",
+      "name": {
+        "label": "Assessment Name",
+        "placeholder": "Enter assessment name"
+      },
+      "startDateTime": {
+        "label": "Start Date & Time",
+        "description": "When candidates can begin the assessment",
+        "date": "Date",
+        "time": "Time"
+      },
+      "endDateTime": {
+        "label": "End Date & Time",
+        "description": "After this time candidates can no longer start or submit the assessment",
+        "date": "Date",
+        "time": "Time"
+      },
+      "duration": {
+        "label": "Assessment Duration",
+        "description": "Maximum time candidates have to complete the assessment"
+      },
+      "programmingLanguages": {
+        "title": "Programming Languages",
+        "description": "Select the programming languages candidates can use for coding questions",
+        "selectAll": "Select All",
+        "deselectAll": "Deselect All"
+      },
+      "settings": {
+        "title": "Assessment Settings",
+        "description": "Configure behavior and security options",
+        "proctored": {
+          "label": "Enable Proctoring",
+          "description": "Monitor candidates during the assessment"
+        },
+        "shuffle": {
+          "label": "Shuffle Questions",
+          "description": "Randomize question order for each candidate"
+        },
+        "autoSelect": {
+          "label": "Auto-select Questions",
+          "description": "Automatically select questions from available pool"
+        },
+        "codePlayback": {
+          "label": "Enable Code Playback",
+          "description": "Record and replay candidate's coding process"
+        },
+        "cameraRecording": {
+          "label": "Camera Recording",
+          "description": "Record candidate's video during assessment"
+        },
+        "screenRecording": {
+          "label": "Screen Recording",
+          "description": "Record candidate's screen during assessment"
+        },
+        "tabSwitching": {
+          "label": "Restrict Tab Switching",
+          "description": "Prevent candidates from switching browser tabs"
+        },
+        "copyPaste": {
+          "label": "Disable Copy/Paste",
+          "description": "Prevent copying and pasting in code editor"
+        },
+        "fullScreen": {
+          "label": "Force Full Screen",
+          "description": "Require candidates to stay in full screen mode"
+        }
+      }
+    },
+    "navigation": {
+      "stepIndicator": "Step {current} of {total}",
+      "saveChanges": "Save Changes",
+      "hasUnsavedChanges": "You have unsaved changes"
+    },
+    "validation": {
+      "nameRequired": "Assessment name is required",
+      "startTimeRequired": "Start date and time is required",
+      "durationRequired": "Assessment duration is required",
+      "languageRequired": "At least one programming language must be selected"
+    }
+  },
+  "questions": {
+    "title": "Select Questions",
+    "description": "Choose questions for this assessment",
+    "selectedCount": "{count} questions selected",
+    "filters": {
+      "title": "Filters",
+      "searchPlaceholder": "Search questions...",
+      "allDifficulties": "All Difficulties",
+      "allQuestions": "All Questions",
+      "public": "Public",
+      "private": "Private",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "resultsCount": "{filtered} of {total} questions"
+    },
+    "list": {
+      "noResults": "No questions found",
+      "noResultsDescription": "Try adjusting your filters to find questions.",
+      "addButton": "Select",
+      "removeButton": "Remove",
+      "adding": "Adding...",
+      "removing": "Removing...",
+      "uses": "uses",
+      "types": {
+        "coding": "Coding",
+        "mcq": "MCQ",
+        "descriptive": "Descriptive",
+        "assignment": "Assignment"
+      }
+    },
+    "details": {
+      "title": "Question Details",
+      "type": "Type",
+      "category": "Category",
+      "subCategory": "Sub Category", 
+      "score": "Score",
+      "uses": "Uses",
+      "lastUsed": "Last Used",
+      "visibility": "Visibility",
+      "aiGenerated": "AI Generated",
+      "inAssessment": "In Assessment",
+      "description": "Description",
+      "inputDescription": "Input Description",
+      "outputDescription": "Output Description",
+      "constraints": "Constraints",
+      "sampleTestCases": "Sample Test Cases",
+      "testCase": "Test Case",
+      "input": "Input",
+      "output": "Output",
+      "explanation": "Explanation",
+      "answerOptions": "Answer Options",
+      "correctAnswer": "Correct Answer",
+      "noOptions": "No options available for this question.",
+      "descriptiveType": "This is a descriptive question that requires a written response from the candidate.",
+      "additionalInfo": "Additional Information",
+      "createdBy": "Created By",
+      "never": "Never"
+    },
+    "messages": {
+      "addSuccess": "Question added successfully",
+      "removeSuccess": "Question removed successfully",
+      "addError": "Failed to add question",
+      "removeError": "Failed to remove question"
+    }
+  },
+  "questionCreation": {
+    "selectQuestionType": "Select Question Type",
+    "selectQuestionTypeDescription": "Choose the type of question you want to create",
+    "importFromExcel": "Import questions from Excel",
+    "or": "or",
+    "answerOptions": {
+      "title": "Answer Options",
+      "description": "Add multiple choice options and select the correct answer",
+      "addOption": "Add Option",
+      "optionPlaceholder": "Enter option text",
+      "emptyState": {
+        "description": "Add your first option to get started"
+      }
+    },
+    "comprehension": {
+      "title": "Comprehension Questions",
+      "addQuestionSet": "Add Question Set",
+      "questionSetTitle": "Question Set {{index}}",
+      "questionName": {
+        "placeholder": "Enter question name"
+      },
+      "questionDescription": {
+        "placeholder": "Enter question description"
+      },
+      "score": {
+        "placeholder": "Enter score"
+      },
+      "emptyState": {
+        "description": "Add your first question set to get started"
+      }
+    },
+    "questionTypes": {
+      "coding": {
+        "name": "Coding",
+        "description": "Create coding challenges with test cases and programming language support"
+      },
+      "mcq": {
+        "name": "MCQ",
+        "description": "Multiple choice questions with normal or comprehensive modes"
+      },
+      "assignment": {
+        "name": "Assignment",
+        "description": "Assignment-based questions with time recommendations and skill requirements"
+      }
+    },
+    "form": {
+      "configure": "Configure {type} Question",
+      "configureDescription": "Fill in the details and settings for your question",
+      "createSuccess": "Question created successfully!",
+      "createSuccessDescription": "Your question has been saved and is ready to use.",
+      "createError": "Failed to create question",
+      "unexpectedError": "An unexpected error occurred",
+      "back": "Back",
+      "create": "Create Question",
+      "creating": "Creating...",
+      "tabs": {
+        "basicDetails": "Basic Details",
+        "specificConfiguration": "{type} Configuration",
+        "additionalDetails": "Additional Details",
+        "testCases": "Test Cases",
+        "stubs": "Stubs"
+      },
+      "basicDetails": {
+        "questionName": {
+          "label": "Question Name",
+          "placeholder": "Enter a clear and concise question name",
+          "required": "Question name is required"
+        },
+        "questionDescription": {
+          "label": "Question Description",
+          "placeholder": "Enter detailed question description with formatting...",
+          "required": "Question description is required"
+        },
+        "difficulty": {
+          "label": "Difficulty Level",
+          "placeholder": "Select difficulty level",
+          "required": "Difficulty level is required"
+        },
+        "score": {
+          "label": "Score Points",
+          "placeholder": "Enter score points (e.g., 10)",
+          "required": "Score is required"
+        }
+      },
+      "validation": {
+        "tabErrors": "{tab} Tab",
+        "basicDetailsTab": "Basic Details",
+        "additionalDetailsTab": "Additional Details",
+        "testCasesTab": "Test Cases",
+        "stubsTab": "Stubs"
+      }
+    },
+    "mcq": {
+      "type": {
+        "label": "MCQ Type",
+        "placeholder": "Select MCQ type",
+        "normal": "Normal",
+        "comprehension": "Comprehension"
+      },
+      "answerOptions": {
+        "title": "Answer Options",
+        "description": "Add multiple choice options and select the correct answer",
+        "addOption": "Add Option",
+        "optionLabel": "Option",
+        "optionPlaceholder": "Enter option text",
+        "correctAnswer": "Correct Answer",
+        "selectCorrect": "Select as correct answer",
+        "remove": "Remove option",
+        "uploadImage": "Upload Image",
+        "removeImage": "Remove Image",
+        "emptyState": {
+          "title": "No options added yet",
+          "description": "Add your first option to get started"
+        }
+      },
+      "comprehension": {
+        "title": "Comprehension Questions",
+        "description": "Add question sets for comprehensive MCQ assessment",
+        "addQuestionSet": "Add Question Set",
+        "questionSetTitle": "Question Set {{index}}",
+        "removeQuestionSet": "Remove question set",
+        "questionName": {
+          "label": "Question Name",
+          "placeholder": "Enter question name"
+        },
+        "questionDescription": {
+          "label": "Question Description",
+          "placeholder": "Enter question description"
+        },
+        "difficulty": {
+          "label": "Difficulty",
+          "placeholder": "Select difficulty"
+        },
+        "score": {
+          "label": "Score",
+          "placeholder": "Enter score"
+        },
+        "emptyState": {
+          "title": "No question sets added yet",
+          "description": "Add your first question set to get started"
+        }
+      }
+    },
+    "coding": {
+      "problemDescription": {
+        "title": "Problem Description",
+        "inputDescription": {
+          "label": "Input Description",
+          "placeholder": "Describe the input format and constraints...",
+          "required": "Input description is required"
+        },
+        "outputDescription": {
+          "label": "Output Description",
+          "placeholder": "Describe the expected output format...",
+          "required": "Output description is required"
+        },
+        "constraints": {
+          "label": "Constraints",
+          "placeholder": "Enter problem constraints and limitations...",
+          "required": "Constraints are required"
+        },
+        "tags": {
+          "label": "Tags",
+          "placeholder": "Enter tags separated by commas (e.g., arrays, sorting, dynamic-programming)"
+        }
+      },
+      "codeStubs": {
+        "title": "Code Stubs",
+        "description": "Provide starter code templates for different programming languages",
+        "addStub": "Add Code Stub",
+        "stubTitle": "Code Stub {index}",
+        "language": {
+          "label": "Programming Language",
+          "placeholder": "Select programming language"
+        },
+        "code": {
+          "label": "Code Template",
+          "placeholder": "Enter the code template/stub for this language..."
+        },
+        "remove": "Remove stub",
+        "emptyState": {
+          "title": "No code stubs added yet",
+          "description": "Add starter code templates for different programming languages"
+        }
+      },
+      "sampleTestCases": {
+        "title": "Sample Test Cases",
+        "description": "Add sample test cases that will be visible to candidates",
+        "addTestCase": "Add Sample Test Case",
+        "testCaseTitle": "Sample Test Case {{index}}",
+        "input": {
+          "label": "Input",
+          "placeholder": "Sample input data..."
+        },
+        "output": {
+          "label": "Output",
+          "placeholder": "Expected output..."
+        },
+        "explanation": {
+          "label": "Explanation",
+          "placeholder": "Explain how the input produces the output..."
+        },
+        "remove": "Remove test case",
+        "emptyState": {
+          "title": "No sample test cases added yet",
+          "description": "Add sample test cases to help candidates understand the problem"
+        }
+      },
+      "actualTestCases": {
+        "title": "Test Cases",
+        "description": "Add test cases that will be used to evaluate the solution",
+        "addTestCase": "Add Test Case",
+        "testCaseTitle": "Test Case {{index}}",
+        "input": {
+          "label": "Input",
+          "placeholder": "Test input data..."
+        },
+        "output": {
+          "label": "Output",
+          "placeholder": "Expected output data..."
+        },
+        "remove": "Remove test case",
+        "emptyState": {
+          "title": "No test cases added yet",
+          "description": "Add test cases to evaluate candidate solutions"
+        }
+      },
+      "hiddenTestCases": {
+        "title": "Hidden Test Cases",
+        "description": "Add test cases for evaluation (not visible to candidates)",
+        "addTestCase": "Add Test Case",
+        "testCaseTitle": "Test Case {index}",
+        "input": {
+          "label": "Input",
+          "placeholder": "Enter test input..."
+        },
+        "output": {
+          "label": "Expected Output",
+          "placeholder": "Enter expected output..."
+        },
+        "remove": "Remove test case",
+        "emptyState": {
+          "title": "No test cases added yet",
+          "description": "Add test cases for evaluation"
+        },
+        "required": "At least one test case is required"
+      }
+    },
+    "assignment": {
+      "configuration": {
+        "title": "Assignment Configuration",
+        "recommendedTime": {
+          "label": "Recommended Time",
+          "placeholder": "e.g., 2 hours, 30 minutes, 1 week"
+        },
+        "skills": {
+          "label": "Required Skills",
+          "placeholder": "Enter required skills and competencies (e.g., JavaScript, React, Problem Solving)",
+          "required": "Skills are required"
+        }
+      }
+    },
+    "bulkUpload": {
+      "title": "Upload Questions In Bulk",
+      "uploadMcqTitle": "Upload MCQ Questions",
+      "uploadCodingTitle": "Upload Coding Questions",
+      "mcqDescription": "Upload multiple choice questions with predefined answers.",
+      "codingDescription": "Upload coding questions that require programming solutions.",
+      "questionType": "Question Type",
+      "selectQuestionType": "Select question type",
+      "dragDropText": "Drag and drop your Excel file here, or",
+      "browseText": "browse",
+      "acceptedFormats": "Excel files for MCQ questions (.xlsx). Maximum file size: 10MB",
+      "acceptedFormatsCoding": "Excel files for coding questions (.xlsx). Maximum file size: 10MB",
+      "downloadTemplate": "Download the MCQ questions template",
+      "downloadCodingTemplate": "Download the coding questions template",
+      "helpText": "Need help? Download the template to see the required format and column structure.",
+      "selectFileError": "Please select a file to upload",
+      "invalidFileType": "Please upload an Excel file (.xlsx)",
+      "fileSizeError": "File size should not exceed 10MB",
+      "uploadSuccess": "MCQ questions uploaded successfully!",
+      "uploadCodingSuccess": "Coding questions uploaded successfully!",
+      "uploadError": "Failed to upload questions",
+      "uploading": "Uploading...",
+      "uploadQuestions": "Upload Questions",
+      "cancel": "Cancel"
+    }
+  }
+}

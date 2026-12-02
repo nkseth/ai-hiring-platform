@@ -1,0 +1,74 @@
+{
+  "interview": {
+    "title": "Interview Transcript",
+    "loading": "Loading transcript...",
+    "noTranscript": "No transcript available for this interview.",
+    "copied": "Copied to clipboard",
+    "copiedDescription": "The interview transcript has been copied to your clipboard.",
+    "downloadFilename": "interview-transcript",
+    "recording": {
+      "loading": "Loading recording...",
+      "unavailable": "Recording Unavailable",
+      "noRecording": "No recording available for this interview.",
+      "expired": "Recording Expired",
+      "expiredMessage": "The recording has expired and is no longer available.",
+      "processing": "Recording Processing",
+      "processingMessage": "The recording is being processed and will be available soon.",
+      "noBot": "No Recording",
+      "noBotMessage": "No recording was created for this interview.",
+      "expiringSoon": "Recording expiring soon",
+      "expiringSoonMessage": "This recording will expire {{time}}. Download it before it becomes unavailable.",
+      "availableLimited": "Recording available for limited time",
+      "availableLimitedMessage": "Available until {{date}} ({{time}}). Download it to keep a permanent copy.",
+      "storedOnExternal": "This recording is stored on Recall.ai servers and may be subject to their retention policies.",
+      "download": "Download Recording",
+      "started": "Started: {{date}}"
+    },
+    "sessionLength": "Session Length",
+    "tabs": {
+      "recording": "Recording",
+      "transcript": "Transcript"
+    },
+    "actions": {
+      "copy": "Copy Transcript",
+      "download": "Download Transcript"
+    }
+  },
+  "screening": {
+    "title": "Screening Transcript",
+    "loading": "Loading transcript...",
+    "noTranscript": "No transcript available for this screening.",
+    "copied": "Copied to clipboard",
+    "copiedDescription": "The transcript has been copied to your clipboard.",
+    "downloadFilename": "screening-transcript",
+    "recording": {
+      "loading": "Loading recording information...",
+      "unavailable": "Recording Unavailable",
+      "noRecording": "No recording available for this screening.",
+      "deleted": "Recording Deleted",
+      "deletedMessage": "The audio recording has been deleted.",
+      "noAudio": "No Audio Recorded",
+      "noAudioMessage": "Audio was not recorded for this screening call.",
+      "expiringSoon": "Recording Expiring Soon",
+      "expiringSoonMessage": "Recording expires {{time}}. Download it before it becomes unavailable.",
+      "expired": "Recording Expired",
+      "expiredMessage": "This audio recording is no longer available. The transcript is still accessible.",
+      "availability": "Recording Availability",
+      "expiredBadge": "Expired",
+      "deletedBadge": "Deleted",
+      "callDuration": "Call duration: {{duration}}",
+      "loadAudio": "Load Audio Recording",
+      "loadAudioMessage": "Click to load the audio recording",
+      "downloadAudio": "Download Audio"
+    },
+    "sessionLength": "Duration",
+    "tabs": {
+      "recording": "Recording",
+      "transcript": "Transcript"
+    },
+    "actions": {
+      "copy": "Copy Transcript",
+      "download": "Download Transcript"
+    }
+  }
+}

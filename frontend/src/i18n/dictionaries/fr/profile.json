@@ -1,0 +1,56 @@
+{
+  "title": "Profil Utilisateur",
+  "description": "Voir les détails de l'utilisateur",
+  "fields": {
+    "firstName": "Prénom",
+    "lastName": "Nom de famille",
+    "phone": "Téléphone",
+    "title": "Titre",
+    "email": "E-mail",
+    "emailVerified": "E-mail Vérifié",
+    "mobileVerified": "Mobile Vérifié"
+  },
+  "values": {
+    "notProvided": "Non fourni",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "changePassword": {
+    "button": "Changer le Mot de Passe",
+    "title": "Changer le Mot de Passe",
+    "description": "Mettez à jour votre mot de passe pour garder votre compte sécurisé. Assurez-vous d'utiliser un mot de passe fort.",
+    "fields": {
+      "currentPassword": "Mot de Passe Actuel",
+      "newPassword": "Nouveau Mot de Passe",
+      "confirmPassword": "Confirmer le Nouveau Mot de Passe"
+    },
+    "placeholders": {
+      "currentPassword": "Entrez votre mot de passe actuel",
+      "newPassword": "Entrez votre nouveau mot de passe",
+      "confirmPassword": "Confirmez votre nouveau mot de passe"
+    },
+    "validation": {
+      "currentPasswordRequired": "Le mot de passe actuel est requis.",
+      "newPasswordMinLength": "Le nouveau mot de passe doit contenir au moins 8 caractères.",
+      "passwordComplexity": "Le mot de passe doit contenir au moins une lettre majuscule, une minuscule et un chiffre.",
+      "passwordsMismatch": "Les mots de passe ne correspondent pas",
+      "passwordsMustBeDifferent": "Le nouveau mot de passe doit être différent de l'actuel"
+    },
+    "requirements": "Doit contenir au moins 8 caractères avec majuscules, minuscules et chiffres.",
+    "actions": {
+      "cancel": "Annuler",
+      "changing": "Modification...",
+      "change": "Changer le Mot de Passe"
+    },
+    "messages": {
+      "success": "Mot de passe changé avec succès",
+      "error": "Échec du changement de mot de passe"
+    }
+  },
+  "userNav": {
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "logout": "Se déconnecter",
+    "logoutSuccess": "Vous avez été déconnecté avec succès."
+  }
+}

@@ -1,0 +1,30 @@
+{
+    "success": {
+        "processing": {
+            "title": "Processing Payment",
+            "description": "Please wait while we confirm your payment..."
+        },
+        "success": {
+            "title": "Payment Successful!",
+            "description": "Your subscription has been activated successfully.",
+            "toast": "Payment successful! Your plan has been activated.",
+            "planId": "Plan ID",
+            "session": "Session",
+            "button": "Continue to Dashboard"
+        },
+        "failed": {
+            "title": "Payment Failed",
+            "description": "There was an issue processing your payment.",
+            "missingInfo": "Missing payment information",
+            "processingError": "Failed to process payment result",
+            "button": "Back to Dashboard"
+        }
+    },
+    "cancelled": {
+        "title": "Payment Cancelled",
+        "description": "Your payment was cancelled. No charges have been made to your account.",
+        "info": "You can try again anytime or contact support if you're experiencing issues.",
+        "tryAgain": "Try Again",
+        "backToDashboard": "Back to Dashboard"
+    }
+}

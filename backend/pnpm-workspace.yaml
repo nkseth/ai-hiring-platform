@@ -1,0 +1,15 @@
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@sentry/cli': true
+  bcrypt: true
+  msgpackr-extract: true
+  prisma: true
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - '@sentry/cli'
+  - bcrypt
+  - esbuild
+  - msgpackr-extract
+  - prisma

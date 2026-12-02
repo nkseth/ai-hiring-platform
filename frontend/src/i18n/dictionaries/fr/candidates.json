@@ -1,0 +1,165 @@
+{
+  "title": "Candidats",
+  "name": "Nom",
+  "email": "E-mail",
+  "phone": "Téléphone",
+  "position": "Poste",
+  "appliedDate": "Date de Candidature",
+  "resume": "CV",
+  "profile": "Profil",
+  "interview": "Entretien",
+  "assessment": "Évaluation",
+  "noCandidates": "Aucun candidat trouvé",
+  "actions": {
+    "view": "Voir le Candidat",
+    "edit": "Modifier le Candidat",
+    "delete": "Supprimer le Candidat",
+    "schedule": "Planifier un Entretien",
+    "sendAssessment": "Envoyer une Évaluation",
+    "hire": "Embaucher",
+    "reject": "Rejeter",
+    "shortlist": "Présélectionner"
+  },
+  "fields": {
+    "candidateId": "ID du Candidat",
+    "fullName": "Nom Complet",
+    "contactNumber": "Numéro de Contact",
+    "emailAddress": "Adresse E-mail",
+    "applicationDate": "Date de Candidature",
+    "currentStage": "Étape Actuelle",
+    "totalScore": "Score Total",
+    "interviewScore": "Score d'Entretien",
+    "assessmentScore": "Score d'Évaluation",
+    "skills": "Compétences",
+    "experience": "Expérience",
+    "education": "Éducation",
+    "location": "Localisation",
+    "status": "Statut"
+  },
+  "status": {
+    "new": "Nouveau",
+    "screening": "Présélection", 
+    "interviewed": "Entretien Passé",
+    "assessed": "Évalué",
+    "shortlisted": "Présélectionné",
+    "hired": "Embauché",
+    "rejected": "Rejeté",
+    "withdrawn": "Retiré",
+    "onHold": "En Attente"
+  },
+  "loading": {
+    "loadingCandidates": "Chargement des candidats...",
+    "processingApplication": "Traitement de la candidature...",
+    "updatingStatus": "Mise à jour du statut du candidat..."
+  },
+  "messages": {
+    "candidateHired": "Candidat embauché avec succès",
+    "candidateRejected": "Candidat rejeté",
+    "statusUpdated": "Statut du candidat mis à jour",
+    "assessmentSent": "Évaluation envoyée au candidat",
+    "interviewScheduled": "Entretien planifié avec succès"
+  },
+  "moveForward": {
+    "title": "Passer à l'étape suivante",
+    "description": "Vous êtes sur le point de faire avancer ce candidat à l'étape suivante de son parcours de recrutement.",
+    "scoreLabel": "Score de Performance d'Étape (0-100)",
+    "scorePlaceholder": "Entrez le score de performance",
+    "reasonLabel": "Raison de l'Avancement",
+    "reasonOptional": "(Optionnel)",
+    "reasonPlaceholder": "Sélectionnez une raison pour l'avancement",
+    "customReasonLabel": "Veuillez spécifier",
+    "customReasonRequired": "*",
+    "customReasonPlaceholder": "Entrez une raison spécifique pour faire avancer le candidat...",
+    "customReasonHelpText": "Fournissez un contexte spécifique pour cette décision",
+    "reasonHelpText": "Fournissez un contexte pour cette décision (aide au suivi et aux rapports)",
+    "warning": "Cette action ne peut pas être annulée une fois confirmée.",
+    "confirmButton": "Confirmer et Avancer",
+    "cancelButton": "Annuler",
+    "movingText": "Avancement...",
+    "successMessage": "Candidat avancé avec succès",
+    "errorMessage": "Erreur",
+    "scoreError": "Le score doit être un nombre entre 0 et 100",
+    "reasons": {
+      "qualifications": "Répond aux qualifications obligatoires",
+      "communication": "Communication claire",
+      "technicalSkills": "Compétences techniques/non-techniques solides",
+      "interviewFeedback": "Retour d'entretien positif",
+      "culturalFit": "Bonne adéquation culturelle",
+      "joiningConfirmed": "Intégration confirmée",
+      "internalReference": "Référence interne",
+      "other": "Autre"
+    }
+  },
+  "addCandidate": {
+    "title": "Ajouter des Candidats",
+    "description": "Téléchargez des CV de candidats pour extraire automatiquement les informations et les ajouter à ce poste.",
+    "uploadArea": {
+      "title": "Télécharger des Fichiers CV",
+      "description": "Glissez et déposez les fichiers CV ici, ou cliquez pour parcourir",
+      "supportedFormats": "Formats supportés : PDF, DOC, DOCX (Max 10MB par fichier)",
+      "clickToBrowse": "Cliquez pour parcourir les fichiers"
+    },
+    "fileList": {
+      "title": "Fichiers Sélectionnés",
+      "noFiles": "Aucun fichier sélectionné pour le moment",
+      "processing": "Traitement...",
+      "completed": "Terminé",
+      "failed": "Échoué",
+      "retrying": "Nouvelle tentative...",
+      "retry": "Réessayer",
+      "remove": "Supprimer"
+    },
+    "buttons": {
+      "cancel": "Annuler",
+      "upload": "Télécharger et Traiter",
+      "uploading": "Téléchargement...",
+      "close": "Fermer"
+    },
+    "validation": {
+      "selectFiles": "Veuillez sélectionner au moins un CV",
+      "fileSize": "Chaque fichier doit faire 10MB ou moins",
+      "fileFormat": "Seuls les formats .pdf et .doc/docx sont supportés."
+    },
+    "status": {
+      "uploading": "téléchargement",
+      "processing": "Traitement des CV...",
+      "extracting": "Extraction des informations du candidat...",
+      "validating": "Validation des données...",
+      "saving": "Sauvegarde des candidats...",
+      "completed": "Téléchargement terminé avec succès !",
+      "failed": "Téléchargement échoué",
+      "cancelled": "Téléchargement annulé",
+      "timeout": "Téléchargement expiré après 2 minutes"
+    },
+    "confirmDialog": {
+      "title": "Confirmer la Fermeture",
+      "description": "Vous avez des téléchargements actifs ou des erreurs. Êtes-vous sûr de vouloir fermer ?",
+      "closeButton": "Fermer Quand Même",
+      "cancelButton": "Garder Ouvert"
+    },
+    "badge": {
+      "uploading": "téléchargement",
+      "errors": "erreurs"
+    },
+    "timeAgo": {
+      "justNow": "À l'instant",
+      "minutesAgo": "il y a {{minutes}}m",
+      "hoursAgo": "il y a {{hours}}h",
+      "daysAgo": "il y a {{days}}j"
+    }
+  },
+  "jobFit": {
+    "title": "Analyse de Pertinence du Poste",
+    "description": "Évaluation détaillée de la pertinence du poste pour {{candidateName}}",
+    "overallScore": "Score Global",
+    "status": "Statut :",
+    "assessmentDetails": "Détails de l'Évaluation",
+    "noAssessment": "Aucune évaluation détaillée disponible. Le score d'adéquation au poste est calculé basé sur la correspondance des compétences, le niveau d'expérience et les exigences du poste.",
+    "fitStatus": {
+      "excellentFit": "Excellente Adéquation",
+      "goodFit": "Bonne Adéquation",
+      "moderateFit": "Adéquation Modérée",
+      "poorFit": "Faible Adéquation"
+    }
+  }
+}

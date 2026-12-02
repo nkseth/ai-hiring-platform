@@ -1,0 +1,568 @@
+{
+  "title": "Evaluaciones",
+  "description": "Gestionar evaluaciones e invitar candidatos",
+  "createQuestion": "Crear Pregunta",
+  "createAssessment": "Crear Evaluación",
+  "selectAssessmentType": "Seleccionar Tipo de Evaluación",
+  "selectAssessmentTypeDescription": "Elige el tipo de evaluación que deseas crear. Cada tipo ofrece diferentes características.",
+  "assessmentTypes": {
+    "coding": {
+      "name": "Codificación",
+      "description": "Crear un desafío de codificación con casos de prueba personalizados."
+    },
+    "mcq": {
+      "name": "Opción Múltiple",
+      "description": "Diseñar una evaluación de preguntas de opción múltiple."
+    },
+    "assignment": {
+      "name": "Asignación",
+      "description": "Configurar una asignación para llevar a casa para los candidatos."
+    }
+  },
+  "creating": "Creando...",
+  "columns": {
+    "name": "Nombre",
+    "status": "Estado",
+    "type": "Tipo",
+    "candidates": "Candidatos",
+    "startDate": "Fecha de Inicio",
+    "actions": "Acciones"
+  },
+  "status": {
+    "expired": "Expirado",
+    "active": "Activo",
+    "started": "Iniciado",
+    "draft": "Borrador"
+  },
+  "actions": {
+    "edit": "Editar",
+    "clone": "Clonar",
+    "delete": "Eliminar",
+    "viewLink": "Ver Enlace"
+  },
+  "messages": {
+    "createSuccess": "¡Evaluación creada exitosamente!",
+    "createError": "Error al crear la evaluación",
+    "cloneSuccess": "¡Evaluación clonada exitosamente!",
+    "cloneError": "Error al clonar la evaluación",
+    "deleteSuccess": "¡Evaluación eliminada exitosamente!",
+    "deleteError": "Error al eliminar la evaluación",
+    "linkCopied": "¡Enlace de evaluación copiado al portapapeles!"
+  },
+  "table": {
+    "refresh": "Actualizar",
+    "bulkInvite": "Invitar en Lote",
+    "rowsSelected": "fila(s) seleccionada(s)",
+    "actions": {
+      "title": "Acciones",
+      "editAssessment": "Editar Evaluación",
+      "cloneAssessment": "Clonar Evaluación",
+      "copyExamUrl": "Copiar URL del Examen",
+      "delete": "Eliminar"
+    },
+    "confirmDelete": "¿Estás seguro de que quieres eliminar \"{name}\"?",
+    "messages": {
+      "cloneSuccess": "Evaluación \"{name}\" clonada exitosamente",
+      "cloneError": "Error al clonar la evaluación",
+      "deleteSuccess": "Evaluación \"{name}\" eliminada exitosamente",
+      "deleteError": "Error al eliminar la evaluación",
+      "examUrlCopied": "URL del examen copiada al portapapeles",
+      "copyUrlError": "Error al copiar la URL"
+    }
+  },
+  "invite": {
+    "title": "Invitar Candidatos",
+    "description": "Invitar candidatos a realizar esta evaluación",
+    "bulkTitle": "Invitar Candidatos en Lote",
+    "bulkDescription": "Invitar múltiples candidatos a evaluaciones seleccionadas",
+    "selectAssessment": "Seleccionar Evaluación",
+    "email": "Dirección de Email",
+    "emailPlaceholder": "candidato@ejemplo.com",
+    "uploadCsv": "Subir CSV",
+    "csvPlaceholder": "Subir un archivo CSV con emails de candidatos",
+    "dragDropCsv": "Arrastra y suelta el archivo CSV o haz clic para explorar",
+    "csvFormatError": "Por favor sube un archivo CSV",
+    "cancel": "Cancelar",
+    "invite": "Enviar Invitación",
+    "inviting": "Enviando...",
+    "downloadTemplate": "Descargar Plantilla CSV"
+  },
+  "details": {
+    "editAssessment": "Editar Evaluación",
+    "editDescription": "Editar detalles y preguntas de la evaluación",
+    "backToAssessments": "Volver a evaluaciones",
+    "questions": "Preguntas",
+    "candidates": "Candidatos",
+    "questionsDescription": "Gestionar preguntas para esta evaluación",
+    "candidatesDescription": "Gestionar candidatos para esta evaluación"
+  },
+  "progress": {
+    "title": "Resumen de Evaluación",
+    "totalCandidates": "Total de Candidatos",
+    "notStarted": "No Iniciado",
+    "started": "Iniciado", 
+    "passed": "Aprobado",
+    "failed": "Reprobado",
+    "passRate": "Tasa de Aprobación",
+    "startDate": "Fecha de Inicio",
+    "duration": "Duración",
+    "proctored": "Supervisado"
+  },
+  "creation": {
+    "title": "Crear Evaluación",
+    "description": "Configurar los detalles de tu evaluación y preguntas",
+    "backToAssessments": "Volver a evaluaciones",
+    "cannotEdit": "La Evaluación No Puede Ser Editada",
+    "cannotEditDescription": "Esta evaluación no puede ser editada en su estado actual. Solo las evaluaciones con estado \"Activo\" o \"Borrador\" pueden ser modificadas.",
+    "steps": {
+      "testDetails": "Detalles de la Prueba",
+      "questions": "Agregar Preguntas"
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "save": "Guardar Cambios",
+      "saving": "Guardando...",
+      "createAssessment": "Crear Evaluación",
+      "creating": "Creando...",
+      "saveAndNext": "Guardar y Siguiente",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "complete": "Completar Evaluación",
+      "createQuestion": "Crear Pregunta"
+    },
+    "testDetails": {
+      "title": "Detalles de la Prueba",
+      "description": "Configurar los ajustes fundamentales de tu evaluación",
+      "name": {
+        "label": "Nombre de la Evaluación",
+        "placeholder": "Ingresa el nombre de la evaluación"
+      },
+      "startDateTime": {
+        "label": "Fecha y Hora de Inicio",
+        "description": "Cuándo los candidatos pueden comenzar la evaluación",
+        "date": "Fecha",
+        "time": "Hora"
+      },
+      "endDateTime": {
+        "label": "Fecha y Hora de Fin",
+        "description": "Después de esta hora los candidatos ya no pueden iniciar ni enviar la evaluación",
+        "date": "Fecha",
+        "time": "Hora"
+      },
+      "duration": {
+        "label": "Duración de la Evaluación",
+        "description": "Tiempo máximo que tienen los candidatos para completar la evaluación"
+      },
+      "programmingLanguages": {
+        "title": "Lenguajes de Programación",
+        "description": "Selecciona los lenguajes de programación que los candidatos pueden usar para preguntas de codificación",
+        "selectAll": "Seleccionar Todo",
+        "deselectAll": "Deseleccionar Todo"
+      },
+      "settings": {
+        "title": "Configuración de Evaluación",
+        "description": "Configurar opciones de comportamiento y seguridad",
+        "proctored": {
+          "label": "Habilitar Supervisión",
+          "description": "Monitorear candidatos durante la evaluación"
+        },
+        "shuffle": {
+          "label": "Mezclar Preguntas",
+          "description": "Aleatorizar el orden de preguntas para cada candidato"
+        },
+        "autoSelect": {
+          "label": "Auto-seleccionar Preguntas",
+          "description": "Seleccionar automáticamente preguntas del conjunto disponible"
+        },
+        "codePlayback": {
+          "label": "Habilitar Reproducción de Código",
+          "description": "Grabar y reproducir el proceso de codificación del candidato"
+        },
+        "cameraRecording": {
+          "label": "Grabación de Cámara",
+          "description": "Grabar video del candidato durante la evaluación"
+        },
+        "screenRecording": {
+          "label": "Grabación de Pantalla",
+          "description": "Grabar la pantalla del candidato durante la evaluación"
+        },
+        "tabSwitching": {
+          "label": "Restringir Cambio de Pestañas",
+          "description": "Prevenir que los candidatos cambien de pestañas del navegador"
+        },
+        "copyPaste": {
+          "label": "Deshabilitar Copiar/Pegar",
+          "description": "Prevenir copiar y pegar en el editor de código"
+        },
+        "fullScreen": {
+          "label": "Forzar Pantalla Completa",
+          "description": "Requerir que los candidatos permanezcan en modo de pantalla completa"
+        }
+      }
+    },
+    "navigation": {
+      "stepIndicator": "Paso {current} de {total}",
+      "saveChanges": "Guardar Cambios",
+      "hasUnsavedChanges": "Tienes cambios no guardados"
+    },
+    "validation": {
+      "nameRequired": "El nombre de la evaluación es requerido",
+      "startTimeRequired": "La fecha y hora de inicio es requerida",
+      "durationRequired": "La duración de la evaluación es requerida",
+      "languageRequired": "Al menos un lenguaje de programación debe ser seleccionado"
+    }
+  },
+  "questions": {
+    "title": "Seleccionar Preguntas",
+    "description": "Elige preguntas para esta evaluación",
+    "selectedCount": "{count} preguntas seleccionadas",
+    "filters": {
+      "title": "Filtros",
+      "searchPlaceholder": "Buscar preguntas...",
+      "allDifficulties": "Todas las Dificultades",
+      "allQuestions": "Todas las Preguntas",
+      "public": "Públicas",
+      "private": "Privadas",
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil",
+      "resultsCount": "{filtered} de {total} preguntas"
+    },
+    "list": {
+      "noResults": "No se encontraron preguntas",
+      "noResultsDescription": "Intenta ajustar tus filtros para encontrar preguntas.",
+      "addButton": "Seleccionar",
+      "removeButton": "Eliminar",
+      "adding": "Agregando...",
+      "removing": "Eliminando...",
+      "uses": "usos",
+      "types": {
+        "coding": "Codificación",
+        "mcq": "Opción Múltiple",
+        "descriptive": "Descriptiva",
+        "assignment": "Asignación"
+      }
+    },
+    "details": {
+      "title": "Detalles de la Pregunta",
+      "type": "Tipo",
+      "category": "Categoría",
+      "subCategory": "Subcategoría", 
+      "score": "Puntuación",
+      "uses": "Usos",
+      "lastUsed": "Último Uso",
+      "visibility": "Visibilidad",
+      "aiGenerated": "Generado por IA",
+      "inAssessment": "En Evaluación",
+      "description": "Descripción",
+      "inputDescription": "Descripción de Entrada",
+      "outputDescription": "Descripción de Salida",
+      "constraints": "Restricciones",
+      "sampleTestCases": "Casos de Prueba de Muestra",
+      "testCase": "Caso de Prueba",
+      "input": "Entrada",
+      "output": "Salida",
+      "explanation": "Explicación",
+      "answerOptions": "Opciones de Respuesta",
+      "correctAnswer": "Respuesta Correcta",
+      "noOptions": "No hay opciones disponibles para esta pregunta.",
+      "descriptiveType": "Esta es una pregunta descriptiva que requiere una respuesta escrita del candidato.",
+      "additionalInfo": "Información Adicional",
+      "createdBy": "Creado por",
+      "never": "Nunca"
+    },
+    "messages": {
+      "addSuccess": "Pregunta agregada exitosamente",
+      "removeSuccess": "Pregunta eliminada exitosamente",
+      "addError": "Error al agregar la pregunta",
+      "removeError": "Error al eliminar la pregunta"
+    }
+  },
+  "questionCreation": {
+    "selectQuestionType": "Seleccionar Tipo de Pregunta",
+    "selectQuestionTypeDescription": "Elija el tipo de pregunta que desea crear",
+    "importFromExcel": "Importar preguntas desde Excel",
+    "or": "o",
+    "answerOptions": {
+      "title": "Opciones de Respuesta",
+      "description": "Agregar opciones de opción múltiple y seleccionar la respuesta correcta",
+      "addOption": "Agregar Opción",
+      "optionPlaceholder": "Ingrese el texto de la opción",
+      "emptyState": {
+        "description": "Agregue su primera opción para comenzar"
+      }
+    },
+    "comprehension": {
+      "title": "Preguntas de Comprensión",
+      "addQuestionSet": "Agregar Conjunto de Preguntas",
+      "questionSetTitle": "Conjunto de Preguntas {{index}}",
+      "questionName": {
+        "placeholder": "Ingrese el nombre de la pregunta"
+      },
+      "questionDescription": {
+        "placeholder": "Ingrese la descripción de la pregunta"
+      },
+      "score": {
+        "placeholder": "Ingrese la puntuación"
+      },
+      "emptyState": {
+        "description": "Agregue su primer conjunto de preguntas para comenzar"
+      }
+    },
+    "questionTypes": {
+      "coding": {
+        "name": "Programación",
+        "description": "Crear desafíos de programación con casos de prueba y soporte de lenguajes de programación"
+      },
+      "mcq": {
+        "name": "Opción Múltiple",
+        "description": "Preguntas de opción múltiple con modos normal o integral"
+      },
+      "assignment": {
+        "name": "Asignación",
+        "description": "Preguntas basadas en asignaciones con recomendaciones de tiempo y requisitos de habilidades"
+      }
+    },
+    "form": {
+      "configure": "Configurar Pregunta de {type}",
+      "configureDescription": "Completa los detalles y configuraciones para tu pregunta",
+      "createSuccess": "¡Pregunta creada exitosamente!",
+      "createSuccessDescription": "Tu pregunta ha sido guardada y está lista para usar.",
+      "createError": "Error al crear la pregunta",
+      "unexpectedError": "Ocurrió un error inesperado",
+      "back": "Atrás",
+      "create": "Crear Pregunta",
+      "creating": "Creando...",
+      "tabs": {
+        "basicDetails": "Detalles Básicos",
+        "specificConfiguration": "Configuración de {type}",
+        "additionalDetails": "Detalles Adicionales",
+        "testCases": "Casos de Prueba",
+        "stubs": "Plantillas"
+      },
+      "basicDetails": {
+        "questionName": {
+          "label": "Nombre de la Pregunta",
+          "placeholder": "Ingresa un nombre claro y conciso para la pregunta",
+          "required": "El nombre de la pregunta es requerido"
+        },
+        "questionDescription": {
+          "label": "Descripción de la Pregunta",
+          "placeholder": "Ingresa una descripción detallada de la pregunta con formato...",
+          "required": "La descripción de la pregunta es requerida"
+        },
+        "difficulty": {
+          "label": "Nivel de Dificultad",
+          "placeholder": "Selecciona el nivel de dificultad",
+          "required": "El nivel de dificultad es requerido"
+        },
+        "score": {
+          "label": "Puntos de Puntuación",
+          "placeholder": "Ingresa los puntos de puntuación (ej: 10)",
+          "required": "La puntuación es requerida"
+        }
+      },
+      "validation": {
+        "tabErrors": "Pestaña {tab}",
+        "basicDetailsTab": "Detalles Básicos",
+        "additionalDetailsTab": "Detalles Adicionales",
+        "testCasesTab": "Casos de Prueba",
+        "stubsTab": "Plantillas"
+      }
+    },
+    "mcq": {
+      "type": {
+        "label": "Tipo de Opción Múltiple",
+        "placeholder": "Selecciona el tipo de opción múltiple",
+        "normal": "Normal",
+        "comprehension": "Comprensión"
+      },
+      "answerOptions": {
+        "title": "Opciones de Respuesta",
+        "description": "Agrega opciones de múltiple elección y selecciona la respuesta correcta",
+        "addOption": "Agregar Opción",
+        "optionLabel": "Opción",
+        "optionPlaceholder": "Ingresa el texto de la opción",
+        "correctAnswer": "Respuesta Correcta",
+        "selectCorrect": "Seleccionar como respuesta correcta",
+        "remove": "Eliminar opción",
+        "uploadImage": "Subir Imagen",
+        "removeImage": "Eliminar Imagen",
+        "emptyState": {
+          "title": "Aún no se han agregado opciones",
+          "description": "Agrega tu primera opción para comenzar"
+        }
+      },
+      "comprehension": {
+        "title": "Preguntas de Comprensión",
+        "description": "Agrega conjuntos de preguntas para evaluación integral de opción múltiple",
+        "addQuestionSet": "Agregar Conjunto de Preguntas",
+                "questionSetTitle": "Conjunto de Preguntas {{index}}",
+        "removeQuestionSet": "Eliminar conjunto de preguntas",
+        "questionName": {
+          "label": "Nombre de la Pregunta",
+          "placeholder": "Ingresa el nombre de la pregunta"
+        },
+        "questionDescription": {
+          "label": "Descripción de la Pregunta",
+          "placeholder": "Ingresa la descripción de la pregunta"
+        },
+        "difficulty": {
+          "label": "Dificultad",
+          "placeholder": "Selecciona la dificultad"
+        },
+        "score": {
+          "label": "Puntuación",
+          "placeholder": "Ingresa la puntuación"
+        },
+        "emptyState": {
+          "title": "Aún no se han agregado conjuntos de preguntas",
+          "description": "Agrega tu primer conjunto de preguntas para comenzar"
+        }
+      }
+    },
+    "coding": {
+      "problemDescription": {
+        "title": "Descripción del Problema",
+        "inputDescription": {
+          "label": "Descripción de Entrada",
+          "placeholder": "Describe el formato de entrada y restricciones...",
+          "required": "La descripción de entrada es requerida"
+        },
+        "outputDescription": {
+          "label": "Descripción de Salida",
+          "placeholder": "Describe el formato de salida esperado...",
+          "required": "La descripción de salida es requerida"
+        },
+        "constraints": {
+          "label": "Restricciones",
+          "placeholder": "Ingresa las restricciones y limitaciones del problema...",
+          "required": "Las restricciones son requeridas"
+        },
+        "tags": {
+          "label": "Etiquetas",
+          "placeholder": "Ingresa etiquetas separadas por comas (ej: arreglos, ordenamiento, programación-dinámica)"
+        }
+      },
+      "codeStubs": {
+        "title": "Plantillas de Código",
+        "description": "Proporciona plantillas de código inicial para diferentes lenguajes de programación",
+        "addStub": "Agregar Plantilla de Código",
+        "language": {
+          "label": "Lenguaje de Programación",
+          "placeholder": "Selecciona el lenguaje"
+        },
+        "code": {
+          "label": "Código Inicial",
+          "placeholder": "Ingresa la plantilla de código inicial..."
+        },
+        "remove": "Eliminar plantilla",
+        "emptyState": {
+          "title": "Aún no se han agregado plantillas de código",
+          "description": "Agrega plantillas de código inicial para diferentes lenguajes de programación"
+        }
+      },
+      "sampleTestCases": {
+        "title": "Casos de Prueba de Muestra",
+        "description": "Agrega casos de prueba de muestra que serán visibles para los candidatos",
+        "addTestCase": "Agregar Caso de Prueba de Muestra",
+        "testCaseTitle": "Caso de Prueba de Muestra {{index}}",
+        "input": {
+          "label": "Entrada",
+          "placeholder": "Datos de entrada de muestra..."
+        },
+        "output": {
+          "label": "Salida",
+          "placeholder": "Salida esperada..."
+        },
+        "explanation": {
+          "label": "Explicación",
+          "placeholder": "Explica cómo la entrada produce la salida..."
+        },
+        "remove": "Eliminar caso de prueba",
+        "emptyState": {
+          "title": "Aún no se han agregado casos de prueba de muestra",
+          "description": "Agrega casos de prueba de muestra para ayudar a los candidatos a entender el problema"
+        }
+      },
+      "actualTestCases": {
+        "title": "Casos de Prueba",
+        "description": "Agrega casos de prueba que se utilizarán para evaluar la solución",
+        "addTestCase": "Agregar Caso de Prueba",
+        "testCaseTitle": "Caso de Prueba {{index}}",
+        "input": {
+          "label": "Entrada",
+          "placeholder": "Datos de entrada de prueba..."
+        },
+        "output": {
+          "label": "Salida",
+          "placeholder": "Datos de salida esperados..."
+        },
+        "remove": "Eliminar caso de prueba",
+        "emptyState": {
+          "title": "No se han agregado casos de prueba aún",
+          "description": "Agrega casos de prueba para evaluar las soluciones de los candidatos"
+        }
+      },
+      "hiddenTestCases": {
+        "title": "Casos de Prueba Ocultos",
+        "description": "Agrega casos de prueba para evaluación (no visibles para los candidatos)",
+        "addTestCase": "Agregar Caso de Prueba",
+        "testCaseTitle": "Caso de Prueba {index}",
+        "input": {
+          "label": "Entrada",
+          "placeholder": "Ingresa la entrada de prueba..."
+        },
+        "output": {
+          "label": "Salida Esperada",
+          "placeholder": "Ingresa la salida esperada..."
+        },
+        "remove": "Eliminar caso de prueba",
+        "emptyState": {
+          "title": "Aún no se han agregado casos de prueba",
+          "description": "Agrega casos de prueba para evaluación"
+        },
+        "required": "Se requiere al menos un caso de prueba"
+      }
+    },
+    "assignment": {
+      "configuration": {
+        "title": "Configuración de Asignación",
+        "recommendedTime": {
+          "label": "Tiempo Recomendado",
+          "placeholder": "ej: 2 horas, 30 minutos, 1 semana"
+        },
+        "skills": {
+          "label": "Habilidades Requeridas",
+          "placeholder": "Ingresa las habilidades y competencias requeridas (ej: JavaScript, React, Resolución de Problemas)",
+          "required": "Las habilidades son requeridas"
+        }
+      }
+    },
+    "bulkUpload": {
+      "title": "Subir Preguntas en Lote",
+      "uploadMcqTitle": "Subir Preguntas de Opción Múltiple",
+      "uploadCodingTitle": "Subir Preguntas de Programación",
+      "mcqDescription": "Subir preguntas de opción múltiple con respuestas predefinidas.",
+      "codingDescription": "Subir preguntas de programación que requieren soluciones de codificación.",
+      "questionType": "Tipo de Pregunta",
+      "selectQuestionType": "Seleccionar tipo de pregunta",
+      "dragDropText": "Arrastra y suelta tu archivo Excel aquí, o",
+      "browseText": "buscar",
+      "acceptedFormats": "Archivos Excel para preguntas de opción múltiple (.xlsx). Tamaño máximo de archivo: 10MB",
+      "acceptedFormatsCoding": "Archivos Excel para preguntas de programación (.xlsx). Tamaño máximo de archivo: 10MB",
+      "downloadTemplate": "Descargar la plantilla de preguntas de opción múltiple",
+      "downloadCodingTemplate": "Descargar la plantilla de preguntas de programación",
+      "helpText": "¿Necesitas ayuda? Descarga la plantilla para ver el formato requerido y la estructura de columnas.",
+      "selectFileError": "Por favor selecciona un archivo para subir",
+      "invalidFileType": "Por favor sube un archivo Excel (.xlsx)",
+      "fileSizeError": "El tamaño del archivo no debe exceder 10MB",
+      "uploadSuccess": "¡Preguntas de opción múltiple subidas exitosamente!",
+      "uploadCodingSuccess": "¡Preguntas de programación subidas exitosamente!",
+      "uploadError": "Error al subir preguntas",
+      "uploading": "Subiendo...",
+      "uploadQuestions": "Subir Preguntas",
+      "cancel": "Cancelar"
+    }
+  }
+}

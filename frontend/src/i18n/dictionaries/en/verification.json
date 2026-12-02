@@ -1,0 +1,175 @@
+{
+  "header": {
+    "refreshing": "Refreshing...",
+    "verificationStatus": "Verification Status",
+    "allDocumentsApproved": "All documents approved",
+    "documentsRemaining": "documents remaining",
+    "complete": "Complete",
+    "inProgress": "In Progress"
+  },
+  "status": {
+    "notstarted": {
+      "title": "Verification Not Started",
+      "description": "Begin the verification process to secure your account."
+    },
+    "pending": {
+      "title": "Verification Required",
+      "description": "Please submit the required documents for verification."
+    },
+    "underreview": {
+      "title": "Verification Under Review",
+      "description": "Your documents are being reviewed by our team."
+    },
+    "approved": {
+      "title": "Organization Verified",
+      "description": "Your organization has been successfully verified."
+    },
+    "rejected": {
+      "title": "Verification Rejected",
+      "description": "Some documents were rejected. Please resubmit."
+    },
+    "resubmitted": {
+      "title": "Resubmission Under Review",
+      "description": "Your resubmitted documents are under review."
+    }
+  },
+  "progress": {
+    "title": "Documents Progress",
+    "description": "View and manage documents by their verification status.",
+    "noDocuments": "No documents found",
+    "verificationComplete": "Verification complete",
+    "tabs": {
+      "notSubmitted": "Not Submitted",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "documentStatus": {
+      "notSubmitted": "Not Submitted",
+      "pending": "Under Review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "upload": "Upload",
+      "resubmit": "Resubmit",
+      "view": "View"
+    },
+    "messages": {
+      "uploadRequired": "Upload required for verification",
+      "resubmissionRequired": "Document resubmission required",
+      "reviewInProgress": "Review in progress",
+      "documentApproved": "Document approved",
+      "addressFeedback": "Address feedback and resubmit",
+      "uploadSuccess": "uploaded successfully",
+      "resubmitSuccess": "resubmitted successfully",
+      "refreshError": "Upload successful, but failed to refresh status. Please refresh the page.",
+      "uploadFailed": "Failed to upload document",
+      "invalidFileType": "Invalid file type. Please upload PDF, JPG, or PNG files only.",
+      "fileSizeLimit": "File size exceeds 10MB limit.",
+      "awaitingSubmission": "Awaiting submission",
+      "underReview": "Under review",
+      "requiresResubmission": "Requires resubmission",
+      "rejectionReason": "Reason",
+      "verificationComplete": "Verification complete",
+      "noPendingSubmission": "No documents pending submission",
+      "noPendingReview": "No documents pending review",
+      "noRejectedDocuments": "No rejected documents",
+      "noApprovedDocuments": "No approved documents"
+    },
+    "sections": {
+      "notSubmitted": "Not Submitted Documents",
+      "pendingReview": "Pending Review",
+      "rejectedDocuments": "Rejected Documents",
+      "approvedDocuments": "Approved Documents"
+    }
+  },
+  "requiredDocuments": {
+    "title": "Required Documents",
+    "description": "Documents needed for verification.",
+    "allowedFormats": "Allowed formats:",
+    "noDocuments": "No documents required for verification",
+    "noDocumentsDescription": "Your organization does not need to submit any documents at this time.",
+    "statuses": {
+      "notSubmitted": "Not Submitted",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "noFeedback": "No feedback yet"
+  },
+  "timeline": {
+    "title": "Verification Timeline",
+    "description": "Track the progress of your verification process.",
+    "noTimeline": "No verification timeline available",
+    "noTimelineDescription": "The verification process has not started yet.",
+    "events": {
+      "applicationSubmitted": {
+        "title": "Application Submitted",
+        "description": "Your verification request has been submitted and is being processed.",
+        "badge": "Initial"
+      },
+      "documentApproved": "Document has been approved and verified.",
+      "documentRejected": "Document requires attention and resubmission.",
+      "organizationVerified": {
+        "title": "Organization Verified",
+        "description": "Congratulations! Your organization has been successfully verified.",
+        "badge": "Completed"
+      },
+      "rejectionReason": "Rejection Reason:",
+      "reviewedOn": "Reviewed on",
+      "completedOn": "Completed on"
+    }
+  },
+  "uploadModal": {
+    "title": "Upload {{documentName}}",
+    "titleResubmit": "Resubmit {{documentName}}",
+    "description": "Upload your <strong>{{documentName}}</strong> document. Make sure the document is clear and contains all required information.",
+    "descriptionResubmit": "Please resubmit your <strong>{{documentName}}</strong> document. Address the feedback provided and ensure all requirements are met.",
+    "required": "Required for verification",
+    "rejected": "Rejected",
+    "uploadDocument": "Upload Document",
+    "uploadGuidelines": {
+      "title": "Upload Guidelines",
+      "supportedFormats": "Supported formats: PDF, JPG, JPEG, PNG",
+      "maxFileSize": "Maximum file size: 10MB",
+      "clearReadable": "Ensure document is clear and readable",
+      "validNotExpired": "Document must be valid and not expired",
+      "addressFeedback": "Address any previous feedback or rejections"
+    },
+    "uploading": "Uploading {{filename}}...",
+    "processing": "Processing document...",
+    "uploadSuccess": "Document uploaded successfully!",
+    "uploadError": "Failed to upload document. Please try again.",
+    "buttons": {
+      "upload": "Upload Document",
+      "uploading": "Uploading...",
+      "cancel": "Cancel"
+    }
+  },
+  "congratulations": {
+    "title": "🎉 Congratulations!",
+    "description": "Your organization has been successfully verified! Click \"Continue\" to access your dashboard with all features enabled.",
+    "verificationComplete": "Verification Complete",
+    "allFeaturesAvailable": "All features are now available",
+    "buttons": {
+      "continue": "Continue to Dashboard",
+      "logout": "Logout & Login Again",
+      "updating": "Updating..."
+    },
+    "messages": {
+      "verified": "🎉 Congratulations! Your organization has been verified!",
+      "organizationVerified": "Organization verified! Redirecting to dashboard...",
+      "sessionUpdateError": "Failed to update session. Please try logging out and back in."
+    }
+  },
+  "refreshButton": {
+    "refresh": "Refresh Status",
+    "refreshing": "Refreshing..."
+  },
+  "errors": {
+    "title": "Error",
+    "description": "Something went wrong",
+    "failedToLoad": "Failed to Load Status"
+  }
+}

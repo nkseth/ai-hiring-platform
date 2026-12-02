@@ -1,0 +1,99 @@
+{
+  "title": "Gestion des Appels",
+  "description": "Voir et gérer les entretiens programmés.",
+  "refresh": "Actualiser",
+  "noActions": "Aucune Action",
+  "columns": {
+    "candidate": "Candidat",
+    "job": "Emploi",
+    "scheduled": "Programmé",
+    "status": "Statut",
+    "timeline": "Chronologie",
+    "actions": "Actions",
+    "createdBy": "Créé par"
+  },
+  "status": {
+    "scheduled": "Programmé",
+    "completed": "Terminé",
+    "canceled": "Annulé",
+    "cancelled": "Annulé",
+    "rescheduled": "Reprogrammé",
+    "noShow": "Absence"
+  },
+  "timeline": {
+    "started": "Commencé",
+    "completed": "Terminé",
+    "notStarted": "Non commencé"
+  },
+  "actions": {
+    "label": "Actions",
+    "openMenu": "Ouvrir le menu",
+    "viewDetails": "Voir les Détails",
+    "joinMeeting": "Rejoindre la Réunion",
+    "reschedule": "Reprogrammer",
+    "cancel": "Annuler",
+    "keepScreening": "Conserver le Dépistage"
+  },
+  "cancel": {
+    "title": "Annuler le Dépistage",
+    "description": "Êtes-vous sûr de vouloir annuler ce dépistage ? Cette action ne peut pas être annulée.",
+    "detailsTitle": "Détails du Dépistage",
+    "candidate": "Candidat",
+    "email": "Email",
+    "job": "Emploi",
+    "scheduled": "Programmé",
+    "type": "Type",
+    "notScheduled": "Non programmé",
+    "unknownType": "Inconnu",
+    "reasonLabel": "Raison de l'Annulation",
+    "reasonPlaceholder": "Sélectionnez une raison pour l'annulation",
+    "customReasonLabel": "Raison Personnalisée",
+    "customReasonPlaceholder": "Veuillez fournir une raison détaillée pour annuler ce dépistage...",
+    "warningTitle": "Avis Important",
+    "warningMessage": "Le candidat sera automatiquement notifié de l'annulation. Assurez-vous de fournir une raison claire et professionnelle.",
+    "submitButton": "Annuler le Dépistage",
+    "cancelButton": "Conserver le Dépistage",
+    "validationErrors": {
+      "selectReason": "Veuillez sélectionner une raison d'annulation.",
+      "customReasonRequired": "La raison personnalisée doit comporter au moins 10 caractères lorsque 'Autre' est sélectionné."
+    },
+    "success": "Dépistage annulé avec succès",
+    "errors": {
+      "missingData": "Données de dépistage manquantes",
+      "missingId": "ID de dépistage manquant. Impossible d'annuler le dépistage.",
+      "failed": "Échec de l'annulation du dépistage",
+      "tryAgain": "Échec de l'annulation du dépistage. Veuillez réessayer."
+    }
+  },
+  "reschedule": {
+    "title": "Reprogrammer le Dépistage",
+    "description": "Mettre à jour le calendrier de dépistage pour",
+    "currentTitle": "Dépistage Actuel",
+    "currentDate": "Date Actuelle",
+    "newDateLabel": "Nouvelle Date",
+    "newTimeLabel": "Nouvelle Heure",
+    "pickDate": "Choisir une date",
+    "urgencyLabel": "Niveau d'Urgence",
+    "urgencyPlaceholder": "Sélectionner le niveau d'urgence",
+    "urgencyLevels": {
+      "low": "Priorité Basse",
+      "medium": "Priorité Moyenne",
+      "high": "Priorité Haute"
+    },
+    "alternativeDateLabel": "Date Alternative (Optionnel)",
+    "alternativeDatePlaceholder": "ex., Demain à 14h ou Lundi prochain",
+    "reasonLabel": "Raison de la Reprogrammation",
+    "reasonPlaceholder": "Veuillez fournir une raison pour la reprogrammation...",
+    "submitButton": "Reprogrammer le Dépistage",
+    "cancelButton": "Annuler",
+    "success": "Dépistage reprogrammé avec succès",
+    "errors": {
+      "failed": "Échec de la reprogrammation du dépistage",
+      "tryAgain": "Échec de la reprogrammation du dépistage. Veuillez réessayer."
+    }
+  },
+  "toast": {
+    "noMeetingLink": "Aucun lien de réunion disponible",
+    "detailsComingSoon": "La vue des détails de dépistage sera bientôt disponible"
+  }
+}

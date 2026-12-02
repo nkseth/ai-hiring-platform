@@ -1,0 +1,62 @@
+{
+  "notAvailable": "N/D",
+  "loading": "Chargement...",
+  "error": "Erreur",
+  "success": "Succès",
+  "somethingWentWrong": "Quelque chose s'est mal passé",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "edit": "Modifier",
+  "create": "Créer",
+  "update": "Mettre à jour",
+  "updating": "Mise à jour",
+  "search": "Rechercher",
+  "filter": "Filtrer",
+  "reset": "Réinitialiser",
+  "submit": "Soumettre",
+  "close": "Fermer",
+  "back": "Retour",
+  "next": "Suivant",
+  "previous": "Précédent",
+  "yes": "Oui",
+  "no": "Non",
+  "confirm": "Confirmer",
+  "change": "Modifier",
+  "understood": "Compris",
+  "cancellation": {
+    "title": "Sélectionner la Raison d'Annulation",
+    "customReasonLabel": "Raison Personnalisée",
+    "customReasonPlaceholder": "Veuillez fournir une raison détaillée...",
+    "customReasonLength": "{{current}}/10 caractères minimum",
+    "confirmCancel": "Confirmer l'Annulation",
+    "cancelling": "Annulation...",
+    "validation": {
+      "selectReason": "Veuillez sélectionner une raison d'annulation",
+      "customReasonRequired": "Veuillez fournir une raison personnalisée",
+      "customReasonMinLength": "La raison personnalisée doit contenir au moins 10 caractères"
+    },
+    "reasons": {
+      "candidate_unavailable": "Le candidat n'est plus disponible",
+      "schedule_conflict": "Conflit d'horaire",
+      "position_filled": "Le poste a été pourvu",
+      "candidate_withdrew": "Le candidat a retiré sa candidature",
+      "requirements_changed": "Les exigences du poste ont changé",
+      "budget_constraints": "Contraintes budgétaires",
+      "technical_issues": "Problèmes techniques",
+      "internal_decision": "Décision interne de l'entreprise",
+      "other": "Autre raison"
+    },
+    "descriptions": {
+      "candidate_unavailable": "Le candidat n'est plus disponible pour l'évaluation",
+      "schedule_conflict": "Impossible de trouver un créneau qui convient aux deux parties",
+      "position_filled": "Le poste a déjà été pourvu par un autre candidat",
+      "candidate_withdrew": "Le candidat a retiré sa candidature",
+      "requirements_changed": "Les exigences du poste ont changé et ne correspondent plus",
+      "budget_constraints": "Les limitations budgétaires ont affecté le processus de recrutement",
+      "technical_issues": "Difficultés techniques empêchant l'évaluation",
+      "internal_decision": "Décision interne de l'entreprise pour suspendre ou annuler le processus",
+      "other": "Veuillez fournir une raison personnalisée"
+    }
+  }
+}

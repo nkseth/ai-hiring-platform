@@ -1,0 +1,65 @@
+// Consent model for GDPR/CCPA compliance
+// Per-purpose consent captured with audit trail
+
+model CandidateConsent {
+  id              Int       @id @default(autoincrement())
+  candidateId     Int       @map("candidate_id")
+  consentType     ConsentType @map("consent_type") // STORAGE, ANALYTICS, COMMUNICATION, AI_PROCESSING
+  granted         Boolean   @default(false)
+  grantedAt       DateTime? @map("granted_at") @db.Timestamptz
+  revokedAt       DateTime? @map("revoked_at") @db.Timestamptz
+  version         Int       @default(1)
+  ipAddress       String?   @map("ip_address") @db.VarChar(45)
+  userAgent       String?   @map("user_agent") @db.VarChar(500)
+  legalBasis      String?   @map("legal_basis") // consent, legitimate_interest, contract
+  retentionDays   Int?      @map("retention_days")
+  thirdPartyShare Boolean  @default(false) @map("third_party_share")
+  purpose         String?   @map("purpose") @db.Text // Description of why consent is needed
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  candidate       JobUser   @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, consentType])
+  @@index([candidateId])
+  @@index([consentType])
+  @@index([granted])
+  @@map("candidate_consents")
+}
+
+// Audit log for consent changes (right to access, GDPR Article 15)
+model ConsentAuditLog {
+  id              Int       @id @default(autoincrement())
+  candidateId     Int       @map("candidate_id")
+  consentType     ConsentType @map("consent_type")
+  action          ConsentAction @map("action") // GRANTED, REVOKED, UPDATED, EXPORTED, DELETED
+  previousValue   Json?     @map("previous_value") @db.JsonB
+  newValue        Json?     @map("new_value") @db.JsonB
+  ipAddress       String?   @map("ip_address") @db.VarChar(45)
+  userAgent       String?   @map("user_agent") @db.VarChar(500)
+  reason          String?   @map("reason") @db.Text
+  performedBy     Int?      @map("performed_by") // User who performed the action (null if self-service)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([candidateId])
+  @@index([consentType])
+  @@index([createdAt])
+  @@index([candidateId, createdAt])
+  @@map("consent_audit_logs")
+}
+
+enum ConsentType {
+  STORAGE
+  ANALYTICS
+  COMMUNICATION
+  AI_PROCESSING
+}
+
+enum ConsentAction {
+  GRANTED
+  REVOKED
+  UPDATED
+  EXPORTED
+  DELETED
+}

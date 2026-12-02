@@ -1,0 +1,262 @@
+model Organizations {
+  id          Int                  @id @default(autoincrement())
+  orgId       String               @unique @default(uuid()) @map("org_id") @db.VarChar(50)
+  name        String               @unique @db.VarChar(255)
+  email       String?              @unique @db.VarChar(255)
+  domain      String               @unique @db.VarChar(255)
+  logo        String?              @db.VarChar(255) // URL or path to the logo image
+  description String?              @db.Text // Optional description of the organization
+  website     String?              @db.VarChar(255)
+  uniqueId    String?              @default(uuid()) @map("unique_id") @db.VarChar(50)
+  category    OrganizationCategory
+  industry    String               @db.VarChar(100)
+  country     String               @default("United States") @db.VarChar(255)
+  countryCode String               @default("US") @map("country_code") @db.VarChar(5)
+
+  // Timezone and Business Hours Configuration
+  timezone      String? @map("timezone") @db.VarChar(100) // e.g., "America/New_York", "Asia/Kolkata" 
+  businessHours Json?   @map("business_hours") @db.JsonB // Business hours configuration
+
+  // Email Settings — controls which email categories are enabled for this org
+  // null = all categories enabled (backward compatible, no existing data affected)
+  // { enabledCategories: ["interview", "offer", ...] }
+  emailSettings Json?   @map("email_settings") @db.JsonB
+
+  maintainerId        Int                              @map("maintainer")
+  verified            Boolean                          @default(false)
+  currencyId          Int?                             @map("currency_id")
+  createdBy           Int                              @map("created_by")
+  createdAt           DateTime                         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime                         @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt           DateTime?                        @map("deleted_at") @db.Timestamptz // Soft delete  
+  codexOrgId          Int?
+  // Relations
+  maintainer          User                             @relation("OrgMaintainer", fields: [maintainerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  creator             User                             @relation("OrgCreator", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  currency            currencyRates?                   @relation(fields: [currencyId], references: [currencyId]) // New relation
+  verificationRequest OrganizationVerificationRequest? // New relation
+  attachments         Attachment[]
+
+  jobs                    Jobs[]
+  offerTemplates          JobOfferTemplate[]
+  jobOffers               JobOffer[]
+  events                  OrganizationEvent[]
+  members                 OrganizationMember[]
+  OrganizationJoinRequest OrganizationJoinRequest[]
+  JobUser                 JobUser[]
+  AnalysisQueue           AnalysisQueue[]
+  CouponsForOrganizations Coupons[]                             @relation("CouponsForOrganizations")
+  couponsUsed             Coupons[]                             @relation("CouponsUsed")
+  currencyConversionRate  CurrenciesConversionPerOrganization[]
+  hiringFlow              OrgHiringFlow[]
+  auditLogs               AuditLog[] // Audit trail for this organization
+  questionnaires          Questionnaire[] // Questionnaires created by this organization
+
+  // Credit Management Relations
+  organizationCredits OrganizationCredit[]
+  creditTransactions  CreditTransaction[]
+
+  // Bulk Actions
+  bulkActions          BulkAction[]
+
+  // RBAC Relations
+  roles                Role[]
+
+  // Billing Relations
+  billingSubscriptions BillingSubscription[]
+  billingTransactions  BillingTransaction[]
+
+  paymentGateway           PaymentGatewayEnum @default(STRIPE)
+  paymentGatewayCustomerID String?            @map("payment_gateway_customer_id") @db.VarChar(255)
+
+  // Billing Status Fields
+  isPaid             Boolean             @default(false) @map("is_paid")
+  paymentStatus      PaymentStatusEnum?  @map("payment_status")
+  subscriptionStatus SubscriptionStatus? @map("subscription_status")
+  lastPaymentDate    DateTime?           @map("last_payment_date") @db.Timestamptz
+
+  // Comprehensive indexing for performance
+  @@index([maintainerId]) // Maintainer queries
+  @@index([createdBy]) // Creator queries
+  @@index([category, industry]) // Filtering by category and industry
+  @@index([verified]) // Verified organization queries
+  @@index([name]) // Name-based searches
+  @@index([domain]) // Domain-based lookups
+  @@index([createdAt]) // Registration date queries
+  @@index([deletedAt]) // Soft delete queries
+  @@index([category]) // Category filtering
+  @@index([industry]) // Industry filtering
+  @@index([codexOrgId])
+  @@index([currencyId])
+  @@index([countryCode])
+  @@index([timezone]) // Timezone-based queries for scheduling
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id         Int      @id @default(autoincrement())
+  orgId      Int      @map("org_id")
+  userId     Int      @map("user_id")
+  permission Boolean  @default(true) @map("permission")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  organization Organizations @relation(fields: [orgId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([orgId, userId])
+  @@index([orgId])
+  @@index([userId])
+  @@map("organization_members")
+}
+
+model OrganizationJoinRequest {
+  id          Int               @id @default(autoincrement())
+  orgId       Int               @map("org_id")
+  userId      Int?              @map("user_id")
+  createdBy   Int?              @map("created_by")
+  email       String
+  status      JoinRequestStatus @default(PENDING) @map("status")
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  org         Organizations     @relation(fields: [orgId], references: [id])
+  token       String            @unique @map("token")
+  tokenExpiry DateTime?         @map("token_expiry") @db.Timestamptz
+
+  roleId      Int?              @map("role_id")
+
+  // Relations
+  creator User? @relation("OrgJoinRequestCreator", fields: [createdBy], references: [id])
+  user    User? @relation("OrgJoinRequest", fields: [userId], references: [id])
+  role    Role? @relation(fields: [roleId], references: [id])
+
+  @@map("organization_join_requests")
+}
+
+model OrganizationEvent {
+  id               Int       @id @default(autoincrement())
+  orgId            Int       @map("org_id")
+  eventDescription String    @map("event_description")
+  eventType        EventType @map("event_type")
+  eventSeen        Boolean   @map("event_seen")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  organization Organizations @relation(fields: [orgId], references: [id])
+
+  @@map("organization_events")
+}
+
+model OrganizationVerificationRequest {
+  id                Int                            @id @default(autoincrement())
+  organizationId    Int                            @unique @map("organization_id")
+  status            OrganizationVerificationStatus @default(PENDING)
+  requiredDocuments Json                           @map("required_documents") // Store document requirements and uploaded files
+  currencyId        Int?                           @map("currency_id") // Now optional, set by admin
+  rejectionReason   String?                        @map("rejection_reason")
+  submittedAt       DateTime                       @default(now()) @map("submitted_at") @db.Timestamptz
+  reviewedAt        DateTime?                      @map("reviewed_at") @db.Timestamptz
+  reviewedBy        Int?                           @map("reviewed_by")
+  createdAt         DateTime                       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime                       @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  organization    Organizations    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  currency        currencyRates?   @relation(fields: [currencyId], references: [currencyId])
+  reviewer        User?            @relation(fields: [reviewedBy], references: [id])
+  documentReviews DocumentReview[]
+
+  @@index([status])
+  @@index([submittedAt])
+  @@index([organizationId])
+  @@map("organization_verification_requests")
+}
+
+model CountryRequiredDocument {
+  id             Int      @id @default(autoincrement())
+  country        String   @default("United States") @db.VarChar(255)
+  countryCode    String   @map("country_code") @db.VarChar(5) // ISO country code (e.g., "IN", "US")
+  name           String   @db.VarChar(255) // Document name (e.g., "PAN Card", "GST Certificate")
+  description    String?  @db.Text // Optional description of the document
+  allowedFormats String[] @map("allowed_formats") // Array of allowed file formats ["jpg", "pdf", "png"]
+  isRequired     Boolean  @default(true) @map("is_required") // Whether document is mandatory
+  displayOrder   Int      @default(0) @map("display_order") // Order for display in UI
+  isActive       Boolean  @default(true) @map("is_active")
+  createdBy      Int      @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  creator User @relation(fields: [createdBy], references: [id], onDelete: Restrict)
+
+  @@unique([countryCode, name]) // Prevent duplicate documents for same country
+  @@index([countryCode])
+  @@index([isActive])
+  @@index([isRequired])
+  @@map("country_required_documents")
+}
+
+model DocumentReview {
+  id                    Int                             @id @default(autoincrement())
+  verificationRequestId Int                             @map("verification_request_id")
+  documentName          String                          @map("document_name") @db.VarChar(255)
+  attachmentId          Int?                            @map("attachment_id") // Reference to the uploaded file
+  status                DocumentReviewStatus            @default(PENDING)
+  rejectionReason       String?                         @map("rejection_reason") @db.Text
+  reviewedAt            DateTime?                       @map("reviewed_at") @db.Timestamptz
+  reviewedBy            Int?                            @map("reviewed_by")
+  createdAt             DateTime                        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime                        @updatedAt @map("updated_at") @db.Timestamptz
+  submissionVersion     Int                             @default(1) @map("submission_version") // Track submission attempts
+  isLatestSubmission    Boolean                         @default(true) @map("is_latest_submission") // Mark the current active submission
+  // Relations
+  verificationRequest   OrganizationVerificationRequest @relation(fields: [verificationRequestId], references: [id], onDelete: Cascade)
+  attachment            Attachment?                     @relation(fields: [attachmentId], references: [id])
+  reviewer              User?                           @relation(fields: [reviewedBy], references: [id])
+
+  @@index([verificationRequestId, documentName, isLatestSubmission])
+  @@index([verificationRequestId])
+  @@index([status])
+  @@map("document_reviews")
+}
+
+model organizationType {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("organization_type")
+}
+
+model Attachment {
+  id                Int                @id @default(autoincrement())
+  attachmentPath    String             @map("attachment_path")
+  organizationId    Int                @map("organization_id")
+  attachmentName    String             @map("attachment_name")
+  attachmentSize    Int                @map("attachment_size")
+  attachmentType    AttachmentType     @map("attachment_type")
+  contentType       String?            @map("content_type") // MIME type of the file
+  checksum          Bytes?
+  createdBy         Int                @map("created_by")
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  organizationsId   Int?
+  jobUserId         Int?
+  creator           User               @relation(fields: [createdBy], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  jobOfferDocuments JobOfferDocument[]
+  Organizations     Organizations?     @relation(fields: [organizationsId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  JobUser           JobUser?           @relation(fields: [jobUserId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  AnalysisQueue     AnalysisQueue[]
+  documentReviews   DocumentReview[]
+
+  @@index([organizationId])
+  @@index([createdBy])
+  @@index([organizationsId])
+  @@index([jobUserId])
+  @@index([checksum]) // Index for faster checksum lookups
+  @@map("attachment")
+}

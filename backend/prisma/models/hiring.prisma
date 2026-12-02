@@ -1,0 +1,177 @@
+model OrgHiringFlow {
+  id             Int           @id @default(autoincrement())
+  name           String        @db.VarChar(255)
+  description    String?       @db.Text
+  isActive       Boolean       @default(true) @map("is_active")
+  isDefault      Boolean       @default(false) @map("is_default")
+  createdBy      Int           @map("created_by")
+  createdByName  String?       @map("created_by_name") @db.VarChar(100)
+  updatedBy      Int?          @map("updated_by")
+  updatedByName  String?       @map("updated_by_name") @db.VarChar(100)
+  deletedAt      DateTime?     @map("deleted_at") @db.Timestamptz
+  deletedBy      Int?          @map("deleted_by")
+  organizationId Int           @map("organization_id")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  // Relations
+  createdByUser  User          @relation("OrgHiringFlowCreator", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  updatedByUser  User?         @relation("OrgHiringFlowUpdated", fields: [updatedBy], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  deletedByUser  User?         @relation("OrgHiringFlowDelete", fields: [deletedBy], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  organization   Organizations @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  hiringFlowStages    hiringFlowStages[]
+  Jobs                Jobs[]
+  candidateProgresses CandidateProgress[]
+
+  @@map("org_hiring_flow")
+}
+
+model hiringFlowStages {
+  id                    Int                    @id @default(autoincrement())
+  orgHiringFlowId       Int                    @map("org_hiring_flow_id")
+  stageName             String                 @map("stage_name")
+  stageOrder            Int                    @map("stage_order")
+  stageType             HiringStageType        @default(SCREENING) @map("stage_type")
+  screeningStageOption  screeningStageOption?  @default(MANUAL) @map("sourcing_stage_option")
+  interviewStageOption  interViewStageOption?  @default(NONTECHNICAL) @map("interview_stage_option")
+  assessmentStageOption assessmentStageOption? @default(TECHNICAL) @map("assessment_stage_option")
+  createdAt             DateTime               @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime               @updatedAt @map("updated_at") @db.Timestamptz
+  // Relations
+  orgHiringFlow         OrgHiringFlow          @relation(fields: [orgHiringFlowId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  currentStageFor       CandidateProgress[]    @relation("CurrentStage")
+  stageProgresses       StageProgress[]
+  jobSettings           JobSettings[]
+
+  @@unique([orgHiringFlowId, stageOrder])
+  @@map("hiring_flow_stages")
+}
+
+model CandidateProgress {
+  id                 Int                @id @default(autoincrement())
+  jobUserId          Int                @unique @map("job_user_id")
+  hiringFlowId       Int                @map("hiring_flow_id")
+  currentStageId     Int?               @map("current_stage_id")
+  status             ProgressStatus     @default(IN_PROGRESS)
+  startedAt          DateTime           @default(now()) @map("started_at") @db.Timestamptz
+  completedAt        DateTime?          @map("completed_at") @db.Timestamptz
+  rejectionReason    String?            @map("rejection_reason") @db.Text
+  overallScore       Decimal?           @map("overall_score")
+  feedbackVisibility FeedbackVisibility @default(INTERNAL)
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  jobUser            JobUser           @relation(fields: [jobUserId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  hiringFlow         OrgHiringFlow     @relation(fields: [hiringFlowId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  currentStage       hiringFlowStages? @relation("CurrentStage", fields: [currentStageId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  stageProgressItems StageProgress[]
+
+  @@index([jobUserId])
+  @@index([hiringFlowId])
+  @@index([status])
+  @@index([startedAt, completedAt])
+  @@map("candidate_progress")
+}
+
+model StageProgress {
+  id                  Int               @id @default(autoincrement())
+  name                String            @default("default stage") @map("name")
+  description         String?           @map("description") @db.Text
+  stageType           HiringStageType   @default(SCREENING) @map("stage_type")
+  candidateProgressId Int               @map("candidate_progress_id")
+  stageId             Int               @map("stage_id")
+  status              ProgressStatus    @default(NOT_STARTED)
+  startedAt           DateTime?         @map("started_at") @db.Timestamptz
+  completedAt         DateTime?         @map("completed_at") @db.Timestamptz
+  stageScore          Decimal?          @map("stage_score")
+  feedbackNotes       String?           @map("feedback_notes") @db.Text
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  candidateProgress   CandidateProgress @relation(fields: [candidateProgressId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  stage               hiringFlowStages  @relation(fields: [stageId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  attempts            LevelAttempt[]
+
+  @@unique([candidateProgressId, stageId])
+  @@index([candidateProgressId])
+  @@index([stageId])
+  @@index([status])
+  @@map("stage_progress")
+}
+
+/// Stage-scoped attempt history. Table kept as level_attempts for migration continuity.
+model LevelAttempt {
+  id                 Int                @id @default(autoincrement())
+  stageProgressId    Int                @map("stage_progress_id")
+  status             ProgressStatus     @default(IN_PROGRESS)
+  startedAt          DateTime           @default(now()) @map("started_at") @db.Timestamptz
+  completedAt        DateTime?          @map("completed_at") @db.Timestamptz
+  scheduledAt        DateTime?          @map("scheduled_at") @db.Timestamptz
+  attemptScore       Decimal?
+  queueId            Int?               @map("queue_id")
+  summaryFeedback    String?            @map("summary_feedback") @db.Text
+  feedbackVisibility FeedbackVisibility @default(INTERNAL)
+  timeSpentSeconds   Int?               @map("time_spent_seconds")
+  rawData            Json?              @map("raw_data") @db.JsonB
+  processedData      Json?              @map("processed_data") @db.JsonB
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  feedbackNotes      String?            @map("feedback_notes") @db.Text
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  stageProgress      StageProgress      @relation(fields: [stageProgressId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  metaData           Json?              @map("metadata") @db.JsonB
+  analysisQueue      AnalysisQueue[]
+
+  @@index([stageProgressId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([stageProgressId, status, startedAt])
+  @@index([updatedAt])
+  @@map("level_attempts")
+}
+
+/// Daily precomputed stage-attempt counts, backing /dashboard/overview/daily-metrics.
+/// Populated by the analytics-rollup worker (services/analytics/dailyRollupService.js) so
+/// dashboard reads never scan level_attempts directly. Rows are recomputed (upserted), not
+/// incremented, so a rerun is always safe.
+model AnalyticsDailyStageStats {
+  id             Int      @id @default(autoincrement())
+  date           DateTime @db.Date
+  organizationId Int      @map("organization_id")
+  jobId          Int      @map("job_id")
+  stageType      HiringStageType @map("stage_type")
+  status         String
+  count          Int      @default(0)
+
+  @@unique([date, organizationId, jobId, stageType, status])
+  @@index([organizationId, date])
+  @@index([jobId, date])
+  @@map("analytics_daily_stage_stats")
+}
+
+model CandidateRescheduling {
+  id                 Int      @id @default(autoincrement())
+  candidateId        Int      @map("candidate_id")
+  jobId              Int      @map("job_id")
+  originalAttemptId  Int      @map("original_attempt_id")
+  scheduledAttemptId Int?     @map("scheduled_attempt_id")
+  requestedDate      DateTime @map("requested_date") @db.Timestamptz
+  reason             String?  @db.Text
+  suggestedTimeZone  String?  @map("suggested_time_zone")
+  urgencyLevel       String   @default("medium") @map("urgency_level")
+  status             String   @default("SCHEDULED")
+  alternativeSlots   Json?    @map("alternative_slots") @db.JsonB
+  contactPreference  String?  @map("contact_preference")
+  notes              String?  @db.Text
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  candidate JobUser @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  job       Jobs    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@index([jobId])
+  @@index([originalAttemptId])
+  @@index([requestedDate])
+  @@index([status])
+  @@map("candidate_rescheduling")
+}

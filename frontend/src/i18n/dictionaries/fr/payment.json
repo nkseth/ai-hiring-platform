@@ -1,0 +1,30 @@
+{
+    "success": {
+        "processing": {
+            "title": "Traitement du Paiement",
+            "description": "Veuillez patienter pendant que nous confirmons votre paiement..."
+        },
+        "success": {
+            "title": "Paiement Réussi !",
+            "description": "Votre abonnement a été activé avec succès.",
+            "toast": "Paiement réussi ! Votre plan a été activé.",
+            "planId": "ID du Plan",
+            "session": "Session",
+            "button": "Continuer vers le Tableau de Bord"
+        },
+        "failed": {
+            "title": "Paiement Échoué",
+            "description": "Un problème est survenu lors du traitement de votre paiement.",
+            "missingInfo": "Informations de paiement manquantes",
+            "processingError": "Échec du traitement du résultat du paiement",
+            "button": "Retour au Tableau de Bord"
+        }
+    },
+    "cancelled": {
+        "title": "Paiement Annulé",
+        "description": "Votre paiement a été annulé. Aucun frais n'a été appliqué à votre compte.",
+        "info": "Vous pouvez réessayer à tout moment ou contacter le support si vous rencontrez des problèmes.",
+        "tryAgain": "Réessayer",
+        "backToDashboard": "Retour au Tableau de Bord"
+    }
+}
